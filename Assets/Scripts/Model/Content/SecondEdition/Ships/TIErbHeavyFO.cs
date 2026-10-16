@@ -1,6 +1,7 @@
 using Actions;
 using ActionsList;
 using Arcs;
+using Content;
 using Movement;
 using Ship;
 using Ship.CardInfo;
@@ -34,7 +35,8 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                     new ActionInfo(typeof(TargetLockAction)),
                     new ActionInfo(typeof(BarrelRollAction), ActionColor.Red)
                 ),
-                new ShipUpgradesInfo()
+                new ShipUpgradesInfo(),
+                legality: new List<Legality> { Legality.XWA }
             );
 
             ModelInfo = new ShipModelInfo
