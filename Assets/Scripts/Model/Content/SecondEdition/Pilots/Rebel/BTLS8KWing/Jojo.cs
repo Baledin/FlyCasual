@@ -81,7 +81,8 @@ namespace Abilities.SecondEdition
                 HostShip,
                 TriggerTypes.OnAbilityDirect,
                 subType: UpgradeSubType.Bomb,
-                isRealDrop: false
+                isRealDrop: false,
+                onlyDrop: true
             );
 
             Triggers.ResolveTriggers(TriggerTypes.OnAbilityDirect, Triggers.FinishTrigger);
