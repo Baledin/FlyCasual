@@ -17,9 +17,9 @@ namespace UpgradesList.SecondEdition
                 addActions: new List<ActionInfo>()
                 {
                     new(typeof(CalculateAction)),
-                    new(typeof(RotateArcAction))
+                    new(typeof(ReinforceAction))
                 },
-                addActionLink: new LinkedActionInfo(typeof(RotateArcAction), typeof(CalculateAction), ActionColor.White),
+                addActionLink: new LinkedActionInfo(typeof(ReinforceAction), typeof(CalculateAction), ActionColor.White),
                 restriction: new ShipRestriction(typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy)),
                 abilityType: typeof(Abilities.SecondEdition.DefenceAssistMGK300Ability)
             );
@@ -40,7 +40,8 @@ namespace Abilities.SecondEdition
                 DiceModificationType.Change,
                 1,
                 new List<DieSide> { DieSide.Crit },
-                DieSide.Success);
+                sideCanBeChangedTo: DieSide.Success,
+                timing: DiceModificationTimingType.CompareResults);
         }
         public override void DeactivateAbility()
         {
@@ -49,7 +50,7 @@ namespace Abilities.SecondEdition
 
         private bool CheckConditions()
         {
-            if (HostShip.IsReinforced)
+            if (Combat.Defender == HostShip && HostShip.IsReinforced)
             {
                 if (HostShip.Tokens.HasToken(typeof(Tokens.ReinforceForeToken)))
                 {
