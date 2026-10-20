@@ -4,7 +4,6 @@ using Content;
 using Obstacles;
 using Ship;
 using System.Collections.Generic;
-using System.Linq;
 using Upgrade;
 
 namespace Ship.SecondEdition.TIERbHeavy
@@ -99,11 +98,9 @@ namespace Abilities.SecondEdition
         private void OfferAction(object sender, System.EventArgs e)
         {
             List<GenericAction> actions = HostShip.GetAvailableActions();
-            List<GenericAction> actionsCanBePerformedWhileStressed = actions
-                .Select(a => { a.CanBePerformedWhileStressed = true; return a; }).ToList();
 
             Selection.ThisShip.AskPerformFreeAction(
-                actionsCanBePerformedWhileStressed,
+                actions,
                 () =>
                 {
                     HostShip.SpendCharge();
