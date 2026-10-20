@@ -1,6 +1,7 @@
 using Actions;
 using ActionsList;
 using Arcs;
+using Content;
 using System.Collections.Generic;
 using Upgrade;
 
@@ -21,7 +22,8 @@ namespace UpgradesList.SecondEdition
                 },
                 addActionLink: new LinkedActionInfo(typeof(ReinforceAction), typeof(CalculateAction), ActionColor.White),
                 restriction: new ShipRestriction(typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy)),
-                abilityType: typeof(Abilities.SecondEdition.DefenceAssistMGK300Ability)
+                abilityType: typeof(Abilities.SecondEdition.DefenceAssistMGK300Ability),
+                legalityInfo: new List<Legality> { Legality.XWA }
             );
         }
     }
