@@ -21,6 +21,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                     UpgradeType.Cannon,
                     UpgradeType.Cannon,
                     UpgradeType.Gunner,
+                    UpgradeType.Tech,
                     UpgradeType.Modification,
                     UpgradeType.Configuration
                 },
