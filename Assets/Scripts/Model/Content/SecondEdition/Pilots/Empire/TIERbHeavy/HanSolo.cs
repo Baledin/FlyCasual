@@ -105,16 +105,23 @@ namespace Abilities.SecondEdition
 
             List<GenericAction> actions = HostShip.GetAvailableActions();
 
+            HostShip.BeforeActionIsPerformed += PayChargeCost;
             Selection.ThisShip.AskPerformFreeAction(
                 actions,
                 () =>
                 {
-                    HostShip.SpendCharge();
+                    HostShip.BeforeActionIsPerformed -= PayChargeCost;
                     Triggers.FinishTrigger();
                 },
                 "Han Solo",
                 "You may spend a charge to perform an action",
                 HostUpgrade);
+        }
+
+        private void PayChargeCost(GenericAction action, ref bool isFreeAction)
+        {
+            HostShip.BeforeActionIsPerformed -= PayChargeCost;
+            HostShip.SpendCharge();
         }
     }
 }
