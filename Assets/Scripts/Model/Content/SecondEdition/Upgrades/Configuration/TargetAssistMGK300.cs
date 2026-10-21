@@ -3,6 +3,8 @@ using ActionsList;
 using BoardTools;
 using Remote;
 using Ship;
+using Ship.SecondEdition.TIERbHeavy;
+using Ship.SecondEdition.TIERbHeavyFO;
 using System;
 using System.Collections.Generic;
 using Tokens;
@@ -21,10 +23,10 @@ namespace UpgradesList.SecondEdition
                 addActions: new List<ActionInfo>()
                 {
                     new ActionInfo(typeof(CalculateAction)),
-                    new ActionInfo(typeof(RotateArcAction)) 
+                    new ActionInfo(typeof(RotateArcAction))
                 },
                 addActionLink: new LinkedActionInfo(typeof(RotateArcAction), typeof(CalculateAction), ActionColor.White),
-                restriction: new ShipRestriction(typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy)),
+                restriction: new ShipRestriction(typeof(TIERbHeavy), typeof(TIERbHeavyFO)),
                 abilityType: typeof(Abilities.SecondEdition.TargetAssistMGK300Ability)
             );
         }

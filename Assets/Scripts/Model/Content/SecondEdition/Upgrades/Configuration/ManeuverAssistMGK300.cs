@@ -2,6 +2,8 @@
 using ActionsList;
 using Movement;
 using Ship;
+using Ship.SecondEdition.TIERbHeavy;
+using Ship.SecondEdition.TIERbHeavyFO;
 using System.Collections.Generic;
 using Upgrade;
 
@@ -18,10 +20,10 @@ namespace UpgradesList.SecondEdition
                 addActions: new List<ActionInfo>()
                 {
                     new ActionInfo(typeof(CalculateAction)),
-                    new ActionInfo(typeof(BarrelRollAction)) 
+                    new ActionInfo(typeof(BarrelRollAction))
                 },
                 addActionLink: new LinkedActionInfo(typeof(BarrelRollAction), typeof(CalculateAction), ActionColor.Red),
-                restriction: new ShipRestriction(typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy)),
+                restriction: new ShipRestriction(typeof(TIERbHeavy), typeof(TIERbHeavyFO)),
                 abilityType: typeof(Abilities.SecondEdition.ManeuverAssistMGK300Ability)
             );
         }
