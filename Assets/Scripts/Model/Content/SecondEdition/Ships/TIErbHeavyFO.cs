@@ -39,8 +39,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 legality: new List<Legality> { Legality.XWA }
             );
 
-            // TODO Check the letter once it's in the font file
-            ShipIconLetter = 'J';
+            ShipIconLetter = '¤';
 
             ModelInfo = new ShipModelInfo
             (
