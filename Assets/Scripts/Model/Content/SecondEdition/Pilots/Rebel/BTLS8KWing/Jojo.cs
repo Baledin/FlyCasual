@@ -1,6 +1,8 @@
 using ActionsList;
+using BoardTools;
 using Bombs;
 using Content;
+using Movement;
 using SubPhases;
 using System;
 using System.Collections.Generic;
@@ -77,15 +79,24 @@ namespace Abilities.SecondEdition
         {
             DecisionSubPhase.ConfirmDecisionNoCallback();
 
+            HostShip.OnGetAvailableBombDropTemplatesNoConditions += AddDropTemplate;
+
             BombsManager.RegisterBombDropTriggerIfAvailable(
                 HostShip,
                 TriggerTypes.OnAbilityDirect,
                 subType: UpgradeSubType.Bomb,
-                isRealDrop: false,
-                onlyDrop: true
+                isRealDrop: false
             );
 
             Triggers.ResolveTriggers(TriggerTypes.OnAbilityDirect, Triggers.FinishTrigger);
+        }
+
+        private void AddDropTemplate(List<ManeuverTemplate> availableTemplates, GenericUpgrade upgrade)
+        {
+            if (upgrade.UpgradeInfo.SubType != UpgradeSubType.Bomb) return;
+            availableTemplates.Clear();
+            availableTemplates.Add(new ManeuverTemplate(ManeuverBearing.ReverseStraight, ManeuverDirection.Forward,
+                ManeuverSpeed.Speed1, isBombTemplate: true));
         }
 
     }
