@@ -97,6 +97,12 @@ namespace Abilities.SecondEdition
 
         private void OfferAction(object sender, System.EventArgs e)
         {
+            if (HostShip.State.Charges <= 0)
+            {
+                Triggers.FinishTrigger();
+                return;
+            }
+
             List<GenericAction> actions = HostShip.GetAvailableActions();
 
             Selection.ThisShip.AskPerformFreeAction(
