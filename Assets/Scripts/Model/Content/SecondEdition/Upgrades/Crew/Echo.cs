@@ -19,13 +19,24 @@ namespace UpgradesList.SecondEdition
                 name: "Echo",
                 type: UpgradeType.Crew,
                 cost: 5,
-                restrictions: new UpgradeCardRestrictionsAny(new FactionRestriction(Faction.Republic), new TagRestriction(Tags.BadBatch)),
+                restriction: new EchoCrewUpgradeRestriction(),
                 isLimited: true,
                 charges: 2,
                 regensCharges: true,
                 abilityType: typeof(EchoCrewAbility),
                 legalityInfo: new() { Legality.XWA }
             );
+        }
+    }
+}
+
+namespace Upgrade
+{
+    public class EchoCrewUpgradeRestriction : UpgradeCardRestriction
+    {
+        public override bool IsAllowedForShip(GenericShip ship)
+        {
+            return ship.PilotInfo.Faction == Faction.Republic || Global.SquadBuilder.CurrentSquad.Ships.Any(sl => (sl.Instance.PilotInfo as PilotCardInfo25).Tags.Contains(Tags.BadBatch));
         }
     }
 }
