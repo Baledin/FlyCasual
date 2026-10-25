@@ -43,7 +43,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
 
             ModelInfo = new ShipModelInfo
             (
-                "TIE Heavy",
+                "TIE rb Heavy FO",
                 "Default",
                 new Vector3(-3.73f, 7.9f, 5.55f),
                 2.3f
@@ -108,7 +108,6 @@ namespace Ship.SecondEdition.TIERbHeavyFO
             );
 
             ShipAbilities.Add(new Abilities.SecondEdition.AutomatedCannons());
-
         }
     }
 }
@@ -147,8 +146,6 @@ namespace Abilities.SecondEdition
             HostShip.OnGetAvailableArcFacings -= RestrictArcFacings;
             HostShip.OnActionIsPerformed -= OfferTurretRotation;
         }
-
-
 
         private void RestrictArcFacings(List<ArcFacing> facings)
         {
