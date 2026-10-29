@@ -35,6 +35,8 @@ namespace Ship.SecondEdition.ResistanceRacerYellow
                 },
                 legality: new List<Legality>() { Legality.XWA }
             );
+
+            PilotNameCanonical = "bokeevil-specialoperations";
         }
     }
 }
@@ -64,19 +66,32 @@ namespace Abilities.SecondEdition
 
         private void AskRemoveDisarm(object sender, EventArgs e)
         {
-            AskToUseAbility(
-                descriptionShort: HostShip.PilotInfo.PilotName,
-                descriptionLong: "Remove a disarm token?",
-                useByDefault: AlwaysUseByDefault,
-                useAbility: RemoveDisarm,
-                imageHolder: HostShip,
-                requiredPlayer: HostShip.Owner.PlayerNo
-            );
+            if (alwaysUseAbility)
+            {
+                RemoveDisarm(Triggers.FinishTrigger);
+            }
+            else
+            {
+                AskToUseAbility(
+                    descriptionShort: HostShip.PilotInfo.PilotName,
+                    descriptionLong: "Remove a disarm token?",
+                    useByDefault: AlwaysUseByDefault,
+                    useAbility: RemoveDisarm,
+                    showAlwaysUseOption: true,
+                    imageHolder: HostShip,
+                    requiredPlayer: HostShip.Owner.PlayerNo
+                );
+            }
         }
 
         private void RemoveDisarm(object sender, EventArgs e)
         {
-            HostShip.Tokens.RemoveToken(typeof(WeaponsDisabledToken), DecisionSubPhase.ConfirmDecision);
+            RemoveDisarm(DecisionSubPhase.ConfirmDecision);
+        }
+
+        private void RemoveDisarm(Action callback)
+        {
+            HostShip.Tokens.RemoveToken(typeof(WeaponsDisabledToken), callback);
         }
     }
 }
