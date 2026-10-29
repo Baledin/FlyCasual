@@ -24,6 +24,8 @@ namespace UpgradesList.SecondEdition
                 regensCharges: true,
                 legalityInfo: new() { Legality.XWA }
             );
+
+            NameCanonical = "admiraltrench-specialoperations";
         }
     }
 }
