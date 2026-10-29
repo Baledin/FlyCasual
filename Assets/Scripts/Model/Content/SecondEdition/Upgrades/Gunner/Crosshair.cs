@@ -23,6 +23,8 @@ namespace UpgradesList.SecondEdition
                 cost: 7,
                 legalityInfo: new() { Legality.XWA }
             );
+
+            NameCanonical = "crosshair-specialoperations";
         }
     }
 }
