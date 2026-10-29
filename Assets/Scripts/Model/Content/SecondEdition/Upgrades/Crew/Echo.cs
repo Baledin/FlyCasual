@@ -26,6 +26,8 @@ namespace UpgradesList.SecondEdition
                 abilityType: typeof(EchoCrewAbility),
                 legalityInfo: new() { Legality.XWA }
             );
+
+            NameCanonical = "echo-specialoperations";
         }
     }
 }
