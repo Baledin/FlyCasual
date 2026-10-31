@@ -18,7 +18,7 @@ namespace Ship.SecondEdition.ResistanceRacerYellow
         {
             ShipInfo = new ShipCardInfo25
             (
-                shipName: "Resistance Racer",
+                shipName: "Resistance Racer Yellow",
                 baseSize: BaseSize.Small,
                 factionData: new FactionData
                 (
