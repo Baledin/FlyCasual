@@ -40,6 +40,7 @@ namespace Ship.SecondEdition.TIERbHeavy
                 charges: 1,
                 regensCharges: 1
             );
+            PilotNameCanonical = "hansolo-specialoperatives";
         }
     }
 }
