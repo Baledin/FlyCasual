@@ -37,6 +37,7 @@ namespace Ship.SecondEdition.BTLS8KWing
                     UpgradeType.Configuration
                 }
             );
+            PilotNameCanonical = "jojo-specialoperatives";
         }
     }
 }
