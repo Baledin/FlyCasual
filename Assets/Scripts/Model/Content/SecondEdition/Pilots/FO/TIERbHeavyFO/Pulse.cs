@@ -3,6 +3,7 @@ using Content;
 using Ship;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Upgrade;
 
 namespace Ship.SecondEdition.TIERbHeavyFO
@@ -37,6 +38,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 seImageNumber: 100,
                 legality: new List<Legality> { Legality.XWA }
             );
+            PilotNameCanonical = "pulse-specialoperatives";
         }
     }
 }
@@ -66,7 +68,7 @@ namespace Abilities.SecondEdition
         {
             AskToUseAbility(descriptionShort: "Pulse",
                 descriptionLong: "You may spend your Reinforce token to perform an action",
-                useByDefault: NeverUseByDefault,
+                useByDefault: HaveAllEnemiesFiredAlready,
                 useAbility: DoPulseAbility,
                 dontUseAbility: DontDoPulseAbility,
                 showAlwaysUseOption: false,
@@ -78,6 +80,11 @@ namespace Abilities.SecondEdition
         {
             SubPhases.DecisionSubPhase.ConfirmDecisionNoCallback();
             Triggers.FinishTrigger();
+        }
+
+        private bool HaveAllEnemiesFiredAlready()
+        {
+            return HostShip.Owner.EnemyShips.All(s => s.Value.PilotInfo.Initiative > HostShip.PilotInfo.Initiative);
         }
 
         private void DoPulseAbility(object sender, EventArgs e)
