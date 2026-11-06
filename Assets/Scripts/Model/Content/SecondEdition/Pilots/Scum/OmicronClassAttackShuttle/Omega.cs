@@ -39,7 +39,7 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
                 legality: new List<Legality>() { Legality.XWA }
             );
 
-            PilotNameCanonical = "omega-specialoperations";
+            PilotNameCanonical = "omega-specialoperatives";
         }
     }
 }
