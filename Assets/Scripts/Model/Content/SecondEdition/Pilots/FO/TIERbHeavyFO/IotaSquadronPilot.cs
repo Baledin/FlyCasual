@@ -31,6 +31,8 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 },
                 legality: new List<Legality> { Legality.XWA }
             );
+
+            PilotNameCanonical = "iotasquadronpilot-specialoperatives";
         }
     }
 }
