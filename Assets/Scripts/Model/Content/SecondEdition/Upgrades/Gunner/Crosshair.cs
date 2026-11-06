@@ -24,7 +24,7 @@ namespace UpgradesList.SecondEdition
                 legalityInfo: new() { Legality.XWA }
             );
 
-            NameCanonical = "crosshair-specialoperations";
+            NameCanonical = "crosshair-specialoperatives";
         }
     }
 }
