@@ -28,7 +28,7 @@ namespace Ship.SecondEdition.ResistanceRacerBlue
                 legality: new() { Legality.XWA }
             );
 
-            PilotNameCanonical = "torradoza-specialoperations";
+            PilotNameCanonical = "torradoza-specialoperatives";
         }
     }
 }
