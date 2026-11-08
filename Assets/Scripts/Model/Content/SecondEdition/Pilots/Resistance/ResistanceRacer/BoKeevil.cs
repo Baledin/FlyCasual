@@ -36,7 +36,7 @@ namespace Ship.SecondEdition.ResistanceRacerYellow
                 legality: new List<Legality>() { Legality.XWA }
             );
 
-            PilotNameCanonical = "bokeevil-specialoperations";
+            PilotNameCanonical = "bokeevil-specialoperatives";
         }
     }
 }
