@@ -37,13 +37,13 @@ namespace Abilities.SecondEdition
         public override void ActivateAbility()
         {
             HostShip.OnAttackStartAsAttacker += RegisterUseAbility;
-            Phases.Events.OnRoundEnd += ClearIsAbilityUsedFlag;
+            Phases.Events.OnRoundEnd += Cleanup;
         }
 
         public override void DeactivateAbility()
         {
             HostShip.OnAttackStartAsAttacker -= RegisterUseAbility;
-            Phases.Events.OnRoundEnd -= ClearIsAbilityUsedFlag;
+            Phases.Events.OnRoundEnd -= Cleanup;
         }
 
         private void RegisterUseAbility()
@@ -71,7 +71,7 @@ namespace Abilities.SecondEdition
 
             HostShip.AfterGotNumberOfAttackDice += AddAttackDie;
             HostShip.OnShotHitAsAttacker += RegisterCancelHits;
-            HostShip.OnAttackMissedAsAttacker += RegisterBonusAttack;
+            HostShip.OnAttackMissedAsAttacker += RegisterMissedAttack;
 
             DecisionSubPhase.ConfirmDecision();
         }
@@ -83,7 +83,7 @@ namespace Abilities.SecondEdition
 
         private void RegisterCancelHits()
         {
-            HostShip.OnAttackMissedAsAttacker -= RegisterBonusAttack;
+            HostShip.OnAttackMissedAsAttacker -= RegisterMissedAttack;
 
             Combat.DiceRollAttack = new(DiceKind.Attack, 0, DiceRollCheckType.Combat);
 
@@ -109,22 +109,43 @@ namespace Abilities.SecondEdition
             Combat.Defender.Damage.TryResolveDamage(1, damage, Triggers.FinishTrigger);
         }
 
-        private void RegisterBonusAttack()
+        private void RegisterMissedAttack()
         {
-            if (!HostShip.IsCannotAttackSecondTime)
-                RegisterAbilityTrigger(TriggerTypes.OnCombatCheckExtraAttack, AddBonusAttack);
+            HostShip.OnAttackMissedAsAttacker -= RegisterMissedAttack;
+
+            HostShip.OnCombatCheckExtraAttack += RegisterBonusAttack;
+        }
+
+        private void RegisterBonusAttack(GenericShip ship)
+        {
+            HostShip.OnCombatCheckExtraAttack -= RegisterBonusAttack;
+
+            RegisterAbilityTrigger(TriggerTypes.OnCombatCheckExtraAttack, AddBonusAttack);
         }
 
         private void Cleanup()
         {
             defender = null;
+            ClearIsAbilityUsedFlag();
             HostShip.AfterGotNumberOfAttackDice -= AddAttackDie;
             HostShip.OnShotHitAsAttacker -= RegisterCancelHits;
+            HostShip.OnAttackMissedAsAttacker -= RegisterMissedAttack;
+            HostShip.OnCombatCheckExtraAttack -= RegisterBonusAttack;
         }
 
         private void AddBonusAttack(object sender, EventArgs e)
         {
-            HostShip.OnAttackMissedAsAttacker -= RegisterBonusAttack;
+            HostShip.OnAttackMissedAsAttacker -= RegisterMissedAttack;
+
+            if (HostShip.IsCannotAttackSecondTime)
+            {
+                Messages.ShowErrorToHuman($"{HostShip.PilotInfo.PilotName} cannot make additional attacks");
+                Cleanup();
+                Triggers.FinishTrigger();
+                return;
+            }
+
+            HostShip.IsCannotAttackSecondTime = true;
 
             Combat.StartSelectAttackTarget(
                 HostShip,
@@ -137,12 +158,6 @@ namespace Abilities.SecondEdition
             );
         }
 
-        private void DisallowSecondAttack()
-        {
-            HostShip.IsCannotAttackSecondTime = true;
-            HostShip.AfterAttackWindow -= DisallowSecondAttack;
-        }
-
         private bool SameTargetPrimaryWeaponOnly(GenericShip ship, IShipWeapon weapon, bool isSilent)
         {
             return ship == defender && weapon is PrimaryWeaponClass;
@@ -150,20 +165,12 @@ namespace Abilities.SecondEdition
 
         private void FinishBonusAttack()
         {
-            if (Selection.ThisShip.IsAttackSkipped)
-            {
-                Cleanup();
-            }
-            else
-            {
-                HostShip.OnAttackFinish += CleanupBonusAttack;
-            }
-        }
-
-        private void CleanupBonusAttack(GenericShip ship)
-        {
-            HostShip.OnAttackFinish -= CleanupBonusAttack;
             Cleanup();
+
+            // If the bonus attack was skipped, allow bonus attacks again
+            if (HostShip.IsAttackSkipped) HostShip.IsCannotAttackSecondTime = false;
+
+            Triggers.FinishTrigger();
         }
     }
 }
