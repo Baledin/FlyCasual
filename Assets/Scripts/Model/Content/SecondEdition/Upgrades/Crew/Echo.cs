@@ -27,7 +27,7 @@ namespace UpgradesList.SecondEdition
                 legalityInfo: new() { Legality.XWA }
             );
 
-            NameCanonical = "echo-specialoperations";
+            NameCanonical = "echo-specialoperatives";
         }
     }
 }
