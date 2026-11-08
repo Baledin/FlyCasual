@@ -25,7 +25,7 @@ namespace UpgradesList.SecondEdition
                 legalityInfo: new() { Legality.XWA }
             );
 
-            NameCanonical = "admiraltrench-specialoperations";
+            NameCanonical = "admiraltrench-specialoperatives";
         }
     }
 }
