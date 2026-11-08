@@ -79,15 +79,10 @@ namespace Abilities.SecondEdition
         private void AddAttackDie(ref int count)
         {
             count++;
-            HostShip.AfterGotNumberOfAttackDice -= AddAttackDie;
         }
 
         private void RegisterCancelHits()
         {
-            Cleanup();
-
-            defender = null;
-
             Triggers.RegisterTrigger(new Trigger()
             {
                 Name = $"{HostUpgrade.UpgradeInfo.Name} effect",
@@ -102,6 +97,8 @@ namespace Abilities.SecondEdition
             Combat.DiceRollAttack.CancelAllResults();
             Combat.DiceRollAttack.RemoveAllFailures();
 
+            Cleanup();
+
             DamageSourceEventArgs damage = new()
             {
                 Source = HostShip,
@@ -113,13 +110,13 @@ namespace Abilities.SecondEdition
 
         private void RegisterBonusAttack()
         {
-            Cleanup();
-
             RegisterAbilityTrigger(TriggerTypes.OnCombatCheckExtraAttack, AddBonusAttack);
         }
 
         private void Cleanup()
         {
+            defender = null;
+            HostShip.AfterGotNumberOfAttackDice -= AddAttackDie;
             HostShip.OnAttackHitAsAttacker -= RegisterCancelHits;
             HostShip.OnAttackMissedAsAttacker -= RegisterBonusAttack;
         }
@@ -130,24 +127,36 @@ namespace Abilities.SecondEdition
                 HostShip,
                 FinishBonusAttack,
                 abilityName: HostUpgrade.UpgradeInfo.Name,
-                description: $"Select a target for bonus attack",
+                description: $"{HostUpgrade.UpgradeInfo.Name}: You may perform a bonus primary attack against {defender.PilotInfo.PilotName}.",
                 showSkipButton: true,
                 imageSource: HostUpgrade,
-                extraAttackFilter: SameTargetOnly
+                extraAttackFilter: SameTargetPrimaryWeaponOnly
             );
-
         }
 
-        private bool SameTargetOnly(GenericShip ship, IShipWeapon weapon, bool isSilent)
+        private bool SameTargetPrimaryWeaponOnly(GenericShip ship, IShipWeapon weapon, bool isSilent)
         {
             return ship == defender && weapon is PrimaryWeaponClass;
         }
 
         private void FinishBonusAttack()
         {
-            defender = null;
+            if (Selection.ThisShip.IsAttackSkipped)
+            {
+                Cleanup();
+            }
+            else
+            {
+                HostShip.OnAttackFinish += CleanupBonusAttack;
+            }
 
             Triggers.FinishTrigger();
+        }
+
+        private void CleanupBonusAttack(GenericShip ship)
+        {
+            HostShip.OnAttackFinish -= CleanupBonusAttack;
+            Cleanup();
         }
     }
 }
