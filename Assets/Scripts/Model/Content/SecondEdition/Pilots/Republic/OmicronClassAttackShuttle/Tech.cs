@@ -20,6 +20,7 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
                 loadoutValue: 15,
                 isLimited: true,
                 charges: 2,
+                regensCharges: 1,
                 abilityType: typeof(TechAbility),
                 tags: new()
                 {
