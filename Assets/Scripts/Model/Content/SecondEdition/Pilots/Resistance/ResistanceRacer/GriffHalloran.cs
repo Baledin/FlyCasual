@@ -29,7 +29,7 @@ namespace Ship.SecondEdition.ResistanceRacerBlack
                 legality: new List<Legality>() { Legality.XWA }
             );
 
-            PilotNameCanonical = "griffhalloran-specialoperations";
+            PilotNameCanonical = "griffhalloran-specialoperatives";
         }
     }
 }
