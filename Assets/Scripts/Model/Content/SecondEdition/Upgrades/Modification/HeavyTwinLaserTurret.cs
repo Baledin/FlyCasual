@@ -56,7 +56,7 @@ namespace Abilities.SecondEdition
         {
             AskToUseAbility(
                 descriptionShort: HostUpgrade.UpgradeInfo.Name,
-                descriptionLong: "Gain an extra attack die? If you do and the attack hits, the defender suffers 1 hit damage, then cancel all dice results.\nIf the attack misses, you may perform the same attack as a bonus attack against the same target.",
+                descriptionLong: "Gain an extra attack die? If you do and the attack hits, the defender suffers 1 non-crit damage, then cancel all dice results.\nIf the attack misses, you may perform the same attack as a bonus attack against the same target.",
                 useByDefault: AlwaysUseByDefault,
                 useAbility: UseTurret,
                 imageHolder: HostUpgrade,
@@ -70,7 +70,7 @@ namespace Abilities.SecondEdition
             defender = Combat.Defender;
 
             HostShip.AfterGotNumberOfAttackDice += AddAttackDie;
-            HostShip.OnAttackHitAsAttacker += RegisterCancelHits;
+            HostShip.OnShotHitAsAttacker += RegisterCancelHits;
             HostShip.OnAttackMissedAsAttacker += RegisterBonusAttack;
 
             DecisionSubPhase.ConfirmDecision();
@@ -83,6 +83,10 @@ namespace Abilities.SecondEdition
 
         private void RegisterCancelHits()
         {
+            HostShip.OnAttackMissedAsAttacker -= RegisterBonusAttack;
+
+            Combat.DiceRollAttack = new(DiceKind.Attack, 0, DiceRollCheckType.Combat);
+
             Triggers.RegisterTrigger(new Trigger()
             {
                 Name = $"{HostUpgrade.UpgradeInfo.Name} effect",
@@ -94,9 +98,6 @@ namespace Abilities.SecondEdition
 
         private void CancelHits(object sender, EventArgs e)
         {
-            Combat.DiceRollAttack.CancelAllResults();
-            Combat.DiceRollAttack.RemoveAllFailures();
-
             Cleanup();
 
             DamageSourceEventArgs damage = new()
@@ -110,19 +111,21 @@ namespace Abilities.SecondEdition
 
         private void RegisterBonusAttack()
         {
-            RegisterAbilityTrigger(TriggerTypes.OnCombatCheckExtraAttack, AddBonusAttack);
+            if (!HostShip.IsCannotAttackSecondTime)
+                RegisterAbilityTrigger(TriggerTypes.OnCombatCheckExtraAttack, AddBonusAttack);
         }
 
         private void Cleanup()
         {
             defender = null;
             HostShip.AfterGotNumberOfAttackDice -= AddAttackDie;
-            HostShip.OnAttackHitAsAttacker -= RegisterCancelHits;
-            HostShip.OnAttackMissedAsAttacker -= RegisterBonusAttack;
+            HostShip.OnShotHitAsAttacker -= RegisterCancelHits;
         }
 
         private void AddBonusAttack(object sender, EventArgs e)
         {
+            HostShip.OnAttackMissedAsAttacker -= RegisterBonusAttack;
+
             Combat.StartSelectAttackTarget(
                 HostShip,
                 FinishBonusAttack,
@@ -132,6 +135,12 @@ namespace Abilities.SecondEdition
                 imageSource: HostUpgrade,
                 extraAttackFilter: SameTargetPrimaryWeaponOnly
             );
+        }
+
+        private void DisallowSecondAttack()
+        {
+            HostShip.IsCannotAttackSecondTime = true;
+            HostShip.AfterAttackWindow -= DisallowSecondAttack;
         }
 
         private bool SameTargetPrimaryWeaponOnly(GenericShip ship, IShipWeapon weapon, bool isSilent)
@@ -149,8 +158,6 @@ namespace Abilities.SecondEdition
             {
                 HostShip.OnAttackFinish += CleanupBonusAttack;
             }
-
-            Triggers.FinishTrigger();
         }
 
         private void CleanupBonusAttack(GenericShip ship)
