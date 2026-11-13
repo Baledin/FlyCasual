@@ -46,7 +46,6 @@ namespace Actions
 
 namespace ActionsList
 {
-
     public class CoordinateAction : GenericAction
     {
         protected CoordinateActionData CoordinateActionData;
@@ -269,10 +268,14 @@ namespace SubPhases
 
         protected bool FilterCoordinateTargets(GenericShip ship)
         {
-            return ship.Owner.PlayerNo == Selection.ThisShip.Owner.PlayerNo
+            bool result = ship.Owner.PlayerNo == Selection.ThisShip.Owner.PlayerNo
                 && Board.CheckInRange(Selection.ThisShip, ship, MinRange, MaxRange, RangeCheckReason.CoordinateAction)
                 && ship.CanBeCoordinated
                 && Selection.ThisShip.CallCheckCanCoordinate(ship);
+
+            ship.CallActionTargetIsAllowed(HostAction, ref result);
+
+            return result;
         }
 
         protected void SelectCoordinateTarget()

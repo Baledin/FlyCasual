@@ -257,7 +257,14 @@ namespace SubPhases
 
         private bool FilterTargetLockTargets(ITargetLockable target)
         {
-            return Rules.TargetLocks.TargetLockIsAllowed(Selection.ThisShip, target);
+            bool result = Rules.TargetLocks.TargetLockIsAllowed(Selection.ThisShip, target);
+
+            if (target is GenericShip)
+            {
+                (target as GenericShip).CallActionTargetIsAllowed(HostAction, ref result);
+            }
+
+            return result;
         }
 
         private int GetTargetLockAiPriority(GenericShip ship)
