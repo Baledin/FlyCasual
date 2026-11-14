@@ -668,11 +668,11 @@ i.xwing-miniatures-ship-croccruiser:before {
 i.xwing-miniatures-ship-customizedyt1300lightfreighter:before {
   content: "W"; }
 
-i.xwing-miniatures-ship-delta7aethersprite:before {
-  content: "\\"; }
-
 i.xwing-miniatures-ship-droidtrifighter:before {
   content: "+"; }
+
+i.xwing-miniatures-ship-delta7aethersprite:before {
+  content: "\\"; }
 
 i.xwing-miniatures-ship-escapecraft:before {
   content: "X"; }
@@ -691,6 +691,9 @@ i.xwing-miniatures-ship-fireball:before {
 
 i.xwing-miniatures-ship-firesprayclasspatrolcraft:before {
   content: "f"; }
+
+i.xwing-miniatures-ship-firstordertierbheavy:before {
+  content: "¤"; }
 
 i.xwing-miniatures-ship-g1astarfighter:before {
   content: "n"; }
@@ -752,11 +755,17 @@ i.xwing-miniatures-ship-nantexclassstarfighter:before {
 i.xwing-miniatures-ship-nimbusclassvwing:before {
   content: ","; }
 
+i.xwing-miniatures-ship-omicronclassattackshuttle:before {
+  content: "£"; }
+
 i.xwing-miniatures-ship-quadrijettransferspacetug:before {
   content: "q"; }
 
 i.xwing-miniatures-ship-raiderclasscorvette:before {
   content: "3"; }
+
+i.xwing-miniatures-ship-resistanceracer:before {
+  content: "¥"; }
 
 i.xwing-miniatures-ship-resistancetransport:before {
   content: ">"; }
@@ -778,6 +787,9 @@ i.xwing-miniatures-ship-scavengedyt1300:before {
 
 i.xwing-miniatures-ship-scurrgh6bomber:before {
   content: "H"; }
+
+i.xwing-miniatures-ship-sheathipede1classshuttle:before {
+  content: "¢"; }
 
 i.xwing-miniatures-ship-sheathipedeclassshuttle:before {
   content: "%"; }
@@ -821,7 +833,7 @@ i.xwing-miniatures-ship-tieddefender:before {
 i.xwing-miniatures-ship-tiefofighter:before {
   content: "O"; }
 
-i.xwing-miniatures-ship-tieininterceptor:before {
+i.xwing-miniatures-ship-tieinterceptor:before {
   content: "I"; }
 
 i.xwing-miniatures-ship-tielnfighter:before {
