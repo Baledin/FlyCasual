@@ -50,7 +50,7 @@ namespace Abilities.SecondEdition
                 aiPriority: GetAiPriority,
                 modificationType: DiceModificationType.Add,
                 count: 1,
-                sidesCanBeSelected: new() { DieSide.Success },
+                sideCanBeChangedTo: DieSide.Success,
                 payAbilityCost: SelectShipToTakeDamage
             );
         }
@@ -86,20 +86,21 @@ namespace Abilities.SecondEdition
 
         private void SelectShipToTakeDamage(Action<bool> action)
         {
-            // TODO do we need to pause current combat to select opponent?
             SelectTargetForAbility(
                 name: HostShip.PilotInfo.PilotName,
                 description: "Select a droid ship to take damage",
                 selectTargetAction: DamageFriendly,
                 filterTargets: IsFriendlyDroidShipAtCloseRange,
                 getAiPriority: GetAiPriority,
-                subphaseOwnerPlayerNo: HostShip.Owner.PlayerNo
+                subphaseOwnerPlayerNo: HostShip.Owner.PlayerNo,
+                callback: delegate { action(true); },
+                onSkip: delegate { action(false); }
             );
         }
 
         private void DamageFriendly()
         {
-            DealDamageToShip(Selection.ThisShip, 1, false, SelectShipSubPhase.FinishSelection);
+            DealDamageToShip(TargetShip, 1, false, SelectShipSubPhase.FinishSelection);
         }
     }
 }
