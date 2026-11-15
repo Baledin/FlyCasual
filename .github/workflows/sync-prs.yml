@@ -3,7 +3,7 @@ name: Sync dev into open PRs
 on:
   push:
     branches:
-      - dev
+      - development
 
 permissions:
   pull-requests: write
@@ -21,7 +21,7 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: 'open',
-              base: 'dev'
+              base: 'development'
             });
 
             for (const pr of pulls) {
