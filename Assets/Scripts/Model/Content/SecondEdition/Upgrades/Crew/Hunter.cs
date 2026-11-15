@@ -23,6 +23,8 @@ namespace UpgradesList.SecondEdition
                 restriction: new HunterCrewRestriction(),
                 legalityInfo: new() { Legality.XWA }
             );
+
+            NameCanonical = "hunter-specialoperatives";
         }
     }
 }
