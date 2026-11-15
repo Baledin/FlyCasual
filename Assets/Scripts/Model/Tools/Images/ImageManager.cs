@@ -6,6 +6,7 @@ using UnityEngine;
 /// <summary>
 /// ImageUrl is kept as the property name for compatibility, but its value is now a local card image path:
 /// relative to Resources/Sprites/Cards/, without file extension (for example "Pilots/lukeskywalker").
+/// Card images should be marked as Sprite (2D and UI) in Single Image mode, Generate MipMaps disabled, Alpha is Transparency, and Wrap Mode set to Clamp
 /// </summary>
 public interface IImageHolder
 {
