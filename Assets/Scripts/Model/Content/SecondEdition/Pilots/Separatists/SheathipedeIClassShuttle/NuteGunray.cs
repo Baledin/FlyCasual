@@ -30,6 +30,8 @@ namespace Ship.SecondEdition.SheathipedeIClassShuttle
                 },
                 legality: new() { Legality.XWA }
             );
+
+            PilotNameCanonical = "nutegunray-specialoperatives";
         }
     }
 }
