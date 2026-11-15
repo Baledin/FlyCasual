@@ -38,6 +38,8 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 },
                 legality: new() { Legality.XWA }
             );
+
+            PilotNameCanonical = "disruptor-specialoperatives";
         }
     }
 }
