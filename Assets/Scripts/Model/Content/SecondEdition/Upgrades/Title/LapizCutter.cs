@@ -1,9 +1,9 @@
 using ActionsList;
 using Content;
-using Ship.SecondEdition.SheathipedeClassShuttle;
+using Ship.SecondEdition.SheathipedeIClassShuttle;
 using Upgrade;
 
-namespace UpgradesList
+namespace UpgradesList.SecondEdition
 {
     public class LapizCutter : GenericUpgrade
     {
@@ -17,7 +17,7 @@ namespace UpgradesList
                 addSlot: new(UpgradeType.Crew),
                 forbidSlot: UpgradeType.TacticalRelay,
                 addAction: new(typeof(JamAction), source: this),
-                restrictions: new(new FactionRestriction(Faction.Separatists), new ShipRestriction(typeof(SheathipedeClassShuttle))),
+                restrictions: new(new FactionRestriction(Faction.Separatists), new ShipRestriction(typeof(SheathipedeIClassShuttle))),
                 legalityInfo: new() { Legality.XWA }
             );
 
