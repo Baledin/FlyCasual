@@ -19,7 +19,7 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
                 factionData: new CardInfo.FactionData(
                     new Dictionary<Faction, System.Type> {
                     { Faction.Scum, typeof(Omega) },
-                    { Faction.Republic, null } } // TODO: set image type
+                    { Faction.Republic, typeof(Hunter) } }
                 ),
                 arcInfo: new(new ShipArcInfo(ArcType.Front, 3), new ShipArcInfo(ArcType.Rear, 2)),
                 agility: 1,
@@ -39,7 +39,7 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
             ModelInfo = new ShipModelInfo
             (
                 "Omicron-Class Attack Shuttle",
-                "Old",
+                "Plain",
                 new Vector3(-3.25f, 7.1f, 5.55f),
                 2.5f
             );
