@@ -301,7 +301,7 @@ namespace Ship
 
         public Texture GetSkinTexture()
         {
-            string skinName = (PilotInfo as PilotCardInfo25).SkinName ?? ModelInfo.SkinName;
+            string skinName = string.IsNullOrWhiteSpace((PilotInfo as PilotCardInfo25).SkinName) ? ModelInfo.SkinName : (PilotInfo as PilotCardInfo25).SkinName;
             Texture skin = GetAvailableSkins().FirstOrDefault(n => n.name == skinName);
 
             if (skin == null)
