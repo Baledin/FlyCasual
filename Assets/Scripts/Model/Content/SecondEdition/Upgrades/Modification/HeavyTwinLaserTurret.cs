@@ -22,6 +22,8 @@ namespace UpgradesList.SecondEdition
                 abilityType: typeof(HeavyTwinLaserTurretAbility),
                 legalityInfo: new List<Legality>() { Legality.XWA }
             );
+
+            NameCanonical = "heavytwinlaserturret-specialoperatives";
         }
     }
 }
