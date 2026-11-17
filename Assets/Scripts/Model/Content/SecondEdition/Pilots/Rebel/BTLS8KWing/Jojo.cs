@@ -60,7 +60,7 @@ namespace Abilities.SecondEdition
         {
             if (action is SlamAction && !HostShip.IsBombAlreadyDropped)
             {
-                RegisterAbilityTrigger(TriggerTypes.OnAbilityDirect, AskUseAbility);
+                RegisterAbilityTrigger(TriggerTypes.OnActionIsPerformed, AskUseAbility);
             }
         }
 
