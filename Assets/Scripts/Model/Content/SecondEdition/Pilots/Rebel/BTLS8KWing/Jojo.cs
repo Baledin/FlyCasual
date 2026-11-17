@@ -96,7 +96,7 @@ namespace Abilities.SecondEdition
         {
             if (upgrade.UpgradeInfo.SubType != UpgradeSubType.Bomb) return;
             availableTemplates.Clear();
-            availableTemplates.Add(new ManeuverTemplate(ManeuverBearing.ReverseStraight, ManeuverDirection.Forward,
+            availableTemplates.Add(new ManeuverTemplate(ManeuverBearing.Straight, ManeuverDirection.Forward,
                 ManeuverSpeed.Speed1, isBombTemplate: true));
         }
 
