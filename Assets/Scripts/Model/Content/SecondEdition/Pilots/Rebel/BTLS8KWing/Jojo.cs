@@ -78,8 +78,6 @@ namespace Abilities.SecondEdition
 
         private void DropBomb(object sender, EventArgs e)
         {
-            DecisionSubPhase.ConfirmDecisionNoCallback();
-
             HostShip.OnGetAvailableBombDropTemplatesNoConditions += AddDropTemplate;
 
             BombsManager.RegisterBombDropTriggerIfAvailable(
@@ -89,7 +87,7 @@ namespace Abilities.SecondEdition
                 isRealDrop: false
             );
 
-            Triggers.ResolveTriggers(TriggerTypes.OnAbilityDirect, Triggers.FinishTrigger);
+            Triggers.ResolveTriggers(TriggerTypes.OnAbilityDirect, DecisionSubPhase.ConfirmDecision);
         }
 
         private void AddDropTemplate(List<ManeuverTemplate> availableTemplates, GenericUpgrade upgrade)
