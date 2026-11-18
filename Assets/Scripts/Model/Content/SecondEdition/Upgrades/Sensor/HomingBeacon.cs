@@ -94,21 +94,45 @@ namespace Abilities.SecondEdition
 
         private void UseHomingBeaconAcquireTargetLock()
         {
-            List<GenericShip> enemiesInFrontArc = HostShip.SectorsInfo.GetEnemiesInAllSectors()
-                .Single(a => a.Key == ArcFacing.Front).Value;
-
-            if (enemiesInFrontArc.Any() &&
-                enemiesInFrontArc.Any(a => HostShip.SectorsInfo.RangeToShipBySector(a, ArcType.Front) >= 1
-                                           && HostShip.SectorsInfo.RangeToShipBySector(a, ArcType.Front) <= 2))
+            if (HostShip.Owner.AnotherPlayer.Ships.Values.Any(FilterTargets))
             {
-                HostShip.SetTargetLockRange(1, 2);
-
-                HostShip.AskPerformFreeAction(new TargetLockAction() { CanBePerformedWhileStressed = true },
-                    delegate { HostUpgrade.State.SpendCharge(); ResetTargetLockRanges(); Triggers.FinishTrigger(); },
-                    descriptionShort: "Homing Beacon",
-                    descriptionLong: "You may acquire a target lock on an enemy ship in your front arc at range 1-2",
-                    imageHolder: HostShip);
+                RegisterAbilityTrigger(TriggerTypes.OnCombatPhaseEnd, AskAcquireLock);
             }
+        }
+
+        private void AskAcquireLock(object sender, EventArgs e)
+        {
+            SelectTargetForAbility(
+                selectTargetAction: AcquireLock,
+                filterTargets: FilterTargets,
+                getAiPriority: GetAiPriority,
+                subphaseOwnerPlayerNo: HostShip.Owner.PlayerNo,
+                name: HostShip.PilotInfo.PilotName,
+                description: "You may spend a charge to acquire a lock on an enemy ship in your front arc at range 1-2.",
+                imageSource: HostShip,
+                callback: Triggers.FinishTrigger
+            );
+        }
+
+        private void AcquireLock()
+        {
+            ActionsHolder.AcquireTargetLock(HostShip, TargetShip, PayCost, SelectShipSubPhase.FinishSelection);
+        }
+
+        private void PayCost()
+        {
+            HostUpgrade.State.SpendCharge();
+        }
+
+        private int GetAiPriority(GenericShip ship)
+        {
+            return 100 - HostShip.GetRangeToShip(ship);
+        }
+
+
+        private bool FilterTargets(GenericShip ship)
+        {
+            return HostShip.GetRangeToShip(ship) is >= 1 and <= 2 && HostShip.SectorsInfo.IsShipInSector(ship, ArcType.Front);
         }
 
         private void ResetTargetLockRanges()

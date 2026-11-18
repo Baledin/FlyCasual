@@ -34,9 +34,17 @@ namespace Abilities.SecondEdition
         {
             if (ActionsHolder.HasTargetLockOn(HostShip, Selection.AnotherShip))
             {
-                Messages.ShowInfo($"Fennec Shand: {Selection.AnotherShip.PilotInfo.PilotName} loses 1 attack die");
-                Combat.ChosenWeapon.WeaponInfo.AttackValue--;
+                Combat.Attacker.AfterGotNumberOfAttackDice += ReduceAttackDice;
             }
+        }
+
+        private void ReduceAttackDice(ref int count)
+        {
+            Combat.Attacker.AfterGotNumberOfAttackDice -= ReduceAttackDice;
+
+            Messages.ShowInfo($"Fennec Shand: {Selection.AnotherShip.PilotInfo.PilotName} loses 1 attack die");
+
+            count--;
         }
 
         private void RegisterFennecShandGunnerAttackAbility()
