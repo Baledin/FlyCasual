@@ -36,6 +36,8 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
 
             ShipAbilities.Add(new OmicronPoweredUpAbility());
 
+            ShipImageUrl = "Ships/Omega-v1";
+
             ModelInfo = new ShipModelInfo
             (
                 "Omicron-Class Attack Shuttle",
