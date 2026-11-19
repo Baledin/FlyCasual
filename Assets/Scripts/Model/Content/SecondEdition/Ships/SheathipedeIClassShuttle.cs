@@ -40,6 +40,8 @@ namespace Ship
                     new ShipUpgradesInfo()
                 );
 
+                ShipImageUrl = "Ships/Nuvo-v2";
+
                 ModelInfo = new ShipModelInfo
                 (
                     "Sheathipede I-class Shuttle",
