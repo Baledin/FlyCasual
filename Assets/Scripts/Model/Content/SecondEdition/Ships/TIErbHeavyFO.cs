@@ -39,6 +39,8 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 legality: new List<Legality> { Legality.XWA }
             );
 
+            ShipImageUrl = "Ships/DA-v1";
+
             ShipIconLetter = '¤';
 
             ModelInfo = new ShipModelInfo
