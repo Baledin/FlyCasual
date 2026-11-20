@@ -49,19 +49,26 @@ namespace Abilities.SecondEdition
         public override void ActivateAbility()
         {
             HostShip.OnMovementFinishSuccessfully += RegisterAskRemoveDisarm;
+            HostShip.OnSlam += RegisterAskRemoveDisarm;
         }
 
         public override void DeactivateAbility()
         {
             HostShip.OnMovementFinishSuccessfully -= RegisterAskRemoveDisarm;
+            HostShip.OnSlam -= RegisterAskRemoveDisarm;
         }
 
-        private void RegisterAskRemoveDisarm(GenericShip ship)
+        private void RegisterAskRemoveDisarm()
         {
             if (HostShip.Owner.AnotherPlayer.Ships.Values.Any(s => HostShip.GetRangeToShip(s) == 1) && HostShip.Tokens.GetTokens<WeaponsDisabledToken>().Count > 0)
             {
                 RegisterAbilityTrigger(TriggerTypes.OnMovementFinish, AskRemoveDisarm);
             }
+        }
+
+        private void RegisterAskRemoveDisarm(GenericShip ship)
+        {
+            RegisterAskRemoveDisarm();
         }
 
         private void AskRemoveDisarm(object sender, EventArgs e)
