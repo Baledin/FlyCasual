@@ -84,7 +84,7 @@ namespace Abilities.SecondEdition
 
         private bool HaveAllEnemiesFiredAlready()
         {
-            return HostShip.Owner.EnemyShips.All(s => s.Value.PilotInfo.Initiative > HostShip.PilotInfo.Initiative);
+            return HostShip.Owner.EnemyShips.All(s => s.Value.IsAttackPerformed);
         }
 
         private void DoPulseAbility(object sender, EventArgs e)
