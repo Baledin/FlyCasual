@@ -91,7 +91,7 @@ namespace Abilities.SecondEdition
         {
             SubPhases.DecisionSubPhase.ConfirmDecisionNoCallback();
 
-            HostShip.Tokens.RemoveToken(
+            HostShip.Tokens.SpendToken(
                 HostShip.Tokens.HasToken(typeof(Tokens.ReinforceForeToken))
                     ? typeof(Tokens.ReinforceForeToken)
                     : typeof(Tokens.ReinforceAftToken),
