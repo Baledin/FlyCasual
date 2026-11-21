@@ -46,6 +46,7 @@ namespace Abilities.SecondEdition
     public class BoKeevilAbility : GenericAbility
     {
         // After you fully execute a maneuver, if there is an enemy ship at range 1, you may remove a disarm token.
+
         public override void ActivateAbility()
         {
             HostShip.OnMovementFinishSuccessfully += RegisterAskRemoveDisarm;
