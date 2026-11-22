@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 namespace Ship.SecondEdition.ResistanceRacer
 {
-    public class ResistanceRacerBlue : GenericShip
+    public class ResistanceRacerBlue : ResistanceRacer
     {
         public ResistanceRacerBlue() : base()
         {
