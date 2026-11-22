@@ -33,6 +33,7 @@ namespace Ship.SecondEdition.BTLS8KWing
                     UpgradeType.Modification
                 },
                 seImageNumber: 63,
+                skinName: "Esege",
                 legality: new List<Legality>() { Legality.ExtendedLegal }
             );
         }
