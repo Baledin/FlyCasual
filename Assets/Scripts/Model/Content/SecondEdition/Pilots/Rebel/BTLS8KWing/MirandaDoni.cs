@@ -30,6 +30,7 @@ namespace Ship.SecondEdition.BTLS8KWing
                     UpgradeType.Modification
                 },
                 seImageNumber: 62,
+                skinName: "Miranda",
                 legality: new List<Legality>() { Legality.ExtendedLegal }
             );
         }
@@ -117,18 +118,14 @@ namespace Abilities.SecondEdition
 
         protected virtual string GetDefaultDecision()
         {
-            string result = "No";
-
             if (HostShip.State.ShieldsCurrent == 0)
             {
-                result = "Roll 1 fewer die to recover 1 shield";
+                return "Roll 1 fewer die to recover 1 shield";
             }
             else
             {
-                result = "Spend 1 shield to roll 1 extra die";
+                return "Spend 1 shield to roll 1 extra die";
             }
-
-            return result;
         }
 
         protected void RegisterRollExtraDice(object sender, System.EventArgs e)
