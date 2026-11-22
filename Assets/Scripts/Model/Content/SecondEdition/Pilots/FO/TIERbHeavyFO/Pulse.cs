@@ -5,6 +5,7 @@ using SubPhases;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Tokens;
 using Upgrade;
 
 namespace Ship.SecondEdition.TIERbHeavyFO
@@ -90,22 +91,52 @@ namespace Abilities.SecondEdition
 
         private void DoPulseAbility(object sender, EventArgs e)
         {
-            HostShip.Tokens.SpendToken(
-                HostShip.Tokens.HasToken(typeof(Tokens.ReinforceForeToken))
-                    ? typeof(Tokens.ReinforceForeToken)
-                    : typeof(Tokens.ReinforceAftToken),
-                delegate
-                {
-                    List<GenericAction> actions = HostShip.GetAvailableActions();
+            int reinforceCount = HostShip.Tokens.GetTokens<GenericReinforceToken>().Count;
+            if (reinforceCount == 1)
+            {
+                SpendReinforceToken();
+            }
+            else
+            {
+                AskToSelectReinforceToken();
+            }
 
-                    HostShip.AskPerformFreeAction(
-                        actions,
-                        DecisionSubPhase.ConfirmDecision,
-                        HostShip.PilotInfo.PilotName + ": You may perform an action",
-                        imageHolder: HostShip
-                    );
-                }
+            List<GenericAction> actions = HostShip.GetAvailableActions();
+
+            HostShip.AskPerformFreeAction(
+                actions,
+                DecisionSubPhase.ConfirmDecision,
+                HostShip.PilotInfo.PilotName + ": You may perform an action",
+                imageHolder: HostShip
             );
+        }
+
+        private void AskToSelectReinforceToken()
+        {
+            SelectReinforceTokenSubPhase selectReinforceTokenSubPhase = (SelectReinforceTokenSubPhase)Phases.StartTemporarySubPhaseNew(
+                "Select Reinforce Token",
+                typeof(SelectReinforceTokenSubPhase),
+                Triggers.FinishTrigger
+            );
+            selectReinforceTokenSubPhase.DescriptionShort = "Pulse";
+            selectReinforceTokenSubPhase.DescriptionLong = "Select a Reinforce token to spend";
+            selectReinforceTokenSubPhase.ImageSource = HostShip;
+
+            selectReinforceTokenSubPhase.AddDecision("Fore", delegate { HostShip.Tokens.SpendToken(typeof(ReinforceForeToken), delegate { }); });
+            selectReinforceTokenSubPhase.AddDecision("Aft", delegate { HostShip.Tokens.SpendToken(typeof(ReinforceAftToken), delegate { }); });
+
+            selectReinforceTokenSubPhase.Start();
+        }
+
+        private void SpendReinforceToken()
+        {
+            HostShip.Tokens.SpendToken(typeof(GenericReinforceToken), delegate { });
+        }
+
+        private class SelectReinforceTokenSubPhase : DecisionSubPhase
+        {
+
         }
     }
 }
+
