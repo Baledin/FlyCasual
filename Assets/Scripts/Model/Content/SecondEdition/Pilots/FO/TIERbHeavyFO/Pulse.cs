@@ -1,6 +1,7 @@
 ﻿using ActionsList;
 using Content;
 using Ship;
+using SubPhases;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -89,8 +90,6 @@ namespace Abilities.SecondEdition
 
         private void DoPulseAbility(object sender, EventArgs e)
         {
-            SubPhases.DecisionSubPhase.ConfirmDecisionNoCallback();
-
             HostShip.Tokens.SpendToken(
                 HostShip.Tokens.HasToken(typeof(Tokens.ReinforceForeToken))
                     ? typeof(Tokens.ReinforceForeToken)
@@ -101,7 +100,7 @@ namespace Abilities.SecondEdition
 
                     HostShip.AskPerformFreeAction(
                         actions,
-                        Triggers.FinishTrigger,
+                        DecisionSubPhase.ConfirmDecision,
                         HostShip.PilotInfo.PilotName + ": You may perform an action",
                         imageHolder: HostShip
                     );
