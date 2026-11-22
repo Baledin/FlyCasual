@@ -25,6 +25,7 @@ namespace Ship.SecondEdition.BTLS8KWing
                     UpgradeType.Device
                 },
                 seImageNumber: 64,
+                skinName: "Plain",
                 legality: new List<Legality>() { Legality.ExtendedLegal }
             );
         }
