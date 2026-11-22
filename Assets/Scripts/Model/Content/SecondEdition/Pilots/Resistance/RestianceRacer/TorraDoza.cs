@@ -2,7 +2,7 @@ using Abilities.SecondEdition;
 using Content;
 using Upgrade;
 
-namespace Ship.SecondEdition.ResistanceRacerBlue
+namespace Ship.SecondEdition.ResistanceRacer
 {
     public class TorraDoza : ResistanceRacerBlue
     {
