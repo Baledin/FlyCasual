@@ -74,7 +74,7 @@ namespace Abilities.SecondEdition
                 useAbility: DoPulseAbility,
                 dontUseAbility: DontDoPulseAbility,
                 showAlwaysUseOption: false,
-                showSkipButton: false,
+                showSkipButton: true,
                 imageHolder: HostShip);
         }
 
@@ -121,6 +121,7 @@ namespace Abilities.SecondEdition
             selectReinforceTokenSubPhase.DescriptionShort = "Pulse";
             selectReinforceTokenSubPhase.DescriptionLong = "Select a Reinforce token to spend";
             selectReinforceTokenSubPhase.ImageSource = HostShip;
+            selectReinforceTokenSubPhase.RequiredPlayer = HostShip.Owner.PlayerNo;
 
             selectReinforceTokenSubPhase.AddDecision("Fore", delegate { HostShip.Tokens.SpendToken(typeof(ReinforceForeToken), delegate { }); });
             selectReinforceTokenSubPhase.AddDecision("Aft", delegate { HostShip.Tokens.SpendToken(typeof(ReinforceAftToken), delegate { }); });
