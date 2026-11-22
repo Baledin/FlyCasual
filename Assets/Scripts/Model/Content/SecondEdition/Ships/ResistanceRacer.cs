@@ -22,7 +22,7 @@ namespace Ship.SecondEdition.ResistanceRacer
                 (
                     new Dictionary<Faction, Type>
                     {
-                        { Faction.Resistance, typeof(ResistanceRacerYellow.BoKeevil) }
+                        { Faction.Resistance, typeof(BoKeevil) }
                     }
                 ),
                 arcInfo: new ShipArcsInfo(ArcType.Front, 2),

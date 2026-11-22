@@ -1,22 +1,16 @@
 ﻿using Abilities.SecondEdition;
-using Content;
 using Movement;
 using Ship;
-using Ship.CardInfo;
 using SubPhases;
 using System;
-using System.Collections.Generic;
 
-namespace Ship.SecondEdition.ResistanceRacerYellow
+namespace Ship.SecondEdition.ResistanceRacer
 {
-    public class ResistanceRacerYellow : ResistanceRacer.ResistanceRacer
+    // Design variant of the Resistance Racer: same ship type in the Squad Builder, different model
+    public class ResistanceRacerYellow : ResistanceRacer
     {
         public ResistanceRacerYellow() : base()
         {
-            ShipCardInfo25 shipInfo = ShipInfo as ShipCardInfo25;
-            shipInfo.ShipName = "Resistance Racer Yellow";
-            shipInfo.FactionData = new FactionData(new Dictionary<Faction, Type> { { Faction.Resistance, typeof(BoKeevil) } });
-
             ShipAbilities.Add(new StuntFlyerAbility());
 
             ModelInfo.ModelName = "Resistance Racer Yellow";
