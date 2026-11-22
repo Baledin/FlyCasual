@@ -3,7 +3,7 @@ using Content;
 using System.Collections.Generic;
 using Upgrade;
 
-namespace Ship.SecondEdition.ResistanceRacerBlack
+namespace Ship.SecondEdition.ResistanceRacer
 {
     public class GriffHalloran : ResistanceRacerBlack
     {
