@@ -8,7 +8,7 @@ using System.Linq;
 using Tokens;
 using Upgrade;
 
-namespace Ship.SecondEdition.ResistanceRacerYellow
+namespace Ship.SecondEdition.ResistanceRacer
 {
     public class BoKeevil : ResistanceRacerYellow
     {
