@@ -16,6 +16,7 @@ namespace Ship.SecondEdition.BTLS8KWing
                 initiative: 3,
                 cost: 11,
                 loadoutValue: 13,
+                isLimited: true,
                 abilityType: typeof(HodoAbility),
                 extraUpgradeIcons: new()
                 {
