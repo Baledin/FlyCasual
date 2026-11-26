@@ -65,7 +65,10 @@ namespace Abilities.SecondEdition
 
         private void CheckUseCharges(GenericShip ship)
         {
-            RegisterAbilityTrigger(TriggerTypes.OnSystemsPhaseStart, AskUseCharges);
+            if (HostShip.State.Charges == 3)
+            {
+                RegisterAbilityTrigger(TriggerTypes.OnSystemsPhaseStart, AskUseCharges);
+            }
         }
 
         private void AskUseCharges(object sender, EventArgs e)
