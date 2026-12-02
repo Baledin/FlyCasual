@@ -1,5 +1,7 @@
 using Abilities.SecondEdition;
+using ActionsList;
 using Content;
+using Ship;
 using Upgrade;
 
 namespace Ship.SecondEdition.ResistanceRacer
@@ -37,19 +39,52 @@ namespace Ship.SecondEdition.ResistanceRacer
 
 namespace Abilities.SecondEdition
 {
-    public class HypeFazonAbility : GenericAbility
+    public class HypeFazonAbility : GenericAbility, IModifyPilotSkill
     {
         // After you perform a [boost] or [roll] action, you must spend 1[charge], if able.
-        // During the Engagement Phase, if your[charge] is active, treat your initiative value as 3."
+        // During the Engagement Phase, if your [charge] is active, treat your initiative value as 3.
 
         public override void ActivateAbility()
         {
-
+            HostShip.OnActionIsPerformed += CheckSpendCharge;
+            Phases.Events.OnCombatPhaseStart_NoTriggers += ApplyInitiative;
+            Phases.Events.OnCombatPhaseEnd_NoTriggers += RemoveInitiative;
         }
 
         public override void DeactivateAbility()
         {
+            HostShip.OnActionIsPerformed -= CheckSpendCharge;
+            Phases.Events.OnCombatPhaseStart_NoTriggers -= ApplyInitiative;
+            Phases.Events.OnCombatPhaseEnd_NoTriggers -= RemoveInitiative;
+            HostShip.State.RemovePilotSkillModifier(this);
+        }
 
+        private void CheckSpendCharge(GenericAction action)
+        {
+            // "Must", so no prompt is needed
+            if ((action is BoostAction || action is BarrelRollAction) && HostShip.State.Charges > 0)
+            {
+                HostShip.SpendCharge();
+            }
+        }
+
+        private void ApplyInitiative()
+        {
+            if (HostShip.State.Charges > 0)
+            {
+                Messages.ShowInfo($"{HostShip.PilotInfo.PilotName} engages at initiative 3");
+                HostShip.State.AddPilotSkillModifier(this);
+            }
+        }
+
+        private void RemoveInitiative()
+        {
+            HostShip.State.RemovePilotSkillModifier(this);
+        }
+
+        public void ModifyPilotSkill(ref int pilotSkill)
+        {
+            pilotSkill = 3;
         }
     }
 }
