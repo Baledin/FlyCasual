@@ -2,9 +2,11 @@ using Actions;
 using ActionsList;
 using Arcs;
 using Content;
+using Ship;
 using Ship.SecondEdition.TIERbHeavy;
 using Ship.SecondEdition.TIERbHeavyFO;
 using System.Collections.Generic;
+using System.Linq;
 using Upgrade;
 
 namespace UpgradesList.SecondEdition
@@ -38,24 +40,40 @@ namespace Abilities.SecondEdition
     {
         public override void ActivateAbility()
         {
-            AddDiceModification(
-                "Defence-Assist MGK-300",
-                CheckConditions,
-                () => 100,
-                DiceModificationType.Change,
-                1,
-                new List<DieSide> { DieSide.Crit },
-                sideCanBeChangedTo: DieSide.Success,
-                timing: DiceModificationTimingType.CompareResults);
+            HostShip.OnGenerateDiceModificationsCompareResults += AddDefenceAssistDiceModification;
         }
+
         public override void DeactivateAbility()
         {
-            RemoveDiceModification();
+            HostShip.OnGenerateDiceModificationsCompareResults -= AddDefenceAssistDiceModification;
+        }
+
+        private void AddDefenceAssistDiceModification(GenericShip ship)
+        {
+            GenericAction action = new GenericAction
+            {
+                Name = "Defence-Assist MGK-300",
+                DiceModificationName = "Defence-Assist MGK-300",
+                ImageUrl = HostUpgrade.ImageUrl,
+                HostShip = HostShip,
+                Source = HostUpgrade,
+                DiceModificationTiming = DiceModificationTimingType.CompareResults,
+                CheckDiceModificationAvailable = CheckConditions,
+                GenerateDiceModificationAiPriority = () => 100,
+                DoDiceModification = callback =>
+                {
+                    Combat.DiceRollAttack.ChangeOne(DieSide.Crit, DieSide.Success);
+                    Combat.DiceRollDefence.UpdateDiceCompareHelperPrediction();
+                    callback();
+                }
+            };
+            ship.AddAvailableDiceModificationOwn(action);
         }
 
         private bool CheckConditions()
         {
-            if (Combat.Defender == HostShip && HostShip.IsReinforced)
+            if (Combat.Defender == HostShip && HostShip.IsReinforced
+                && Combat.DiceRollAttack.DiceList.Any(die => die.Side == DieSide.Crit && !die.CannotBeModified))
             {
                 if (HostShip.Tokens.HasToken(typeof(Tokens.ReinforceForeToken)))
                 {
