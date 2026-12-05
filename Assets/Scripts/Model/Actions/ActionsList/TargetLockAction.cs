@@ -124,7 +124,7 @@ namespace ActionsList
             }
             else
             {
-                Phases.GoBack();
+                Phases.FinishSubPhase(Phases.CurrentSubPhase.GetType());
             }
         }
 
