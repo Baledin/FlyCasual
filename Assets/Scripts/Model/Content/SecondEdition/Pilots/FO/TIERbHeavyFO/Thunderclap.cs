@@ -1,0 +1,104 @@
+﻿using Abilities.SecondEdition;
+using Content;
+using Ship;
+using System;
+using System.Collections.Generic;
+using Upgrade;
+
+namespace Assets.Scripts.Model.Content.SecondEdition.Pilots.FO.TIERbHeavyFO
+{
+    public class Thunderclap : Ship.SecondEdition.TIERbHeavyFO.TIERbHeavyFO
+    {
+        public Thunderclap() : base()
+        {
+            PilotInfo = new PilotCardInfo25
+            (
+                pilotName: "\"Thunderclap\"",
+                pilotTitle: "Overloaded Fury",
+                    Faction.FirstOrder,
+                initiative: 2,
+                cost: 9,
+                loadoutValue: 16,
+                tags: new List<Tags> { Tags.Tie },
+                abilityType: typeof(ThunderclapAbility),
+                legality: new List<Legality> { Legality.XWA },
+                extraUpgradeIcons: new List<UpgradeType>
+                {
+                    UpgradeType.Cannon,
+                    UpgradeType.Cannon,
+                    UpgradeType.Gunner,
+                    UpgradeType.Tech,
+                    UpgradeType.Modification,
+                    UpgradeType.Configuration
+                }
+            );
+            PilotNameCanonical = "thunderclap-specialoperatives";
+
+        }
+    }
+}
+
+namespace Abilities.SecondEdition
+{
+    public class ThunderclapAbility : GenericAbility
+    {
+        public override void ActivateAbility()
+        {
+            HostShip.OnAttackFinishAsAttacker += CheckAbility;
+        }
+        public override void DeactivateAbility()
+        {
+            HostShip.OnAttackFinishAsAttacker -= CheckAbility;
+        }
+        private void CheckAbility(GenericShip ship)
+        {
+            if (Combat.ChosenWeapon.WeaponType == WeaponTypes.Cannon && !HostShip.IsCannotAttackSecondTime)
+            {
+                HostShip.OnCombatCheckExtraAttack += RegisterThunderclapAbility;
+            }
+        }
+
+        private void RegisterThunderclapAbility(GenericShip ship)
+        {
+            HostShip.OnCombatCheckExtraAttack -= RegisterThunderclapAbility;
+
+            RegisterAbilityTrigger(TriggerTypes.OnCombatCheckExtraAttack, UseThunderclapAbility);
+        }
+
+        private void UseThunderclapAbility(object sender, EventArgs e)
+        {
+            Combat.StartSelectAttackTarget(
+                HostShip,
+                FinishAdditionalAttack,
+                IsPrimaryAttack,
+                HostShip.PilotInfo.PilotName,
+                "You may gain an Ion token to perform a primary attack against the same target",
+                HostShip
+            );
+        }
+
+        private void FinishAdditionalAttack()
+        {
+            // If attack is skipped, set this flag, otherwise regular attack can be performed second time
+            Selection.ThisShip.IsAttackPerformed = true;
+
+            //if bonus attack was skipped, allow bonus attacks again
+            if (Selection.ThisShip.IsAttackSkipped) Selection.ThisShip.IsCannotAttackSecondTime = false;
+
+            Triggers.FinishTrigger();
+        }
+
+        private bool IsPrimaryAttack(GenericShip defender, IShipWeapon weapon, bool isSilent)
+        {
+            if (weapon is PrimaryWeaponClass)
+            {
+                return true;
+            }
+
+            if (!isSilent) Messages.ShowError("This attack must be performed using the primary weapon");
+
+            return false;
+        }
+    }
+
+}
