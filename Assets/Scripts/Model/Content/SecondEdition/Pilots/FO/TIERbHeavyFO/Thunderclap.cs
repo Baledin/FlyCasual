@@ -3,11 +3,12 @@ using Content;
 using Ship;
 using System;
 using System.Collections.Generic;
+using Tokens;
 using Upgrade;
 
-namespace Assets.Scripts.Model.Content.SecondEdition.Pilots.FO.TIERbHeavyFO
+namespace Ship.SecondEdition.TIERbHeavyFO
 {
-    public class Thunderclap : Ship.SecondEdition.TIERbHeavyFO.TIERbHeavyFO
+    public class Thunderclap : TIERbHeavyFO
     {
         public Thunderclap() : base()
         {
@@ -15,7 +16,7 @@ namespace Assets.Scripts.Model.Content.SecondEdition.Pilots.FO.TIERbHeavyFO
             (
                 pilotName: "\"Thunderclap\"",
                 pilotTitle: "Overloaded Fury",
-                    Faction.FirstOrder,
+                Faction.FirstOrder,
                 initiative: 2,
                 cost: 9,
                 loadoutValue: 16,
@@ -79,6 +80,8 @@ namespace Abilities.SecondEdition
 
         private void FinishAdditionalAttack()
         {
+            HostShip.Tokens.AssignToken(typeof(IonToken), () => { });
+
             // If attack is skipped, set this flag, otherwise regular attack can be performed second time
             Selection.ThisShip.IsAttackPerformed = true;
 
