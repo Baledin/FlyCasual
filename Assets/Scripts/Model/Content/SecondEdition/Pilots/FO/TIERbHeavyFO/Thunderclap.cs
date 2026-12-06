@@ -83,13 +83,13 @@ namespace Abilities.SecondEdition
                 IsPrimaryAttack,
                 HostShip.PilotInfo.PilotName,
                 "You may gain an Ion token to perform a primary attack against the same target",
-                HostShip
+                HostShip,
+                payAttackCost: callback => HostShip.Tokens.AssignToken(typeof(IonToken), callback)
             );
         }
 
         private void FinishAdditionalAttack()
         {
-            HostShip.Tokens.AssignToken(typeof(IonToken), () => { });
 
             // If attack is skipped, set this flag, otherwise regular attack can be performed second time
             Selection.ThisShip.IsAttackPerformed = true;
