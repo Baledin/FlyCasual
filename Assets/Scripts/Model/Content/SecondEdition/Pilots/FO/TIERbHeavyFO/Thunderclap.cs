@@ -44,6 +44,8 @@ namespace Abilities.SecondEdition
 {
     public class ThunderclapAbility : GenericAbility
     {
+        private GenericShip shipToDoubleTap;
+
         public override void ActivateAbility()
         {
             HostShip.OnAttackFinishAsAttacker += CheckAbility;
@@ -54,6 +56,8 @@ namespace Abilities.SecondEdition
         }
         private void CheckAbility(GenericShip ship)
         {
+            shipToDoubleTap = Combat.Defender;
+
             if (Combat.ChosenWeapon.WeaponType == WeaponTypes.Cannon && !HostShip.IsCannotAttackSecondTime)
             {
                 HostShip.OnCombatCheckExtraAttack += RegisterThunderclapAbility;
@@ -102,6 +106,13 @@ namespace Abilities.SecondEdition
 
         private bool IsPrimaryAttack(GenericShip defender, IShipWeapon weapon, bool isSilent)
         {
+            if (defender != shipToDoubleTap)
+            {
+                if (!isSilent) Messages.ShowErrorToHuman(
+                    $"{HostShip.PilotInfo.PilotName} can only attack {shipToDoubleTap.PilotInfo.PilotName}");
+                return false;
+            }
+
             if (weapon is PrimaryWeaponClass)
             {
                 return true;
