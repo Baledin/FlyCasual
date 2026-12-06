@@ -69,6 +69,14 @@ namespace Abilities.SecondEdition
 
         private void UseThunderclapAbility(object sender, EventArgs e)
         {
+            if (HostShip.IsCannotAttackSecondTime)
+            {
+                Triggers.FinishTrigger();
+                return;
+            }
+
+            HostShip.IsCannotAttackSecondTime = true;
+
             Combat.StartSelectAttackTarget(
                 HostShip,
                 FinishAdditionalAttack,
