@@ -20,6 +20,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 initiative: 2,
                 cost: 9,
                 loadoutValue: 16,
+                isLimited: true,
                 tags: new List<Tags> { Tags.Tie },
                 abilityType: typeof(ThunderclapAbility),
                 legality: new List<Legality> { Legality.XWA },
