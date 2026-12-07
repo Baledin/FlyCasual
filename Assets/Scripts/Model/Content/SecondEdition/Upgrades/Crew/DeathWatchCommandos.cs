@@ -29,7 +29,7 @@ namespace UpgradesList.SecondEdition
                 ),
                 abilityType: typeof(Abilities.SecondEdition.DeployCommandoTeam),
                 remoteType: typeof(Remote.CommandoTeam),
-                legalityInfo: new List<Legality>() { Legality.StandardLegal, Legality.ExtendedLegal, Legality.XWA }
+                legalityInfo: new List<Legality>() { Legality.StandardLegal, Legality.ExtendedLegal }
             );
         }
 
@@ -44,6 +44,15 @@ namespace UpgradesList.SecondEdition
         public List<ManeuverTemplate> GetDefaultLaunchTemplates()
         {
             return new List<ManeuverTemplate>();
+        }
+    }
+
+    public class DeathWatchCommandosXWA : DeathWatchCommandos
+    {
+        public DeathWatchCommandosXWA() : base()
+        {
+            UpgradeInfo.Cost = 9;
+            UpgradeInfo.LegalityInfo = new List<Legality>() { Legality.XWA };
         }
     }
 }
