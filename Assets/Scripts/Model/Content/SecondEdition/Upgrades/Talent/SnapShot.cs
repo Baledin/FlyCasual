@@ -31,7 +31,7 @@ namespace UpgradesList.SecondEdition
     {
         public SnapShotXWA() : base()
         {
-            UpgradeInfo.Cost = 7;
+            UpgradeInfo.Cost = 8;
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
             UpgradeInfo.Limited = 3;
         }
