@@ -89,7 +89,8 @@ namespace Abilities.SecondEdition
                 callback: DecisionSubPhase.ConfirmDecision,
                 descriptionShort: HostShip.PilotInfo.PilotName,
                 descriptionLong: "You may perform a barrel roll action.",
-                imageHolder: HostShip
+                imageHolder: HostShip,
+                isForced: true
             );
         }
     }
