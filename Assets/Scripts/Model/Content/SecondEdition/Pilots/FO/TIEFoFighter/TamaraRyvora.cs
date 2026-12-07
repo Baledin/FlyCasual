@@ -17,7 +17,7 @@ namespace Ship.SecondEdition.TIEFoFighter
                 faction: Faction.FirstOrder,
                 initiative: 4,
                 cost: 9,
-                loadoutValue: 8,
+                loadoutValue: 10,
                 isLimited: true,
                 extraUpgradeIcons: new List<UpgradeType>()
                 {
@@ -60,7 +60,7 @@ namespace Abilities.SecondEdition
 
         private void RegisterDiceModification()
         {
-            if(HostShip.GetTargetLockLetterPairsOn(Combat.Attacker).Any())
+            if (HostShip.GetTargetLockLetterPairsOn(Combat.Attacker).Any())
             {
                 GenericShip.OnAttackFinishGlobal += RemoveDiceModifications;
 
