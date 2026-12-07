@@ -1,6 +1,7 @@
 ﻿using Content;
 using Movement;
 using Ship;
+using Ship.SecondEdition.FiresprayClassPatrolCraft;
 using System.Collections.Generic;
 using Upgrade;
 
@@ -28,15 +29,16 @@ namespace UpgradesList.SecondEdition
                     Legality.ExtendedLegal
                 }
             );
-        }        
+        }
     }
 
-    public class SlaveIXWA: SlaveI
+    public class SlaveIXWA : SlaveI
     {
         public SlaveIXWA() : base()
         {
             UpgradeInfo.Cost = 10;
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
+            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(BobaFettXWA), typeof(JangoFettXWA)));
         }
     }
 }
@@ -77,7 +79,7 @@ namespace Abilities.SecondEdition
         {
             bool result = false;
             ManeuverHolder movementStruct = new ManeuverHolder(maneuverString);
-            if ((movementStruct.Bearing == ManeuverBearing.Bank || movementStruct.Bearing == ManeuverBearing.Turn) 
+            if ((movementStruct.Bearing == ManeuverBearing.Bank || movementStruct.Bearing == ManeuverBearing.Turn)
                 && movementStruct.Bearing == HostShip.AssignedManeuver.Bearing
                 && movementStruct.Speed == HostShip.AssignedManeuver.ManeuverSpeed)
             {

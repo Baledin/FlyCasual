@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using Content;
+using Ship.SecondEdition.FiresprayClassPatrolCraft;
+using System.Collections.Generic;
 using Upgrade;
 
 namespace UpgradesList.SecondEdition
@@ -17,11 +19,23 @@ namespace UpgradesList.SecondEdition
                     new ShipRestriction(typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.FiresprayClassPatrolCraft)),
                     new FactionRestriction(Faction.Scum, Faction.Separatists)
                 ),
-                abilityType: typeof(Abilities.SecondEdition.SlaveISeparatistsAbility)
+                abilityType: typeof(Abilities.SecondEdition.SlaveISeparatistsAbility),
+                legalityInfo: new List<Legality> { Legality.StandardLegal, Legality.ExtendedLegal }
             );
 
-            NameCanonical = "slavei-swz82";            
-        }        
+            NameCanonical = "slavei-swz82";
+        }
+    }
+
+    public class SlaveISepXWA : SlaveISep
+    {
+        public SlaveISepXWA() : base()
+        {
+            UpgradeInfo.Cost = 0;
+            UpgradeInfo.LegalityInfo = new List<Legality> { Legality.XWA };
+            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(AurraSingXWA), typeof(BobaFettSepXWA),
+                typeof(HondoOhnakaXWA), typeof(JangoFettXWA), typeof(ZamWesellXWA)));
+        }
     }
 }
 
