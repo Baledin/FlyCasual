@@ -38,7 +38,9 @@ namespace UpgradesList.SecondEdition
         {
             UpgradeInfo.Cost = 10;
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
-            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(BobaFettXWA), typeof(JangoFettXWA)));
+            UpgradeInfo.Restrictions.AddRestriction(new FactionRestriction(Faction.Separatists));
+            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(BobaFettXWA),
+                typeof(JangoFettXWA), typeof(BobaFettSepXWA)));
         }
     }
 }
