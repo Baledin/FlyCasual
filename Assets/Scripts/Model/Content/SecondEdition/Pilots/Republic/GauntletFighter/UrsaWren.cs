@@ -18,7 +18,7 @@ namespace Ship.SecondEdition.GauntletFighter
                 pilotTitle: "Countess of Clan Wren",
                 faction: Faction.Republic,
                 initiative: 3,
-                cost: 16,
+                cost: 17,
                 loadoutValue: 17,
                 isLimited: true,
                 extraUpgradeIcons: new List<UpgradeType>()
