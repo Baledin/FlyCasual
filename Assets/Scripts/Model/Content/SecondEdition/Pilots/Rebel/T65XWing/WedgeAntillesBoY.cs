@@ -56,7 +56,7 @@ namespace Ship.SecondEdition.T65XWing
     {
         public WedgeAntillesBoYXWA() : base()
         {
-            (PilotInfo as PilotCardInfo25).Cost = 13;
+            (PilotInfo as PilotCardInfo25).Cost = 15;
             (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
         }
     }
