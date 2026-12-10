@@ -15,7 +15,7 @@ namespace Ship.SecondEdition.FangFighter
                 "Armed and Dangerous",
                 Faction.Scum,
                 6,
-                17,
+                18,
                 0,
                 isLimited: true,
                 abilityType: typeof(Abilities.SecondEdition.FennRauScumAbility),
