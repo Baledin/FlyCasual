@@ -15,7 +15,7 @@ namespace Ship.SecondEdition.RZ2AWing
                 "Evacuation of D'Qar",
                 Faction.Resistance,
                 5,
-                11,
+                10,
                 0,
                 isLimited: true,
                 abilityType: typeof(Abilities.SecondEdition.ZiziTloAbility),
