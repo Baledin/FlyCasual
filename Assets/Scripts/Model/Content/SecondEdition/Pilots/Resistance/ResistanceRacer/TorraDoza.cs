@@ -14,16 +14,17 @@ namespace Ship.SecondEdition.ResistanceRacer
                 faction: Faction.Resistance,
                 initiative: 5,
                 cost: 10,
-                loadoutValue: 6,
+                loadoutValue: 8,
                 isLimited: true,
                 abilityType: typeof(TorraDozaAbility),
                 extraUpgradeIcons: new()
                 {
                     UpgradeType.Talent,
-                    UpgradeType.Missile,
                     UpgradeType.Astromech,
-                    UpgradeType.Tech,
-                    UpgradeType.Modification
+                    UpgradeType.Modification,
+                    UpgradeType.Modification,
+                    UpgradeType.Missile,
+                    UpgradeType.Tech
                 },
                 legality: new() { Legality.XWA }
             );

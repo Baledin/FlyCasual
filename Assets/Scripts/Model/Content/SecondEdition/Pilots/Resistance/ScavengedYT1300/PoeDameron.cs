@@ -53,7 +53,7 @@ namespace Ship.SecondEdition.ScavengedYT1300
         public PoeDameronXWA() : base()
         {
             (PilotInfo as PilotCardInfo25).Cost = 20;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 24;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 25;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
             {
                 UpgradeType.Talent,
