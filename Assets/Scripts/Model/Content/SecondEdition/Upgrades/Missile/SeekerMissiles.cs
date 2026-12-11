@@ -41,6 +41,7 @@ namespace UpgradesList.SecondEdition
             UpgradeInfo.Cost = 12;
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
             IsHidden = false;
+            UpgradeInfo.Limited = 1;
         }
     }
 }
