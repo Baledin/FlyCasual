@@ -57,7 +57,6 @@ namespace Ship
                     UpgradeType.Device,
                     UpgradeType.Cannon,
                     UpgradeType.Missile,
-                    UpgradeType.Title
                 };
             }
         }
