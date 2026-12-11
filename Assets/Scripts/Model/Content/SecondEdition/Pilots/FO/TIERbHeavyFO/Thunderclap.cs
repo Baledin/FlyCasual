@@ -18,24 +18,24 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 pilotTitle: "Overloaded Fury",
                 Faction.FirstOrder,
                 initiative: 2,
-                cost: 9,
-                loadoutValue: 16,
+                cost: 11,
+                loadoutValue: 18,
                 isLimited: true,
                 tags: new List<Tags> { Tags.Tie },
                 abilityType: typeof(ThunderclapAbility),
                 legality: new List<Legality> { Legality.XWA },
                 extraUpgradeIcons: new List<UpgradeType>
                 {
-                    UpgradeType.Cannon,
-                    UpgradeType.Cannon,
                     UpgradeType.Gunner,
-                    UpgradeType.Tech,
                     UpgradeType.Modification,
+                    UpgradeType.Cannon,
+                    UpgradeType.Cannon,
+                    UpgradeType.Tech,
                     UpgradeType.Configuration
                 }
             );
+            
             PilotNameCanonical = "thunderclap-specialoperatives";
-
         }
     }
 }
