@@ -18,7 +18,7 @@ namespace Ship.SecondEdition.SheathipedeIClassShuttle
                 faction: Faction.Separatists,
                 initiative: 4,
                 cost: 10,
-                loadoutValue: 11,
+                loadoutValue: 15,
                 isLimited: true,
                 abilityType: typeof(GeneralGrievousSheathipedeAbility),
                 extraUpgradeIcons: new()
