@@ -18,17 +18,18 @@ namespace Ship.SecondEdition.ResistanceRacer
                 faction: Faction.Resistance,
                 initiative: 4,
                 cost: 9,
-                loadoutValue: 9,
+                loadoutValue: 10,
                 isLimited: true,
                 abilityType: typeof(FreyaFenrisAbility),
                 charges: 2,
                 extraUpgradeIcons: new()
                 {
                     UpgradeType.Talent,
-                    UpgradeType.Missile,
                     UpgradeType.Astromech,
-                    UpgradeType.Tech,
-                    UpgradeType.Modification
+                    UpgradeType.Modification,
+                    UpgradeType.Modification,
+                    UpgradeType.Missile,
+                    UpgradeType.Tech
                 },
                 legality: new() { Legality.XWA }
             );
