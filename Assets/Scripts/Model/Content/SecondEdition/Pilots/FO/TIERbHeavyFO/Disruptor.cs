@@ -19,21 +19,24 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 pilotTitle: "Frequency Jammer",
                 faction: Faction.FirstOrder,
                 initiative: 4,
-                cost: 10,
-                loadoutValue: 14,
+                cost: 11,
+                loadoutValue: 21,
                 isLimited: true,
                 abilityType: typeof(DisruptorAbility),
                 charges: 3,
                 regensCharges: 1,
-                tags: new List<Tags>() { Tags.Tie },
+                tags: new List<Tags>() 
+                { 
+                    Tags.Tie 
+                },
                 extraUpgradeIcons: new()
                 {
                     UpgradeType.Talent,
-                    UpgradeType.Cannon,
-                    UpgradeType.Cannon,
                     UpgradeType.Gunner,
-                    UpgradeType.Tech,
                     UpgradeType.Modification,
+                    UpgradeType.Cannon,
+                    UpgradeType.Cannon,
+                    UpgradeType.Tech,
                     UpgradeType.Configuration
                 },
                 legality: new() { Legality.XWA }
