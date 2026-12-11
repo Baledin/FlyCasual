@@ -17,8 +17,8 @@ namespace Ship.SecondEdition.SheathipedeIClassShuttle
                 pilotTitle: "Separatist Senator",
                 faction: Faction.Separatists,
                 initiative: 3,
-                cost: 9,
-                loadoutValue: 9,
+                cost: 8,
+                loadoutValue: 7,
                 abilityType: typeof(NuteGunrayAbility),
                 extraUpgradeIcons: new()
                 {
