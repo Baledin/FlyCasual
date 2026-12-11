@@ -17,7 +17,7 @@ namespace UpgradesList.SecondEdition
             UpgradeInfo = new UpgradeCardInfo(
                 name: "Hunter",
                 type: UpgradeType.Crew,
-                cost: 4,
+                cost: 5,
                 isLimited: true,
                 abilityType: typeof(HunterCrewAbility),
                 restriction: new HunterCrewRestriction(),
