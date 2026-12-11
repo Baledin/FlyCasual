@@ -32,7 +32,7 @@ namespace UpgradesList.SecondEdition
     {
         public ProtonTorpedoesXWA() : base()
         {
-            UpgradeInfo.Cost = 14;
+            UpgradeInfo.Cost = 15;
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
             UpgradeInfo.Limited = 3;
         }
