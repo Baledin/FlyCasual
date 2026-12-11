@@ -47,9 +47,7 @@ namespace Ship
                     UpgradeType.Sensor,
                     UpgradeType.Gunner,
                     UpgradeType.Modification,
-                    UpgradeType.Turret,
-                    UpgradeType.Missile,
-                    UpgradeType.Missile
+                    UpgradeType.Turret
                 };
             }
         }
