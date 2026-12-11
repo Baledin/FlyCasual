@@ -40,7 +40,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 seImageNumber: 100,
                 legality: new List<Legality> { Legality.XWA }
             );
-            
+
             PilotNameCanonical = "pulse-specialoperatives";
         }
     }
@@ -50,6 +50,8 @@ namespace Abilities.SecondEdition
 {
     public class PulseAbility : GenericAbility
     {
+        // Before you engage, you may spend 1 reinforce token. If you do, you may perform an action from your action bar.
+
         public override void ActivateAbility()
         {
             HostShip.OnCombatActivation += PulseActionEffect;
@@ -64,7 +66,6 @@ namespace Abilities.SecondEdition
             if (!HostShip.IsReinforced || HostShip.IsStressed) return;
 
             RegisterAbilityTrigger(TriggerTypes.OnCombatActivation, AskToUsePulseAbility);
-
         }
 
         private void AskToUsePulseAbility(object sender, EventArgs e)
@@ -73,72 +74,67 @@ namespace Abilities.SecondEdition
                 descriptionLong: "You may spend your Reinforce token to perform an action",
                 useByDefault: HaveAllEnemiesFiredAlready,
                 useAbility: DoPulseAbility,
-                dontUseAbility: DontDoPulseAbility,
                 showAlwaysUseOption: false,
                 showSkipButton: true,
                 imageHolder: HostShip);
         }
 
-        private void DontDoPulseAbility(object sender, EventArgs e)
-        {
-            SubPhases.DecisionSubPhase.ConfirmDecisionNoCallback();
-            Triggers.FinishTrigger();
-        }
-
         private bool HaveAllEnemiesFiredAlready()
         {
-            return HostShip.Owner.EnemyShips.All(s => s.Value.IsAttackPerformed);
+            return !HostShip.Owner.EnemyShips.Values.Any(s => !s.IsAttackPerformed && s.GetAllWeapons().Any(w => w.IsShotAvailable(HostShip)));
         }
 
         private void DoPulseAbility(object sender, EventArgs e)
         {
-            int reinforceCount = HostShip.Tokens.GetTokens<GenericReinforceToken>().Count;
-            if (reinforceCount == 1)
+            if (HostShip.Tokens.GetTokens<GenericReinforceToken>().Count == 1)
             {
-                SpendReinforceToken();
+                SpendReinforceToken(HostShip.Tokens.GetTokens<GenericReinforceToken>().FirstOrDefault());
             }
             else
             {
                 AskToSelectReinforceToken();
             }
-
-            List<GenericAction> actions = HostShip.GetAvailableActions();
-
-            HostShip.AskPerformFreeAction(
-                actions,
-                DecisionSubPhase.ConfirmDecision,
-                HostShip.PilotInfo.PilotName + ": You may perform an action",
-                imageHolder: HostShip
-            );
         }
 
         private void AskToSelectReinforceToken()
         {
-            SelectReinforceTokenSubPhase selectReinforceTokenSubPhase = (SelectReinforceTokenSubPhase)Phases.StartTemporarySubPhaseNew(
+            SelectReinforceTokenSubPhase subPhase = (SelectReinforceTokenSubPhase)Phases.StartTemporarySubPhaseNew(
                 "Select Reinforce Token",
                 typeof(SelectReinforceTokenSubPhase),
-                Triggers.FinishTrigger
+                DecisionSubPhase.ConfirmDecision
             );
-            selectReinforceTokenSubPhase.DescriptionShort = "Pulse";
-            selectReinforceTokenSubPhase.DescriptionLong = "Select a Reinforce token to spend";
-            selectReinforceTokenSubPhase.ImageSource = HostShip;
-            selectReinforceTokenSubPhase.RequiredPlayer = HostShip.Owner.PlayerNo;
+            subPhase.DescriptionShort = "Pulse";
+            subPhase.DescriptionLong = "Select a Reinforce token to spend";
+            subPhase.ImageSource = HostShip;
+            subPhase.RequiredPlayer = HostShip.Owner.PlayerNo;
 
-            selectReinforceTokenSubPhase.AddDecision("Fore", delegate { HostShip.Tokens.SpendToken(typeof(ReinforceForeToken), delegate { }); });
-            selectReinforceTokenSubPhase.AddDecision("Aft", delegate { HostShip.Tokens.SpendToken(typeof(ReinforceAftToken), delegate { }); });
+            foreach (GenericReinforceToken token in HostShip.Tokens.GetTokens<GenericReinforceToken>())
+            {
+                subPhase.AddDecision(token is ReinforceAftToken ? "Aft" : "Fore", delegate { SpendReinforceToken(token); });
+            }
 
-            selectReinforceTokenSubPhase.Start();
+            subPhase.Start();
         }
 
-        private void SpendReinforceToken()
+        private void SpendReinforceToken(GenericReinforceToken token)
         {
-            HostShip.Tokens.SpendToken(typeof(GenericReinforceToken), delegate { });
+            HostShip.Tokens.SpendToken(token, PerformFreeAction);
         }
 
-        private class SelectReinforceTokenSubPhase : DecisionSubPhase
+        private void PerformFreeAction()
         {
+            List<GenericAction> actions = HostShip.GetAvailableActions();
 
+            HostShip.AskPerformFreeAction(
+                freeActions: actions,
+                callback: DecisionSubPhase.ConfirmDecision,
+                descriptionShort: HostShip.PilotInfo.PilotName,
+                descriptionLong: "You may perform an action",
+                imageHolder: HostShip
+            );
         }
+
+        private class SelectReinforceTokenSubPhase : DecisionSubPhase { }
     }
 }
 
