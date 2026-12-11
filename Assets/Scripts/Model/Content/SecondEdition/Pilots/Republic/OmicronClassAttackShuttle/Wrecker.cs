@@ -15,12 +15,13 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
                 pilotTitle: "CT-9903",
                 faction: Faction.Republic,
                 initiative: 2,
-                cost: 12,
-                loadoutValue: 11,
+                cost: 13,
+                loadoutValue: 13,
                 isLimited: true,
                 abilityType: typeof(WreckerAbility),
                 tags: new()
                 {
+                    Tags.Clone,
                     Tags.BadBatch
                 },
                 extraUpgradeIcons: new()
