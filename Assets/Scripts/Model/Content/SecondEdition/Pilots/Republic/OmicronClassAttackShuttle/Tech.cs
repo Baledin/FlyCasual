@@ -16,14 +16,15 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
                 pilotTitle: "CT-9902",
                 faction: Faction.Republic,
                 initiative: 4,
-                cost: 14,
-                loadoutValue: 15,
+                cost: 15,
+                loadoutValue: 16,
                 isLimited: true,
                 charges: 2,
                 regensCharges: 1,
                 abilityType: typeof(TechAbility),
                 tags: new()
                 {
+                    Tags.Clone,
                     Tags.BadBatch
                 },
                 extraUpgradeIcons: new()
