@@ -18,7 +18,7 @@ namespace UpgradesList.SecondEdition
             UpgradeInfo = new UpgradeCardInfo(
                 name: "Echo",
                 type: UpgradeType.Crew,
-                cost: 5,
+                cost: 6,
                 restriction: new EchoCrewUpgradeRestriction(),
                 isLimited: true,
                 charges: 2,

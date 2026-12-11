@@ -35,7 +35,7 @@ namespace UpgradesList.SecondEdition
             UpgradeInfo.Cost = 2;
             UpgradeInfo.LegalityInfo = new List<Legality>() { Legality.XWA };
             UpgradeInfo.Restrictions.AddRestriction(
-                new PilotRestriction(typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.KathScarletSVXWA)));
+                new PilotRestriction(typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.KathScarletSV)));
         }
     }
 }

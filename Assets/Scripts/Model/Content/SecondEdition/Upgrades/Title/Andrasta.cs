@@ -34,7 +34,7 @@ namespace UpgradesList.SecondEdition
         {
             UpgradeInfo.Cost = 0;
             UpgradeInfo.LegalityInfo = new List<Legality> { Legality.XWA };
-            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(EmonAzzameenXWA)));
+            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(EmonAzzameen)));
         }
     }
 }

@@ -248,15 +248,17 @@ namespace Upgrade
 
     public class PilotRestriction : UpgradeCardRestriction
     {
-        private List<Type> allowedPilots { get; set; }
+        public List<Type> AllowedPilots { get; set; }
+
         public PilotRestriction(params Type[] pilotTypes) : base()
         {
-            allowedPilots = pilotTypes.ToList();
+            AllowedPilots = pilotTypes.ToList();
         }
 
         public override bool IsAllowedForShip(GenericShip ship)
         {
-            return allowedPilots.Any(n => ship.GetType() == n);
+            bool isAllowed = AllowedPilots.Any(n => n.IsAssignableFrom(ship.GetType()));
+            return isAllowed;
         }
     }
 }

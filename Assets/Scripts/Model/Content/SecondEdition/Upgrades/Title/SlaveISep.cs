@@ -1,5 +1,4 @@
 ﻿using Content;
-using Ship.SecondEdition.FiresprayClassPatrolCraft;
 using System.Collections.Generic;
 using Upgrade;
 
@@ -33,8 +32,8 @@ namespace UpgradesList.SecondEdition
         {
             UpgradeInfo.Cost = 0;
             UpgradeInfo.LegalityInfo = new List<Legality> { Legality.XWA };
-            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(AurraSingXWA), typeof(BobaFettSepXWA),
-                typeof(HondoOhnakaXWA), typeof(JangoFettXWA), typeof(ZamWesellXWA), typeof(BobaFettXWA)));
+            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.AurraSing), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.BobaFettSep),
+                typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.HondoOhnaka), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.JangoFett), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.ZamWesell), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.BobaFettSV)));
         }
     }
 }

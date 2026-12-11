@@ -18,7 +18,7 @@ namespace UpgradesList.SecondEdition
                 isLimited: true,
                 addSlot: new UpgradeSlot(UpgradeType.Torpedo),
                 restrictions: new UpgradeCardRestrictions(
-                    new ShipRestriction(typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.FiresprayClassPatrolCraft)),
+                    new ShipRestriction(typeof(FiresprayClassPatrolCraft)),
                     new FactionRestriction(Faction.Scum)
                 ),
                 abilityType: typeof(Abilities.SecondEdition.SlaveIAbility),
@@ -39,8 +39,8 @@ namespace UpgradesList.SecondEdition
             UpgradeInfo.Cost = 10;
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
             UpgradeInfo.Restrictions.AddRestriction(new FactionRestriction(Faction.Separatists));
-            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(BobaFettXWA),
-                typeof(JangoFettXWA), typeof(BobaFettSepXWA)));
+            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(BobaFettSV),
+                typeof(JangoFett), typeof(BobaFettSep)));
         }
     }
 }
