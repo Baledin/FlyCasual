@@ -19,16 +19,16 @@ namespace Ship.SecondEdition.TIERbHeavy
                 Faction.Imperial,
                 4,
                 12,
-                24,
+                26,
                 isLimited: true,
                 extraUpgradeIcons: new List<UpgradeType>
                 {
                     UpgradeType.Talent,
                     UpgradeType.Talent,
-                    UpgradeType.Cannon,
-                    UpgradeType.Cannon,
                     UpgradeType.Gunner,
                     UpgradeType.Modification,
+                    UpgradeType.Cannon,
+                    UpgradeType.Cannon,
                     UpgradeType.Configuration
                 },
                 tags: new List<Tags>
@@ -40,6 +40,7 @@ namespace Ship.SecondEdition.TIERbHeavy
                 charges: 1,
                 regensCharges: 1
             );
+
             PilotNameCanonical = "hansolo-specialoperatives";
         }
     }
