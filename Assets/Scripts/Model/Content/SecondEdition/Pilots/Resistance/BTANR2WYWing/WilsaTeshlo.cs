@@ -14,8 +14,8 @@ namespace Ship.SecondEdition.BTANR2WYWing
                 "Veiled Sorority Privateer",
                 Faction.Resistance,
                 4,
-                11,
-                17,
+                10,
+                12,
                 isLimited: true,
                 abilityType: typeof(Abilities.SecondEdition.WilsaTeshloAbility),
                 extraUpgradeIcons: new List<UpgradeType>
