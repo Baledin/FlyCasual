@@ -257,8 +257,7 @@ namespace Upgrade
 
         public override bool IsAllowedForShip(GenericShip ship)
         {
-            bool isAllowed = AllowedPilots.Any(n => n.IsAssignableFrom(ship.GetType()));
-            return isAllowed;
+            return AllowedPilots.Any(n => n.IsAssignableFrom(ship.GetType()));
         }
     }
 }
