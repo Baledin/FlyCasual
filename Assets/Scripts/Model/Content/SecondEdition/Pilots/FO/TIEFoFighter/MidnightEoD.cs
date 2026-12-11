@@ -15,7 +15,7 @@ namespace Ship.SecondEdition.TIEFoFighter
                 pilotTitle: "Evacuation of D'Qar",
                 faction: Faction.FirstOrder,
                 initiative: 6,
-                cost: 9,
+                cost: 10,
                 loadoutValue: 0,
                 isLimited: true,
                 limited: 1,
