@@ -13,7 +13,7 @@ namespace UpgradesList.SecondEdition
             UpgradeInfo = new UpgradeCardInfo(
                 "Captive",
                 UpgradeType.Crew,
-                cost: 8,
+                cost: 10,
                 isLimited: true,
                 charges: 1,
                 regensCharges: true,

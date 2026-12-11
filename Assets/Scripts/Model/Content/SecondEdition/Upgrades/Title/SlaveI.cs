@@ -1,6 +1,7 @@
 ﻿using Content;
 using Movement;
 using Ship;
+using Ship.SecondEdition.FiresprayClassPatrolCraft;
 using System.Collections.Generic;
 using Upgrade;
 
@@ -17,7 +18,7 @@ namespace UpgradesList.SecondEdition
                 isLimited: true,
                 addSlot: new UpgradeSlot(UpgradeType.Torpedo),
                 restrictions: new UpgradeCardRestrictions(
-                    new ShipRestriction(typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.FiresprayClassPatrolCraft)),
+                    new ShipRestriction(typeof(FiresprayClassPatrolCraft)),
                     new FactionRestriction(Faction.Scum)
                 ),
                 abilityType: typeof(Abilities.SecondEdition.SlaveIAbility),
@@ -28,15 +29,18 @@ namespace UpgradesList.SecondEdition
                     Legality.ExtendedLegal
                 }
             );
-        }        
+        }
     }
 
-    public class SlaveIXWA: SlaveI
+    public class SlaveIXWA : SlaveI
     {
         public SlaveIXWA() : base()
         {
             UpgradeInfo.Cost = 10;
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
+            UpgradeInfo.Restrictions.AddRestriction(new FactionRestriction(Faction.Separatists));
+            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(BobaFettSV),
+                typeof(JangoFett), typeof(BobaFettSep)));
         }
     }
 }
@@ -77,7 +81,7 @@ namespace Abilities.SecondEdition
         {
             bool result = false;
             ManeuverHolder movementStruct = new ManeuverHolder(maneuverString);
-            if ((movementStruct.Bearing == ManeuverBearing.Bank || movementStruct.Bearing == ManeuverBearing.Turn) 
+            if ((movementStruct.Bearing == ManeuverBearing.Bank || movementStruct.Bearing == ManeuverBearing.Turn)
                 && movementStruct.Bearing == HostShip.AssignedManeuver.Bearing
                 && movementStruct.Speed == HostShip.AssignedManeuver.ManeuverSpeed)
             {
