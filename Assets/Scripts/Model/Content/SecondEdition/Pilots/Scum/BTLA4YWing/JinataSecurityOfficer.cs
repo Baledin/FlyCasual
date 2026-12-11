@@ -44,6 +44,7 @@ namespace Ship
                 {
                     UpgradeType.Astromech,
                     UpgradeType.Modification,
+                    UpgradeType.Tech,
                     UpgradeType.Device,
                     UpgradeType.Turret,
                     UpgradeType.Torpedo,
