@@ -18,17 +18,20 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 faction: Faction.FirstOrder,
                 initiative: 1,
                 cost: 10,
-                loadoutValue: 16,
+                loadoutValue: 18,
                 isLimited: true,
                 abilityType: typeof(ScreechAbility),
-                tags: new() { Tags.Tie },
+                tags: new()
+                {
+                    Tags.Tie
+                },
                 extraUpgradeIcons: new()
                 {
-                    UpgradeType.Cannon,
-                    UpgradeType.Cannon,
                     UpgradeType.Gunner,
-                    UpgradeType.Tech,
                     UpgradeType.Modification,
+                    UpgradeType.Cannon,
+                    UpgradeType.Cannon,
+                    UpgradeType.Tech,
                     UpgradeType.Configuration
                 },
                 legality: new() { Legality.XWA }
