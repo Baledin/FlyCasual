@@ -15,14 +15,14 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 Faction.FirstOrder,
                 2,
                 9,
-                9,
+                10,
                 extraUpgradeIcons: new List<UpgradeType>()
                 {
-                    UpgradeType.Cannon,
-                    UpgradeType.Cannon,
                     UpgradeType.Gunner,
-                    UpgradeType.Tech,
                     UpgradeType.Modification,
+                    UpgradeType.Cannon,
+                    UpgradeType.Cannon,
+                    UpgradeType.Tech,
                     UpgradeType.Configuration
                 },
                 tags: new List<Tags>
