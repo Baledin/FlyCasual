@@ -40,7 +40,7 @@ namespace Ship.SecondEdition.ResistanceTransportPod
         public FinnXWA() : base()
         {
             (PilotInfo as PilotCardInfo25).Cost = 10;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 16;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 23;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
             {
                 UpgradeType.Talent,

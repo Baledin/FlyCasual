@@ -15,7 +15,7 @@ namespace Ship.SecondEdition.BTANR2WYWing
                 Faction.Resistance,
                 1,
                 11,
-                18,
+                20,
                 isLimited: true,
                 abilityType: typeof(Abilities.SecondEdition.CorusKapellimAbility),
                 extraUpgradeIcons: new List<UpgradeType>
