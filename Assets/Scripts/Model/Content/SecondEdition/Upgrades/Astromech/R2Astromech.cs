@@ -31,7 +31,7 @@ namespace UpgradesList.SecondEdition
     {
         public R2AstromechXWA() : base()
         {
-            UpgradeInfo.Cost = 7;
+            UpgradeInfo.Cost = 9;
             UpgradeInfo.LegalityInfo = new List<Legality> { Legality.XWA };
         }
     }

@@ -36,7 +36,7 @@ namespace UpgradesList.SecondEdition
     {
         public KyloRenXWA() : base()
         {
-            UpgradeInfo.Cost = 7;
+            UpgradeInfo.Cost = 9;
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
         }
     }
