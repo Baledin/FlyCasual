@@ -24,10 +24,12 @@ namespace Ship.SecondEdition.ResistanceRacer
                 extraUpgradeIcons: new()
                 {
                     UpgradeType.Talent,
-                    UpgradeType.Missile,
+                    UpgradeType.Talent,
                     UpgradeType.Astromech,
-                    UpgradeType.Tech,
-                    UpgradeType.Modification
+                    UpgradeType.Modification,
+                    UpgradeType.Modification,
+                    UpgradeType.Missile,
+                    UpgradeType.Tech
                 },
                 legality: new() { Legality.XWA }
             );
