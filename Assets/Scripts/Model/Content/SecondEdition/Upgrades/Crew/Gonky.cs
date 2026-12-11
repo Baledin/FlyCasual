@@ -17,7 +17,7 @@ namespace UpgradesList.SecondEdition
             UpgradeInfo = new UpgradeCardInfo(
                 name: "Gonky",
                 type: UpgradeType.Crew,
-                cost: 6,
+                cost: 8,
                 isLimited: true,
                 abilityType: typeof(GonkyAbility),
                 restriction: new GonkyUpgradeRestriction(),
