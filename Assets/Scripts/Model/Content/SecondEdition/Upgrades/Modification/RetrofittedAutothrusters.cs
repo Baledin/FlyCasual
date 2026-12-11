@@ -16,7 +16,7 @@ namespace UpgradesList.SecondEdition
             UpgradeInfo = new UpgradeCardInfo(
                 "Retrofitted Autothrusters",
                 UpgradeType.Modification,
-                cost: 6,
+                cost: 5,
                 charges: 2,
                 restriction: new BaseSizeRestriction(Ship.BaseSize.Small),
                 abilityType: typeof(RetrofittedAutothrustersAbility),

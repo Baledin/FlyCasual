@@ -20,7 +20,7 @@ namespace UpgradesList.SecondEdition
                 restriction: new FactionRestriction(Faction.Imperial, Faction.Republic),
                 charges: 2,
                 regensCharges: true,
-                cost: 7,
+                cost: 11,
                 legalityInfo: new() { Legality.XWA }
             );
 

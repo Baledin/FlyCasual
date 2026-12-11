@@ -1,6 +1,7 @@
 ﻿using Actions;
 using ActionsList;
 using BoardTools;
+using Content;
 using Remote;
 using Ship;
 using System;
@@ -21,12 +22,22 @@ namespace UpgradesList.SecondEdition
                 addActions: new List<ActionInfo>()
                 {
                     new ActionInfo(typeof(CalculateAction)),
-                    new ActionInfo(typeof(RotateArcAction)) 
+                    new ActionInfo(typeof(RotateArcAction))
                 },
                 addActionLink: new LinkedActionInfo(typeof(RotateArcAction), typeof(CalculateAction), ActionColor.White),
                 restriction: new ShipRestriction(typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy)),
-                abilityType: typeof(Abilities.SecondEdition.TargetAssistMGK300Ability)
+                abilityType: typeof(Abilities.SecondEdition.TargetAssistMGK300Ability),
+                legalityInfo: new() { Legality.StandardLegal, Legality.ExtendedLegal }
             );
+        }
+    }
+
+    public class TargetAssistMGK300XWA : TargetAssistMGK300
+    {
+        public TargetAssistMGK300XWA() : base()
+        {
+            UpgradeInfo.Cost = 2;
+            UpgradeInfo.LegalityInfo = new() { Legality.XWA };
         }
     }
 }
