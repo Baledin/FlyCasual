@@ -35,18 +35,19 @@ namespace Ship.SecondEdition.BTLS8KWing
     {
         public WardenSquadronPilotXWA() : base()
         {
-            (PilotInfo as PilotCardInfo25).Cost = 11;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 12;
+            (PilotInfo as PilotCardInfo25).Cost = 10;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 5;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>()
             {
                 UpgradeType.Crew,
                 UpgradeType.Gunner,
                 UpgradeType.Modification,
+                UpgradeType.Modification,
                 UpgradeType.Device,
                 UpgradeType.Device,
                 UpgradeType.Missile,
-                UpgradeType.Missile,
-                UpgradeType.Torpedo
+                UpgradeType.Torpedo,
+                UpgradeType.Configuration
             };
             (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
         }
