@@ -15,7 +15,7 @@ namespace Ship.SecondEdition.BTANR2WYWing
                 Faction.Resistance,
                 3,
                 10,
-                10,
+                13,
                 isLimited: true,
                 abilityType: typeof(Abilities.SecondEdition.LegaFossangAbility),
                 extraUpgradeIcons: new List<UpgradeType>
