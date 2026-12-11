@@ -19,8 +19,8 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
                 pilotTitle: "Curious Mind",
                 faction: Faction.Scum,
                 initiative: 1,
-                cost: 13,
-                loadoutValue: 12,
+                cost: 14,
+                loadoutValue: 14,
                 isLimited: true,
                 abilityType: typeof(OmegaAbility),
                 charges: 2,
@@ -34,6 +34,7 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
                     UpgradeType.Title
                 },
                 tags: new() {
+                    Tags.Clone,
                     Tags.BadBatch
                 },
                 legality: new List<Legality>() { Legality.XWA }
