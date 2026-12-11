@@ -245,4 +245,19 @@ namespace Upgrade
             }
         }
     }
+
+    public class PilotRestriction : UpgradeCardRestriction
+    {
+        public List<Type> AllowedPilots { get; set; }
+
+        public PilotRestriction(params Type[] pilotTypes) : base()
+        {
+            AllowedPilots = pilotTypes.ToList();
+        }
+
+        public override bool IsAllowedForShip(GenericShip ship)
+        {
+            return AllowedPilots.Any(n => n.IsAssignableFrom(ship.GetType()));
+        }
+    }
 }
