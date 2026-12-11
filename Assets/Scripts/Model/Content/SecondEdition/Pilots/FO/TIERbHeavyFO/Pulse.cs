@@ -21,16 +21,16 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 Faction.FirstOrder,
                 3,
                 10,
-                12,
+                11,
                 isLimited: true,
                 abilityType: typeof(Abilities.SecondEdition.PulseAbility),
                 extraUpgradeIcons: new List<UpgradeType>()
                 {
-                    UpgradeType.Cannon,
-                    UpgradeType.Cannon,
                     UpgradeType.Gunner,
-                    UpgradeType.Tech,
                     UpgradeType.Modification,
+                    UpgradeType.Cannon,
+                    UpgradeType.Cannon,
+                    UpgradeType.Tech,
                     UpgradeType.Configuration
                 },
                 tags: new List<Tags>
@@ -40,6 +40,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 seImageNumber: 100,
                 legality: new List<Legality> { Legality.XWA }
             );
+            
             PilotNameCanonical = "pulse-specialoperatives";
         }
     }
