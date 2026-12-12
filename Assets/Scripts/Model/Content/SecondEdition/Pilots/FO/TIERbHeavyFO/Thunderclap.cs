@@ -34,7 +34,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                     UpgradeType.Configuration
                 }
             );
-            
+
             PilotNameCanonical = "thunderclap-specialoperatives";
         }
     }
@@ -44,16 +44,20 @@ namespace Abilities.SecondEdition
 {
     public class ThunderclapAbility : GenericAbility
     {
+        // After you perform a [cannon] attack, you may gain 1 ion token to perform a bonus primary attack against the same target.
+
         private GenericShip shipToDoubleTap;
 
         public override void ActivateAbility()
         {
             HostShip.OnAttackFinishAsAttacker += CheckAbility;
         }
+
         public override void DeactivateAbility()
         {
             HostShip.OnAttackFinishAsAttacker -= CheckAbility;
         }
+
         private void CheckAbility(GenericShip ship)
         {
             shipToDoubleTap = Combat.Defender;
@@ -81,6 +85,8 @@ namespace Abilities.SecondEdition
 
             HostShip.IsCannotAttackSecondTime = true;
 
+            HostShip.OnCheckIsForbiddenWeapon += PrimaryWeaponOnly;
+
             Combat.StartSelectAttackTarget(
                 HostShip,
                 FinishAdditionalAttack,
@@ -92,8 +98,14 @@ namespace Abilities.SecondEdition
             );
         }
 
+        private void PrimaryWeaponOnly(GenericShip ship, IShipWeapon weapon, ref bool isForbidden)
+        {
+            isForbidden = weapon is not PrimaryWeaponClass;
+        }
+
         private void FinishAdditionalAttack()
         {
+            HostShip.OnCheckIsForbiddenWeapon -= PrimaryWeaponOnly;
 
             // If attack is skipped, set this flag, otherwise regular attack can be performed second time
             Selection.ThisShip.IsAttackPerformed = true;
@@ -123,5 +135,4 @@ namespace Abilities.SecondEdition
             return false;
         }
     }
-
 }
