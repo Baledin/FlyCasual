@@ -124,7 +124,7 @@ namespace ActionsList
             }
             else
             {
-                Phases.GoBack();
+                Phases.FinishSubPhase(Phases.CurrentSubPhase.GetType());
             }
         }
 
@@ -219,6 +219,8 @@ namespace SubPhases
     {
         protected override void CancelShipSelection()
         {
+            // Allow another target to be selected after a wrong one was clicked
+            IsLocked = false;
             Rules.Actions.ActionIsFailed(TheShip, HostAction, ActionFailReason.WrongRange, true);
         }
 
@@ -253,7 +255,13 @@ namespace SubPhases
                 DescriptionLong,
                 ImageSource
             );
+
+            // Targets that already failed to be locked cannot be selected again
+            Func<GenericShip, bool> filter = FilterShipTargets;
+            FilterShipTargets = ship => !failedTargets.Contains(ship) && filter(ship);
         }
+
+        private readonly List<ITargetLockable> failedTargets = new();
 
         private bool FilterTargetLockTargets(ITargetLockable target)
         {
@@ -296,13 +304,25 @@ namespace SubPhases
             }
             else
             {
+                Messages.ShowErrorToHuman("This target cannot be locked");
                 RevertSubPhase();
             }
         }
 
+        /// <summary>
+        /// Called when the selected target cannot be locked. Restarts the target selection instead of leaving it locked.
+        /// The failed target is excluded, so the AI doesn't pick it again; if no valid targets remain, the AI skips.
+        /// </summary>
         public override void RevertSubPhase()
         {
+            if (TargetLocked != null && !failedTargets.Contains(TargetLocked)) failedTargets.Add(TargetLocked);
+            TargetShip = null;
 
+            MovementTemplates.ReturnRangeRuler();
+            Roster.AllShipsHighlightOff();
+            IsLocked = false;
+
+            Roster.GetPlayer(RequiredPlayer).SelectShipForAbility();
         }
 
         public override void SkipButton()
