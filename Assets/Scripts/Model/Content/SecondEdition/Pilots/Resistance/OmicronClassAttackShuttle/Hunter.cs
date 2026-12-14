@@ -33,6 +33,7 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
                 },
                 tags: new()
                 {
+                    Tags.Clone,
                     Tags.BadBatch
                 },
                 legality: new() { Legality.XWA }
