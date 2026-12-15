@@ -45,7 +45,7 @@ namespace Ship
             public NabooHandmaidenXWA() : base()
             {
                 (PilotInfo as PilotCardInfo25).Cost = 8;
-                (PilotInfo as PilotCardInfo25).LoadoutValue = 4;
+                (PilotInfo as PilotCardInfo25).LoadoutValue = 5;
                 (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
                 (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
                 {
@@ -148,7 +148,7 @@ namespace Conditions
         {
             Name = ImageName = "Decoyed Condition";
             Temporary = false;
-            Tooltip = "https://infinitearenas.com/xw2/images/conditions/decoyed.png";
+            Tooltip = "Conditions/decoyed";
         }
 
         public override void WhenAssigned()

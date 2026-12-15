@@ -19,6 +19,10 @@ namespace UpgradesList.SecondEdition
                 seImageNumber: 100,
                 legalityInfo: new List<Legality> { Legality.StandardLegal, Legality.ExtendedLegal }
             );
+
+            NameCanonical = "r2d2";
+
+            ImageUrl = "Upgrades/r2d2-crew";
         }
     }
 
@@ -26,8 +30,9 @@ namespace UpgradesList.SecondEdition
     {
         public R2D2XWA() : base()
         {
-            UpgradeInfo.Cost = 8;
+            UpgradeInfo.Cost = 10;
             UpgradeInfo.LegalityInfo = new List<Legality> { Legality.XWA };
+            NameCanonical = "r2d2-crew";
         }
     }
 }

@@ -23,7 +23,7 @@ namespace UpgradesList.SecondEdition
                     new ActionInfo(typeof(BarrelRollAction))
                 },
                 addActionLink: new LinkedActionInfo(typeof(BarrelRollAction), typeof(CalculateAction), ActionColor.Red),
-                restriction: new ShipRestriction(typeof(TIERbHeavy), typeof(TIERbHeavyFO)),
+                restriction: new ShipRestriction(typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy), typeof(Ship.SecondEdition.TIERbHeavyFO.TIERbHeavyFO)),
                 abilityType: typeof(Abilities.SecondEdition.ManeuverAssistMGK300Ability)
             );
         }

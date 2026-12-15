@@ -13,16 +13,16 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 "Iota Squadron Pilot",
                 "",
                 Faction.FirstOrder,
-                1,
+                2,
                 9,
-                9,
+                10,
                 extraUpgradeIcons: new List<UpgradeType>()
                 {
-                    UpgradeType.Cannon,
-                    UpgradeType.Cannon,
                     UpgradeType.Gunner,
-                    UpgradeType.Tech,
                     UpgradeType.Modification,
+                    UpgradeType.Cannon,
+                    UpgradeType.Cannon,
+                    UpgradeType.Tech,
                     UpgradeType.Configuration
                 },
                 tags: new List<Tags>
@@ -31,6 +31,8 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 },
                 legality: new List<Legality> { Legality.XWA }
             );
+
+            PilotNameCanonical = "iotasquadronpilot-specialoperatives";
         }
     }
 }

@@ -30,6 +30,7 @@ namespace Ship.SecondEdition.BTLS8KWing
                     UpgradeType.Modification
                 },
                 seImageNumber: 62,
+                skinName: "Miranda",
                 legality: new List<Legality>() { Legality.ExtendedLegal }
             );
         }
@@ -39,8 +40,8 @@ namespace Ship.SecondEdition.BTLS8KWing
     {
         public MirandaDoniXWA() : base()
         {
-            (PilotInfo as PilotCardInfo25).Cost = 12;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 16;
+            (PilotInfo as PilotCardInfo25).Cost = 13;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 23;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>()
             {
                 UpgradeType.Talent,
@@ -50,8 +51,8 @@ namespace Ship.SecondEdition.BTLS8KWing
                 UpgradeType.Device,
                 UpgradeType.Device,
                 UpgradeType.Missile,
-                UpgradeType.Missile,
-                UpgradeType.Torpedo
+                UpgradeType.Torpedo,
+                UpgradeType.Configuration
             };
             (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
         }
@@ -117,18 +118,14 @@ namespace Abilities.SecondEdition
 
         protected virtual string GetDefaultDecision()
         {
-            string result = "No";
-
             if (HostShip.State.ShieldsCurrent == 0)
             {
-                result = "Roll 1 fewer die to recover 1 shield";
+                return "Roll 1 fewer die to recover 1 shield";
             }
             else
             {
-                result = "Spend 1 shield to roll 1 extra die";
+                return "Spend 1 shield to roll 1 extra die";
             }
-
-            return result;
         }
 
         protected void RegisterRollExtraDice(object sender, System.EventArgs e)

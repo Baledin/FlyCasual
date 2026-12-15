@@ -1,6 +1,7 @@
 ﻿using Actions;
 using ActionsList;
 using BoardTools;
+using Content;
 using Remote;
 using Ship;
 using Ship.SecondEdition.TIERbHeavy;
@@ -26,9 +27,19 @@ namespace UpgradesList.SecondEdition
                     new ActionInfo(typeof(RotateArcAction))
                 },
                 addActionLink: new LinkedActionInfo(typeof(RotateArcAction), typeof(CalculateAction), ActionColor.White),
-                restriction: new ShipRestriction(typeof(TIERbHeavy), typeof(TIERbHeavyFO)),
-                abilityType: typeof(Abilities.SecondEdition.TargetAssistMGK300Ability)
+                restriction: new ShipRestriction(typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy), typeof(Ship.SecondEdition.TIERbHeavyFO.TIERbHeavyFO)),
+                abilityType: typeof(Abilities.SecondEdition.TargetAssistMGK300Ability),
+                legalityInfo: new() { Legality.StandardLegal, Legality.ExtendedLegal }
             );
+        }
+    }
+
+    public class TargetAssistMGK300XWA : TargetAssistMGK300
+    {
+        public TargetAssistMGK300XWA() : base()
+        {
+            UpgradeInfo.Cost = 2;
+            UpgradeInfo.LegalityInfo = new() { Legality.XWA };
         }
     }
 }

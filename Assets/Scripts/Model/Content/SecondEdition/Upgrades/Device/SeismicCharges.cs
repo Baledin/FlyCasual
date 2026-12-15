@@ -1,5 +1,6 @@
 ﻿using BoardTools;
 using Bombs;
+using Content;
 using Obstacles;
 using Ship;
 using SubPhases;
@@ -21,7 +22,8 @@ namespace UpgradesList.SecondEdition
                 charges: 2,
                 cost: 3,
                 subType: UpgradeSubType.Bomb,
-                seImageNumber: 67
+                seImageNumber: 67,
+                legalityInfo: new() { Legality.StandardLegal, Legality.ExtendedLegal }
             );
 
             bombPrefabPath = "Prefabs/Bombs/SeismicCharge";
@@ -76,7 +78,8 @@ namespace UpgradesList.SecondEdition
 
             SelectObstacleSubPhase subphase = Phases.StartTemporarySubPhaseNew<SelectObstacleSubPhase>(
                 UpgradeInfo.Name,
-                delegate {
+                delegate
+                {
                     BombsManager.ToggleReadyToDetonateHighLight(false);
                     Triggers.FinishTrigger();
                 }
@@ -136,6 +139,15 @@ namespace UpgradesList.SecondEdition
             bombObject.transform.Find("Explosion/Ring").GetComponent<ParticleSystem>().Play();
 
             GameManagerScript.Wait(1.4f, delegate { callBack(); });
+        }
+    }
+
+    public class SeismicChargesXWA : SeismicCharges
+    {
+        public SeismicChargesXWA() : base()
+        {
+            UpgradeInfo.Cost = 4;
+            UpgradeInfo.LegalityInfo = new() { Legality.XWA };
         }
     }
 }

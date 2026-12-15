@@ -14,7 +14,7 @@ namespace UpgradesList.SecondEdition
             UpgradeInfo = new UpgradeCardInfo(
                 "Unhinged Astromech",
                 UpgradeType.Astromech,
-                cost: 3,
+                cost: 4,
                 abilityType: typeof(Abilities.SecondEdition.UnhingedAstromechAbility),
                 legalityInfo: new() { Legality.XWA }
             );
