@@ -735,6 +735,7 @@ namespace SubPhases
         {
             performingAnimation = false;
 
+            TheShip.ResetModelCenter();
             TheShip.ApplyRotationHelpers();
             TheShip.ResetRotationHelpers();
             TheShip.SetAngles(TemporaryShipBase.transform.eulerAngles);
