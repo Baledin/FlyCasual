@@ -2,9 +2,12 @@
 using ActionsList;
 using Arcs;
 using Movement;
+using Ship;
 using Ship.CardInfo;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Tokens;
 using UnityEngine;
 
 namespace Ship
@@ -86,6 +89,37 @@ namespace Ship
                 );
 
                 ShipIconLetter = '%';
+            }
+        }
+    }
+}
+
+namespace Abilities.SecondEdition
+{
+    /// <summary>
+    /// Network Crash: After you are destroyed, all friendly ships with Networked Calculations at range 0-2 gain 1 stress token.
+    /// </summary>
+    public class NetworkCrashAbility : GenericAbility
+    {
+        public override void ActivateAbility()
+        {
+            HostShip.OnShipIsDestroyed += CrashNetwork;
+        }
+
+        public override void DeactivateAbility()
+        {
+            HostShip.OnShipIsDestroyed -= CrashNetwork;
+        }
+
+        private void CrashNetwork(GenericShip ship, bool hasFled)
+        {
+            if (hasFled) return;
+
+            Messages.ShowInfo($"{HostShip.PilotInfo.PilotName}: Network Crash triggered, friendly ships with Networked Calculations at range 0-2 game 1 stress token.");
+
+            foreach (GenericShip friendlyShip in HostShip.Owner.Ships.Values.Where(s => HostShip.GetRangeToShip(s) <= 2 && HostShip != s))
+            {
+                friendlyShip.Tokens.AssignToken(new StressToken(HostShip), delegate { });
             }
         }
     }
