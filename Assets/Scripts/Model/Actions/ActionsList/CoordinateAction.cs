@@ -212,7 +212,10 @@ namespace ActionsList
             }
             else
             {
-                Phases.GoBack();
+                // The action step is skipped right after this (see SecondEdition.ActionIsFailed),
+                // so don't resume the action decision: resuming it asks an AI to choose an action again,
+                // and that queued decision command would block all further commands once the step is skipped.
+                Phases.FinishSubPhase(Phases.CurrentSubPhase.GetType());
             }
         }
     }
@@ -240,6 +243,8 @@ namespace SubPhases
 
         protected override void CancelShipSelection()
         {
+            // Allow another target to be selected after a wrong one was clicked
+            IsLocked = false;
             Rules.Actions.ActionIsFailed(TheShip, HostAction, ActionFailReason.WrongRange, true);
         }
 
