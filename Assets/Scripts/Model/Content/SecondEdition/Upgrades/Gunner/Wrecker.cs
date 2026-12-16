@@ -46,23 +46,37 @@ namespace Abilities.SecondEdition
         public override void ActivateAbility()
         {
             GenericShip.OnTokenIsSpentGlobal += TrackSpentToken;
+            GenericShip.OnAttackFinishGlobal += RegisterAskStrain;
         }
 
         public override void DeactivateAbility()
         {
             GenericShip.OnTokenIsSpentGlobal -= TrackSpentToken;
+            GenericShip.OnAttackFinishGlobal -= RegisterAskStrain;
         }
 
         private void TrackSpentToken(GenericShip ship, GenericToken token)
         {
             if (!Tools.IsFriendly(HostShip, ship)
-                && HostShip.GetRangeToShip(ship) <= 1
                 && Combat.AttackStep != CombatStep.None
                 && ship == Combat.Defender
                 && token.TokenColor == TokenColors.Green)
             {
                 enemyShip = ship;
+            }
+        }
+
+        private void RegisterAskStrain(GenericShip ship)
+        {
+            if (enemyShip is not null
+                && !HostShip.IsStrained
+                && HostShip.GetRangeToShip(enemyShip) <= 1)
+            {
                 RegisterAbilityTrigger(TriggerTypes.OnAttackFinish, AskStrainTarget);
+            }
+            else
+            {
+                enemyShip = null;
             }
         }
 
@@ -71,16 +85,17 @@ namespace Abilities.SecondEdition
             AskToUseAbility(
                descriptionShort: HostUpgrade.UpgradeInfo.Name,
                useByDefault: NeverUseByDefault,
+               callback: Cleanup,
                useAbility: ApplyStrainToShips,
-               dontUseAbility: Cleanup,
                descriptionLong: $"Gain 1 strain token to assign 1 strain to defender?",
-               showSkipButton: false // we must run Cleanup to reset enemyShip
+               imageHolder: HostUpgrade,
+               requiredPlayer: HostShip.Owner.PlayerNo
             );
         }
 
         private void ApplyStrainToShips(object sender, EventArgs e)
         {
-            ApplyStrain(HostShip, delegate { ApplyStrain(enemyShip, Cleanup); });
+            ApplyStrain(HostShip, delegate { ApplyStrain(enemyShip, DecisionSubPhase.ConfirmDecision); });
         }
 
         private void ApplyStrain(GenericShip ship, Action callback)
@@ -91,12 +106,7 @@ namespace Abilities.SecondEdition
         private void Cleanup()
         {
             enemyShip = null;
-            DecisionSubPhase.ConfirmDecision();
-        }
-
-        private void Cleanup(object sender, EventArgs e)
-        {
-            Cleanup();
+            Triggers.FinishTrigger();
         }
     }
 }
