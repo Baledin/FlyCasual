@@ -79,7 +79,7 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            HostShip.OnDamageWasSuccessfullyDealt += RegisterAbility;
+            HostShip.OnDamageWasSuccessfullyDealt -= RegisterAbility;
         }
 
         private void RegisterAbility(GenericShip ship, bool flag)
