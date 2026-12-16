@@ -89,7 +89,7 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            Phases.Events.OnSetupStart += ClearPlayerPrompted;
+            Phases.Events.OnSetupStart -= ClearPlayerPrompted;
             Phases.Events.OnSetupEnd -= RegisterMagnaGuardProtectorAbility;
         }
 

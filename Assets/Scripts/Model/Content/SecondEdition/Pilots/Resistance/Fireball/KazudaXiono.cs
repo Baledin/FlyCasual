@@ -68,8 +68,8 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            HostShip.AfterGotNumberOfDefenceDice += CheckDefenseBonus;
-            HostShip.AfterGotNumberOfPrimaryWeaponAttackDice += CheckPrimaryWeaponAttackBonus;
+            HostShip.AfterGotNumberOfDefenceDice -= CheckDefenseBonus;
+            HostShip.AfterGotNumberOfPrimaryWeaponAttackDice -= CheckPrimaryWeaponAttackBonus;
         }
 
         private void CheckDefenseBonus(ref int count)
