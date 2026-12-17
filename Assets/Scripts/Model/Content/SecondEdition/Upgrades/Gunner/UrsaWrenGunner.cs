@@ -49,7 +49,7 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            HostShip.OnTargetLockIsAcquired += RegisterTrigger;
+            HostShip.OnTargetLockIsAcquired -= RegisterTrigger;
         }
 
         private void RegisterTrigger(ITargetLockable target)

@@ -59,9 +59,9 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            HostShip.OnCheckSystemsAbilityActivation += CheckCharges;
-            HostShip.OnSystemsAbilityActivation += RegisterSystemPhaseAbility;
-            Phases.Events.OnCombatPhaseStart_Triggers += RegisterEngagementPhaseAbility;
+            HostShip.OnCheckSystemsAbilityActivation -= CheckCharges;
+            HostShip.OnSystemsAbilityActivation -= RegisterSystemPhaseAbility;
+            Phases.Events.OnCombatPhaseStart_Triggers -= RegisterEngagementPhaseAbility;
         }
 
         private void RegisterEngagementPhaseAbility()

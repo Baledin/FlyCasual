@@ -84,7 +84,7 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            GenericShip.OnMovementActivationStartGlobal += CheckAbility;
+            GenericShip.OnMovementActivationStartGlobal -= CheckAbility;
         }
 
         private void CheckAbility(GenericShip ship)
