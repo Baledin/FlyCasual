@@ -19,6 +19,7 @@ namespace Ship.SecondEdition.SheathipedeIClassShuttle
                 initiative: 3,
                 cost: 8,
                 loadoutValue: 7,
+                isLimited: true,
                 abilityType: typeof(NuteGunrayAbility),
                 extraUpgradeIcons: new()
                 {
@@ -77,7 +78,7 @@ namespace Abilities.SecondEdition
 
         private bool HasFriendlyInAttackArc()
         {
-            return Combat.Attacker.Owner.Ships.Values.Any(s => s != HostShip && s.Tokens.HasToken<CalculateToken>() && Combat.Attacker.SectorsInfo.IsShipInSector(s, Combat.ArcForShot.ArcType));
+            return HostShip.Owner.Ships.Values.Any(s => s != HostShip && s.Tokens.HasToken<CalculateToken>() && Combat.Attacker.SectorsInfo.IsShipInSector(s, Combat.ArcForShot.ArcType));
         }
     }
 }
