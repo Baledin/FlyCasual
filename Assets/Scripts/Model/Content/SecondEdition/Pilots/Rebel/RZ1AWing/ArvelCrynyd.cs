@@ -79,7 +79,7 @@ namespace Abilities.SecondEdition
         {
             ShotInfo.OnRangeIsMeasured -= SetMinRange;
 
-            HostShip.OnActionIsReadyToBeFailed += CheckAbility;
+            HostShip.OnActionIsReadyToBeFailed -= CheckAbility;
         }
 
         private void SetMinRange(GenericShip thisShip, GenericShip anotherShip, IShipWeapon chosenWeapon, ref int range)

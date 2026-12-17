@@ -70,7 +70,7 @@ namespace Abilities.SecondEdition
             GenericShip.OnPositionFinishGlobal -= CheckRemoteOverlapping;
             RulesList.TargetLocksRule.OnCheckTargetLockIsAllowed -= CanPerformTargetLock;
             RulesList.JamRule.OnCheckJamIsAllowed -= CanPerformJam;
-            HostShip.OnCheckFaceupCrit += FlipCrits;
+            HostShip.OnCheckFaceupCrit -= FlipCrits;
         }
 
         private void CheckAbility(GenericShip ship, ref bool flag)

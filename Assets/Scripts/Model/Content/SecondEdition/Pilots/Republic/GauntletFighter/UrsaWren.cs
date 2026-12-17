@@ -59,7 +59,7 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            HostShip.OnTargetLockIsAcquired += CheckAbility;
+            HostShip.OnTargetLockIsAcquired -= CheckAbility;
         }
 
         private void CheckAbility(ITargetLockable target)

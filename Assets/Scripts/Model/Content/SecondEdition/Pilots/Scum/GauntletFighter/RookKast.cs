@@ -79,7 +79,7 @@ namespace Abilities.SecondEdition
         public override void DeactivateAbility()
         {
             HostShip.OnGenerateDiceModifications -= AddRookKastPilotAbility;
-            HostShip.OnCombatActivation += RegisterAbility;
+            HostShip.OnCombatActivation -= RegisterAbility;
         }
 
         private void AddRookKastPilotAbility(GenericShip ship)
