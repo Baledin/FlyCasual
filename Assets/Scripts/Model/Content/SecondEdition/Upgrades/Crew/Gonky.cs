@@ -55,7 +55,7 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            HostShip.OnActionIsPerformed += RegisterAbility;
+            HostShip.OnActionIsPerformed -= RegisterAbility;
         }
 
         private void RegisterAbility(GenericAction action)
