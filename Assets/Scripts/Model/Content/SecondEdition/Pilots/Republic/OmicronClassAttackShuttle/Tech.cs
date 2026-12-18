@@ -70,7 +70,7 @@ namespace Abilities.SecondEdition
         {
             if (alwaysUseAbility)
             {
-                RecoverShield();
+                RecoverShield(Triggers.FinishTrigger);
             }
             else
             {
@@ -86,12 +86,21 @@ namespace Abilities.SecondEdition
             }
         }
 
-        private void RecoverShield(object sender = null, EventArgs e = null)
+        private void RecoverShield(object sender, EventArgs e)
+        {
+            RecoverShield(DecisionSubPhase.ConfirmDecision);
+        }
+
+        private void RecoverShield(Action callback)
         {
             if (HostShip.TryRegenShields())
             {
                 HostShip.SpendCharges(2);
-                HostShip.Tokens.AssignToken(new StrainToken(HostShip), DecisionSubPhase.ConfirmDecision);
+                HostShip.Tokens.AssignToken(new StrainToken(HostShip), callback);
+            }
+            else
+            {
+                callback();
             }
         }
     }
