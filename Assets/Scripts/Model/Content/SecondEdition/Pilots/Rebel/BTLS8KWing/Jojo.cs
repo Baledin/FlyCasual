@@ -1,8 +1,6 @@
 using ActionsList;
-using BoardTools;
 using Bombs;
 using Content;
-using Movement;
 using SubPhases;
 using System;
 using System.Collections.Generic;
@@ -44,6 +42,9 @@ namespace Ship.SecondEdition.BTLS8KWing
 
 namespace Abilities.SecondEdition
 {
+    /// <summary>
+    /// Before you would perform a [SLAM] action, if you have not dropped or launched a device this round, you may drop 1 bomb
+    /// </summary>
     public class JojoAbility : GenericAbility
     {
         public override void ActivateAbility()
@@ -58,9 +59,9 @@ namespace Abilities.SecondEdition
 
         private void CheckJojoAbility(GenericAction action, ref bool data)
         {
-            if (action is SlamAction && !HostShip.IsBombAlreadyDropped)
+            if (action is SlamAction && !HostShip.IsBombAlreadyDropped && BombsManager.HasBombsToDrop(HostShip, UpgradeSubType.Bomb))
             {
-                RegisterAbilityTrigger(TriggerTypes.OnActionIsPerformed, AskUseAbility);
+                RegisterAbilityTrigger(TriggerTypes.BeforeActionIsPerformed, AskUseAbility);
             }
         }
 
@@ -78,25 +79,15 @@ namespace Abilities.SecondEdition
 
         private void DropBomb(object sender, EventArgs e)
         {
-            HostShip.OnGetAvailableBombDropTemplatesNoConditions += AddDropTemplate;
-
             BombsManager.RegisterBombDropTriggerIfAvailable(
                 HostShip,
                 TriggerTypes.OnAbilityDirect,
                 subType: UpgradeSubType.Bomb,
+                onlyDrop: true,
                 isRealDrop: false
             );
 
             Triggers.ResolveTriggers(TriggerTypes.OnAbilityDirect, DecisionSubPhase.ConfirmDecision);
         }
-
-        private void AddDropTemplate(List<ManeuverTemplate> availableTemplates, GenericUpgrade upgrade)
-        {
-            if (upgrade.UpgradeInfo.SubType != UpgradeSubType.Bomb) return;
-            availableTemplates.Clear();
-            availableTemplates.Add(new ManeuverTemplate(ManeuverBearing.Straight, ManeuverDirection.Forward,
-                ManeuverSpeed.Speed1, isBombTemplate: true));
-        }
-
     }
 }
