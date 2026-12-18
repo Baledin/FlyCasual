@@ -58,6 +58,7 @@ namespace Abilities.SecondEdition
             HostShip.OnMovementFinishSuccessfully += RegisterAskBoostAction;
             HostShip.BeforeActionIsPerformed += IncreaseTargetLockRange;
             HostShip.OnActionIsPerformed += ResetTargetLockRange;
+            HostShip.OnActionIsReallyFailed += ResetTargetLockRange;
         }
 
         public override void DeactivateAbility()
@@ -65,6 +66,7 @@ namespace Abilities.SecondEdition
             HostShip.OnMovementFinishSuccessfully -= RegisterAskBoostAction;
             HostShip.BeforeActionIsPerformed -= IncreaseTargetLockRange;
             HostShip.OnActionIsPerformed -= ResetTargetLockRange;
+            HostShip.OnActionIsReallyFailed -= ResetTargetLockRange;
         }
 
         private void RegisterAskBoostAction(GenericShip ship)
