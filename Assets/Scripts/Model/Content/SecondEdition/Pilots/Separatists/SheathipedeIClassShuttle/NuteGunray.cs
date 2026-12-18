@@ -1,3 +1,4 @@
+using BoardTools;
 using Abilities.SecondEdition;
 using ActionsList;
 using Content;
@@ -78,7 +79,17 @@ namespace Abilities.SecondEdition
 
         private bool HasFriendlyInAttackArc()
         {
-            return HostShip.Owner.Ships.Values.Any(s => s != HostShip && s.Tokens.HasToken<CalculateToken>() && Combat.Attacker.SectorsInfo.IsShipInSector(s, Combat.ArcForShot.ArcType));
+            return HostShip.Owner.Ships.Values.Any(s => s != HostShip && s.Tokens.HasToken<CalculateToken>() && IsInAttackArc(s));
+        }
+
+        private bool IsInAttackArc(GenericShip ship)
+        {
+            // Attacks outside of arcs have no attack arc
+            if (Combat.ArcForShot == null) return false;
+
+            return Combat.ArcForShot.IsTurretArc
+                ? new ShotInfoArc(Combat.Attacker, ship, Combat.ArcForShot).InArc
+                : Combat.Attacker.SectorsInfo.IsShipInSector(ship, Combat.ArcForShot.ArcType);
         }
     }
 }
