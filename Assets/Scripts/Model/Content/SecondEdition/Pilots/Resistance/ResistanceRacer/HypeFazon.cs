@@ -1,3 +1,4 @@
+using MainPhases;
 using Abilities.SecondEdition;
 using ActionsList;
 using Content;
@@ -46,6 +47,9 @@ namespace Abilities.SecondEdition
         // After you perform a [boost] or [roll] action, you must spend 1[charge], if able.
         // During the Engagement Phase, if your [charge] is active, treat your initiative value as 3.
 
+        private bool isInitiativeModified;
+        private bool isActivationOverridden;
+
         public override void ActivateAbility()
         {
             HostShip.OnActionIsPerformed += CheckSpendCharge;
@@ -58,7 +62,7 @@ namespace Abilities.SecondEdition
             HostShip.OnActionIsPerformed -= CheckSpendCharge;
             Phases.Events.OnCombatPhaseStart_NoTriggers -= ApplyInitiative;
             Phases.Events.OnCombatPhaseEnd_NoTriggers -= RemoveInitiative;
-            HostShip.State.RemovePilotSkillModifier(this);
+            RemoveInitiative();
         }
 
         private void CheckSpendCharge(GenericAction action)
@@ -67,6 +71,7 @@ namespace Abilities.SecondEdition
             if ((action is BoostAction || action is BarrelRollAction) && HostShip.State.Charges > 0)
             {
                 HostShip.SpendCharge();
+                if (isInitiativeModified) RestoreInitiativeDuringEngagement();
             }
         }
 
@@ -76,12 +81,35 @@ namespace Abilities.SecondEdition
             {
                 Messages.ShowInfo($"{HostShip.PilotInfo.PilotName} engages at initiative 3");
                 HostShip.State.AddPilotSkillModifier(this);
+                isInitiativeModified = true;
+            }
+        }
+
+        private void RestoreInitiativeDuringEngagement()
+        {
+            RemoveInitiative();
+
+            // If the window of the restored initiative is already passed, engage at the current initiative instead of losing the engagement
+            if (!HostShip.IsAttackPerformed && CombatPhase.LastInitiative < HostShip.State.Initiative)
+            {
+                HostShip.State.CombatActivationAtInitiative = CombatPhase.LastInitiative;
+                isActivationOverridden = true;
             }
         }
 
         private void RemoveInitiative()
         {
-            HostShip.State.RemovePilotSkillModifier(this);
+            if (isInitiativeModified)
+            {
+                HostShip.State.RemovePilotSkillModifier(this);
+                isInitiativeModified = false;
+            }
+
+            if (isActivationOverridden)
+            {
+                HostShip.State.CombatActivationAtInitiative = -1;
+                isActivationOverridden = false;
+            }
         }
 
         public void ModifyPilotSkill(ref int pilotSkill)
