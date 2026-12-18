@@ -68,7 +68,7 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            HostShip.AfterGotNumberOfAttackDice += CheckAbility;
+            HostShip.AfterGotNumberOfAttackDice -= CheckAbility;
         }
 
         private void CheckAbility(ref int value)

@@ -63,7 +63,7 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            HostShip.OnMovementFinishSuccessfully += RegisterAbility;
+            HostShip.OnMovementFinishSuccessfully -= RegisterAbility;
         }
 
         private void RegisterAbility(GenericShip ship)
