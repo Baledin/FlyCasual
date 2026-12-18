@@ -20,7 +20,7 @@ namespace Ship.SecondEdition.SheathipedeIClassShuttle
                 faction: Faction.Separatists,
                 initiative: 3,
                 cost: 7,
-                loadoutValue: 3,
+                loadoutValue: 4,
                 isLimited: true,
                 abilityType: typeof(NuvoVindiAbility),
                 extraUpgradeIcons: new()
