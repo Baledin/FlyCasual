@@ -84,8 +84,12 @@ namespace Abilities.SecondEdition
 
         }
 
+        private bool isCostPaid;
+
         private void SelectShipToTakeDamage(Action<bool> action)
         {
+            isCostPaid = false;
+
             SelectTargetForAbility(
                 name: HostShip.PilotInfo.PilotName,
                 description: "Select a droid ship to take damage",
@@ -93,13 +97,18 @@ namespace Abilities.SecondEdition
                 filterTargets: IsFriendlyDroidShipAtCloseRange,
                 getAiPriority: GetAiPriority,
                 subphaseOwnerPlayerNo: HostShip.Owner.PlayerNo,
-                callback: delegate { action(true); },
-                onSkip: delegate { action(false); }
+                callback: delegate
+                {
+                    // Target selection makes this ship active, but the attacker must be active during the attack
+                    Selection.ChangeActiveShip(Combat.Attacker);
+                    action(isCostPaid);
+                }
             );
         }
 
         private void DamageFriendly()
         {
+            isCostPaid = true;
             DealDamageToShip(TargetShip, 1, false, SelectShipSubPhase.FinishSelection);
         }
     }
