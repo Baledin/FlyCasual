@@ -2,8 +2,6 @@
 using ActionsList;
 using Movement;
 using Ship;
-using Ship.SecondEdition.TIERbHeavy;
-using Ship.SecondEdition.TIERbHeavyFO;
 using System.Collections.Generic;
 using Upgrade;
 
