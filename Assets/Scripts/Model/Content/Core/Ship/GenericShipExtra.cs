@@ -131,12 +131,12 @@ namespace Ship
 
         public bool IsStrained
         {
-            get { return Tokens.HasToken<StrainToken>(); }
+            get { return RulesList.StrainRule.CheckIsStrained(this); }
         }
 
         public bool IsDepleted
         {
-            get { return Tokens.HasToken<DepleteToken>(); }
+            get { return RulesList.DepleteRule.CheckIsDepleted(this); }
         }
 
         public bool IsReinforced
