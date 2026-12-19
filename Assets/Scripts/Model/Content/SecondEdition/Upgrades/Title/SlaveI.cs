@@ -38,9 +38,12 @@ namespace UpgradesList.SecondEdition
         {
             UpgradeInfo.Cost = 10;
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
-            UpgradeInfo.Restrictions.AddRestriction(new FactionRestriction(Faction.Separatists));
-            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(BobaFettSV),
-                typeof(JangoFett), typeof(BobaFettSep)));
+            ImageUrl = "Upgrades/slavei-xwa";
+
+            UpgradeInfo.Restrictions.Restrictions.Clear();
+            UpgradeInfo.Restrictions.AddRestriction(new ShipRestriction(typeof(FiresprayClassPatrolCraft)));
+            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.BobaFettSV),
+                typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.JangoFett), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.BobaFettSep)));
         }
     }
 }
