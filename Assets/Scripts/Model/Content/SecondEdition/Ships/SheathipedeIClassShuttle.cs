@@ -2,9 +2,12 @@
 using ActionsList;
 using Arcs;
 using Movement;
+using Ship;
 using Ship.CardInfo;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Tokens;
 using UnityEngine;
 
 namespace Ship
@@ -87,6 +90,66 @@ namespace Ship
 
                 ShipIconLetter = '%';
             }
+        }
+    }
+}
+
+namespace Abilities.SecondEdition
+{
+    /// <summary>
+    /// Network Crash: After you are destroyed, all friendly ships with Networked Calculations at range 0-2 gain 1 stress token.
+    /// </summary>
+    public class NetworkCrashAbility : GenericAbility
+    {
+        public override string Name => "Network Crash";
+
+        public override void ActivateAbility()
+        {
+            HostShip.OnShipIsDestroyed += RegisterNetworkCrash;
+        }
+
+        public override void DeactivateAbility()
+        {
+            HostShip.OnShipIsDestroyed -= RegisterNetworkCrash;
+        }
+
+        private void RegisterNetworkCrash(GenericShip ship, bool hasFled)
+        {
+            if (!hasFled) RegisterAbilityTrigger(TriggerTypes.OnShipIsDestroyed, CrashNetwork);
+        }
+
+        private void CrashNetwork(object sender, EventArgs e)
+        {
+            List<GenericShip> affectedShips = HostShip.Owner.Ships.Values.Where(IsAffected).ToList();
+
+            if (affectedShips.Count > 0)
+            {
+                Messages.ShowInfo($"{HostShip.PilotInfo.PilotName}: {Name} triggered, friendly ships with Networked Calculations at range 0-2 gain 1 stress token");
+            }
+
+            AssignStress(affectedShips);
+        }
+
+        private bool IsAffected(GenericShip ship)
+        {
+            return ship != HostShip
+                && !ship.IsDestroyed
+                && ship.ShipAbilities.Any(a => a is NetworkedCalculationsAbility)
+                && HostShip.GetRangeToShip(ship) <= 2;
+        }
+
+        // Assigns tokens one by one, so that abilities triggered by each token are resolved before the next one
+        private void AssignStress(List<GenericShip> ships)
+        {
+            if (ships.Count == 0)
+            {
+                Triggers.FinishTrigger();
+                return;
+            }
+
+            GenericShip ship = ships[0];
+            ships.RemoveAt(0);
+            ship.Tokens.AssignToken(typeof(StressToken), () => AssignStress(ships));
         }
     }
 }
