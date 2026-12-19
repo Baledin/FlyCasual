@@ -41,10 +41,11 @@ namespace Ship.SecondEdition.ResistanceRacer
 
 namespace Abilities.SecondEdition
 {
+    /// <summary>
+    /// At the start of the Engagement Phase, if you are stressed, you may spend 1[charge]. If you do, you may remove 1 stress token to perform a [roll] action.
+    /// </summary>
     public class FreyaFenrisAbility : GenericAbility
     {
-        // At the start of the Engagement Phase, if you are stressed, you may spend 1[charge]. If you do, you may remove 1 stress token to perform a [roll] action.
-
         public override void ActivateAbility()
         {
             Phases.Events.OnCombatPhaseStart_Triggers += CheckStress;
@@ -57,14 +58,38 @@ namespace Abilities.SecondEdition
 
         private void CheckStress()
         {
-            if (HostShip.IsStressed && HostShip.State.Charges > 0)
+            if (CanUseAbility())
             {
-                RegisterAbilityTrigger(TriggerTypes.OnCombatPhaseStart, RegisterAskSpendCharge);
+                RegisterAbilityTrigger(TriggerTypes.OnCombatPhaseStart, AskSpendCharge);
             }
         }
 
-        private void RegisterAskSpendCharge(object sender, EventArgs e)
+        private bool CanUseAbility()
         {
+            return HostShip.IsStressed && HostShip.State.Charges > 0 && CanAttemptBarrelRoll();
+        }
+
+        // The barrel roll may fail, but it must be possible to attempt it after 1 stress token is removed
+        private bool CanAttemptBarrelRoll()
+        {
+            BarrelRollAction action = new()
+            {
+                HostShip = HostShip,
+                CanBePerformedWhileStressed = HostShip.Tokens.CountTokensByType<StressToken>() == 1
+            };
+
+            return !HostShip.IsAlreadyExecutedAction(action) && HostShip.CanPerformFreeAction(action);
+        }
+
+        private void AskSpendCharge(object sender, EventArgs e)
+        {
+            // Another ability may have changed the situation since this trigger was registered
+            if (!CanUseAbility())
+            {
+                Triggers.FinishTrigger();
+                return;
+            }
+
             AskToUseAbility(
                 descriptionShort: HostShip.PilotInfo.PilotName,
                 descriptionLong: "Spend 1 charge to remove 1 stress and perform a roll action?",
@@ -89,7 +114,7 @@ namespace Abilities.SecondEdition
                 freeAction: new BarrelRollAction() { HostShip = HostShip },
                 callback: DecisionSubPhase.ConfirmDecision,
                 descriptionShort: HostShip.PilotInfo.PilotName,
-                descriptionLong: "You may perform a barrel roll action.",
+                descriptionLong: "You must attempt a barrel roll action.",
                 imageHolder: HostShip,
                 isForced: true
             );
