@@ -4,8 +4,6 @@ using BoardTools;
 using Content;
 using Remote;
 using Ship;
-using Ship.SecondEdition.TIERbHeavy;
-using Ship.SecondEdition.TIERbHeavyFO;
 using System;
 using System.Collections.Generic;
 using Tokens;
