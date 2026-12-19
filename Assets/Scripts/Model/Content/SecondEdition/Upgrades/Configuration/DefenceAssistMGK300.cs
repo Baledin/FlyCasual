@@ -1,6 +1,5 @@
 using Actions;
 using ActionsList;
-using Arcs;
 using Content;
 using Ship;
 using Ship.SecondEdition.TIERbHeavy;
@@ -16,9 +15,9 @@ namespace UpgradesList.SecondEdition
         public DefenceAssistMGK300() : base()
         {
             UpgradeInfo = new UpgradeCardInfo(
-                "Defence-Assist MGK-300",
+                "Defense-Assist MGK-300",
                 UpgradeType.Configuration,
-                cost: 0,
+                cost: 5,
                 addActions: new List<ActionInfo>()
                 {
                     new(typeof(CalculateAction)),
@@ -30,12 +29,18 @@ namespace UpgradesList.SecondEdition
                 abilityType: typeof(Abilities.SecondEdition.DefenceAssistMGK300Ability),
                 legalityInfo: new List<Legality> { Legality.XWA }
             );
+
+            NameCanonical = "defenseassistmgk300-specialoperatives";
         }
     }
 }
 
 namespace Abilities.SecondEdition
 {
+    /// <summary>
+    /// While you defend, during the Neutralize Results step, if you are reinforced and the attacker is in the [full front arc] or [full rear arc] matching your reinforce token, 
+    /// you may change 1 of the attacker's [crit] results to a [hit] result.
+    /// </summary>
     public class DefenceAssistMGK300Ability : GenericAbility
     {
         public override void ActivateAbility()
@@ -52,8 +57,8 @@ namespace Abilities.SecondEdition
         {
             GenericAction action = new GenericAction
             {
-                Name = "Defence-Assist MGK-300",
-                DiceModificationName = "Defence-Assist MGK-300",
+                Name = HostUpgrade.UpgradeInfo.Name,
+                DiceModificationName = HostUpgrade.UpgradeInfo.Name,
                 ImageUrl = HostUpgrade.ImageUrl,
                 HostShip = HostShip,
                 Source = HostUpgrade,
@@ -72,17 +77,9 @@ namespace Abilities.SecondEdition
 
         private bool CheckConditions()
         {
-            if (Combat.Defender == HostShip && HostShip.IsReinforced
-                && Combat.DiceRollAttack.DiceList.Any(die => die.Side == DieSide.Crit && !die.CannotBeModified))
-            {
-                if (HostShip.Tokens.HasToken(typeof(Tokens.ReinforceForeToken)))
-                {
-                    return HostShip.SectorsInfo.IsShipInSector(Combat.Attacker, ArcType.FullFront);
-                }
-
-                return HostShip.SectorsInfo.IsShipInSector(Combat.Attacker, ArcType.FullRear);
-            }
-            return false;
+            return Combat.Defender == HostShip
+                && HostShip.IsReinforcedAgainstShip(Combat.Attacker)
+                && Combat.DiceRollAttack.DiceList.Any(die => die.Side == DieSide.Crit && !die.CannotBeModified);
         }
     }
 }
