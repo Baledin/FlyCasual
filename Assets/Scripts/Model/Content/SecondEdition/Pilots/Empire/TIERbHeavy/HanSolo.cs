@@ -48,6 +48,9 @@ namespace Ship.SecondEdition.TIERbHeavy
 
 namespace Abilities.SecondEdition
 {
+    /// <summary>
+    /// After you fully execute a maneuver or perform a [roll] action, if you are at range 0-1 of an obstacle, you may spend 1 [charge] to perform an action.
+    /// </summary>
     public class HanSoloTIEHeavyAbility : GenericAbility
     {
         public override void ActivateAbility()
@@ -117,7 +120,7 @@ namespace Abilities.SecondEdition
                 },
                 "Han Solo",
                 "You may spend a charge to perform an action",
-                HostUpgrade);
+                HostShip);
         }
 
         private void PayChargeCost(GenericAction action, ref bool isFreeAction)
