@@ -117,6 +117,10 @@ namespace Ship.SecondEdition.TIERbHeavyFO
 
 namespace Abilities.SecondEdition
 {
+    /// <summary>
+    /// After you perform an action, you may perform a red [rotate] action. You can only rotate your [rotating arc] to your [front arc] or [rear arc]. 
+    /// You must treat the [front arc] requirement of your equipped [cannon] upgrades as [rotating arc].
+    /// </summary>
     public class AutomatedCannons : GenericAbility
     {
         public override string Name => "Automated Cannons";
