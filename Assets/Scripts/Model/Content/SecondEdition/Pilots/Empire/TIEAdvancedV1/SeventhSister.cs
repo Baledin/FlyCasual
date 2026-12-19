@@ -66,15 +66,15 @@ namespace Abilities.SecondEdition
     {
         public override void ActivateAbility()
         {
-            HostShip.OnGenerateDiceModificationsCompareResults += SeventhSisterDiceMofication;
+            HostShip.OnGenerateDiceModificationsCompareResults += SeventhSisterDiceModification;
         }
 
         public override void DeactivateAbility()
         {
-            HostShip.OnGenerateDiceModificationsCompareResults -= SeventhSisterDiceMofication;
+            HostShip.OnGenerateDiceModificationsCompareResults -= SeventhSisterDiceModification;
         }
 
-        private void SeventhSisterDiceMofication(GenericShip host)
+        private void SeventhSisterDiceModification(GenericShip host)
         {
             GenericAction newAction = new ActionsList.SecondEdition.SeventhSisterDiceModification()
             {
