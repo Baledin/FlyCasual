@@ -8,6 +8,18 @@ namespace RulesList
 {
     public class StrainRule
     {
+        public static event GenericShip.EventHandlerShipRefBool OnCheckIsStrained;
+
+        public static bool CheckIsStrained(GenericShip ship)
+        {
+            // Ship is strained while it has 1 or more strain tokens, unless an ability overrides it
+            bool result = ship.Tokens.HasToken<StrainToken>();
+
+            OnCheckIsStrained?.Invoke(ship, ref result);
+
+            return result;
+        }
+
         public void CheckForStrainedDebuff(ref int count)
         {
             if (Combat.Defender.IsStrained)
@@ -43,7 +55,7 @@ namespace RulesList
 
         public void TryRemoveStrainTokenAfterManeuver(GenericShip ship)
         {
-            if (Selection.ThisShip.IsStrained && Selection.ThisShip.GetLastManeuverColor() == MovementComplexity.Easy)
+            if (Selection.ThisShip.Tokens.HasToken<StrainToken>() && Selection.ThisShip.GetLastManeuverColor() == MovementComplexity.Easy)
             {
                 Triggers.RegisterTrigger(
                     new Trigger()
