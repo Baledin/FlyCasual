@@ -1,9 +1,6 @@
 name: Sync dev into open PRs
 
 on:
-  push:
-    branches:
-      - development
   workflow_dispatch:
 
 permissions:
