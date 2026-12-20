@@ -1,4 +1,5 @@
-﻿using ActionsList;
+﻿using Actions;
+using ActionsList;
 using Arcs;
 using Content;
 using Ship;
@@ -41,6 +42,8 @@ namespace UpgradesList.SecondEdition
         {
             UpgradeInfo.Cost = 3;
             UpgradeInfo.Limited = 4;
+            UpgradeInfo.UpgradeTypes.Add(UpgradeType.Modification);
+            UpgradeInfo.Restrictions.AddRestriction(new ActionBarRestriction(typeof(CalculateAction), ActionColor.White));
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
             ImageUrl = "Upgrades/energyshellcharges-xwa";
         }

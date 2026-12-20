@@ -48,6 +48,7 @@ namespace Ship.SecondEdition.BTLS8KWing
                 UpgradeType.Crew,
                 UpgradeType.Gunner,
                 UpgradeType.Modification,
+                UpgradeType.Modification,
                 UpgradeType.Device,
                 UpgradeType.Device,
                 UpgradeType.Missile,
