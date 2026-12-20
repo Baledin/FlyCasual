@@ -17,6 +17,8 @@ namespace UpgradesList.SecondEdition
                 charges: 2
             );
             NameCanonical = "r2a3-battleofyavin";
+
+            ImageUrl = "Pilots/wedgeantilles-battleofyavin";
         }
     }
 }

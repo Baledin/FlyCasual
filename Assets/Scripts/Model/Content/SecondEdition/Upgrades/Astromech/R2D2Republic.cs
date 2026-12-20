@@ -1,4 +1,5 @@
 ﻿using BoardTools;
+using Content;
 using Remote;
 using Ship;
 using SubPhases;
@@ -20,9 +21,19 @@ namespace UpgradesList.SecondEdition
                 isLimited: true,
                 abilityType: typeof(Abilities.SecondEdition.R2D2RepublicAbility),
                 restriction: new FactionRestriction(Faction.Republic),
-                charges: 2
+                charges: 2,
+                legalityInfo: new() { Legality.StandardLegal, Legality.ExtendedLegal }
             );
             NameCanonical = "r2d2-republic";
+        }
+    }
+
+    public class R2D2RepublicXWA : R2D2Republic
+    {
+        public R2D2RepublicXWA() : base()
+        {
+            UpgradeInfo.Cost = 10;
+            UpgradeInfo.LegalityInfo = new() { Legality.XWA };
         }
     }
 }

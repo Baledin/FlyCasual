@@ -125,7 +125,9 @@ public enum TriggerTypes
 
     OnUndockingFinish,
 
-    OnRedTokenGainedFromOverlappingObstacle
+    OnRedTokenGainedFromOverlappingObstacle,
+
+    OnArcForShotSelection
 }
 
 public class Trigger

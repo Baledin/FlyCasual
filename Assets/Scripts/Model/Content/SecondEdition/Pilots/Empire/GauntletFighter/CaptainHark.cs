@@ -49,7 +49,7 @@ namespace Ship
             public CaptainHarkXWA() : base()
             {
                 (PilotInfo as PilotCardInfo25).Cost = 16;
-                (PilotInfo as PilotCardInfo25).LoadoutValue = 20;
+                (PilotInfo as PilotCardInfo25).LoadoutValue = 18;
                 (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
                 (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
                 {
@@ -219,7 +219,7 @@ namespace UpgradesList.SecondEdition
 
             NameCanonical = "swivelwingdownhark";
 
-            ImageUrl = "https://infinitearenas.com/xw2/images/upgrades/swivelwing.png";
+            ImageUrl = "Upgrades/swivelwing";
 
             AnotherSide = typeof(SwivelWingHarkUp);
         }
@@ -244,7 +244,7 @@ namespace UpgradesList.SecondEdition
 
             NameCanonical = "swivelwinguphark";
 
-            ImageUrl = "https://infinitearenas.com/xw2/images/upgrades/swivelwing-sideb.png";
+            ImageUrl = "Upgrades/swivelwing-sideb";
 
             IsSecondSide = true;
 

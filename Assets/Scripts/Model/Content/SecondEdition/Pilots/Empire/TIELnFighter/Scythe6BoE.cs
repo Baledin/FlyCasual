@@ -44,7 +44,6 @@ namespace Ship.SecondEdition.TIELnFighter
             MustHaveUpgrades.Add(typeof(UpgradesList.SecondEdition.TargetingMatrix));
 
             PilotNameCanonical = "scythe6-battleoverendor";
-            ImageUrl = "https://infinitearenas.com/xw2/images/quickbuilds/scythe6-battleoverendor.png";
         }
     }
 
@@ -69,7 +68,7 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            HostShip.AfterGotNumberOfAttackDice += CheckAbility;
+            HostShip.AfterGotNumberOfAttackDice -= CheckAbility;
         }
 
         private void CheckAbility(ref int value)

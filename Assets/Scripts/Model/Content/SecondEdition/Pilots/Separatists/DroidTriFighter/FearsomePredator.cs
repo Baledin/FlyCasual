@@ -47,7 +47,7 @@ namespace Ship.SecondEdition.DroidTriFighter
         public FearsomePredatorXWA() : base()
         {
             (PilotInfo as PilotCardInfo25).Cost = 9;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 6;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 7;
             (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
             {
@@ -132,7 +132,7 @@ namespace Conditions
         {
             Name = ImageName = "Fearful Prey";
             Temporary = false;
-            Tooltip = "https://infinitearenas.com/xw2/images/conditions/fearfulprey.png";
+            Tooltip = "Conditions/fearfulprey";
         }
 
         public override void WhenAssigned()

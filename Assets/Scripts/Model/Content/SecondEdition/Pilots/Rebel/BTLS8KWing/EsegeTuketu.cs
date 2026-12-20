@@ -33,6 +33,7 @@ namespace Ship.SecondEdition.BTLS8KWing
                     UpgradeType.Modification
                 },
                 seImageNumber: 63,
+                skinName: "Esege",
                 legality: new List<Legality>() { Legality.ExtendedLegal }
             );
         }
@@ -43,17 +44,18 @@ namespace Ship.SecondEdition.BTLS8KWing
         public EsegeTuketuXWA() : base()
         {
             (PilotInfo as PilotCardInfo25).Cost = 12;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 14;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 12;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>()
             {
                 UpgradeType.Crew,
                 UpgradeType.Gunner,
                 UpgradeType.Modification,
+                UpgradeType.Modification,
                 UpgradeType.Device,
                 UpgradeType.Device,
                 UpgradeType.Missile,
-                UpgradeType.Missile,
-                UpgradeType.Torpedo
+                UpgradeType.Torpedo,
+                UpgradeType.Configuration
             };
             (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
         }

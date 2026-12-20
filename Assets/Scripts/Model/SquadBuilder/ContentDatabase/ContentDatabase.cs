@@ -36,6 +36,7 @@ namespace SquadBuilderNS
                 .Where(n => n.Namespace != null)
                 .Where(n => n.Namespace.StartsWith($"Ship.{DatabaseEdition.NameShort}."))
                 .Select(n => n.Namespace)
+                .Distinct()
                 .ToList();
 
             foreach (var ns in shipNamespaces)
