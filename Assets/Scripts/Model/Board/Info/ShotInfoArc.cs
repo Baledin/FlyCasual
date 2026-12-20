@@ -141,7 +141,7 @@ namespace BoardTools
                 int maxRange = Weapon.WeaponInfo.MaxRange;
                 Ship1.CallUpdateWeaponRange(Weapon, ref minRange, ref maxRange, Ship2);
                 Ship1.CallUpdateWeaponRangeForArc(Weapon, Arc.ArcType, ref minRange, ref maxRange, Ship2);
-                if (Range >= minRange) IsShotAvailable = true;
+                if (Range >= minRange && Range <= maxRange) IsShotAvailable = true;
             }
 
             if (Arc.ArcType != ArcType.None && Ship1 != Ship2)

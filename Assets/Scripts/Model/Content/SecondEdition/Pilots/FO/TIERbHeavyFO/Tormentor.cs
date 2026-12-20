@@ -2,7 +2,10 @@
 using Arcs;
 using Content;
 using Ship;
+using SubPhases;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Upgrade;
 
 namespace Ship.SecondEdition.TIERbHeavyFO
@@ -13,8 +16,8 @@ namespace Ship.SecondEdition.TIERbHeavyFO
         {
             PilotInfo = new PilotCardInfo25
             (
-                "Tormentor",
-                "Skilful Marksman",
+                "\"Tormentor\"",
+                "Skillful Marksman",
                 Faction.FirstOrder,
                 5,
                 13,
@@ -52,18 +55,20 @@ namespace Abilities.SecondEdition
     public class TormentorAbility : GenericAbility
     {
         // Implemented as an extra permission rather than a replacement: a bullseye-restricted cannon may also fire from
-        // its rotating arc, but only at range 2. The bullseye option (with its normal range) stays available, so the
-        // player effectively chooses whichever of the two requirement sets the target satisfies.
+        // its rotating arc, but only at range 2. The bullseye option (with its normal range) stays available. If the
+        // target satisfies both, the player chooses which arc is used for the attack.
         public override void ActivateAbility()
         {
             HostShip.OnCheckWeaponArcRestriction += AllowRotatingArcForBullseyeCannon;
             HostShip.OnUpdateWeaponRangeForArc += LimitRangeForRotatingArcShot;
+            HostShip.OnArcForShotSelection += RegisterArcChoice;
         }
 
         public override void DeactivateAbility()
         {
             HostShip.OnCheckWeaponArcRestriction -= AllowRotatingArcForBullseyeCannon;
             HostShip.OnUpdateWeaponRangeForArc -= LimitRangeForRotatingArcShot;
+            HostShip.OnArcForShotSelection -= RegisterArcChoice;
         }
 
         private static bool IsBullseyeRestrictedCannon(IShipWeapon weapon)
@@ -87,6 +92,38 @@ namespace Abilities.SecondEdition
                 minRange = 2;
                 maxRange = 2;
             }
+        }
+
+        private void RegisterArcChoice()
+        {
+            if (IsBullseyeRestrictedCannon(Combat.ChosenWeapon)
+                && Combat.ArcForShot?.ArcType == ArcType.Bullseye
+                && GetAvailableRotatingArc() != null)
+            {
+                RegisterAbilityTrigger(TriggerTypes.OnArcForShotSelection, AskToUseRotatingArc);
+            }
+        }
+
+        private GenericArc GetAvailableRotatingArc()
+        {
+            return Combat.ShotInfo.ShotAvailableFromArcs.FirstOrDefault(a => a.ArcType == ArcType.SingleTurret);
+        }
+
+        private void AskToUseRotatingArc(object sender, EventArgs e)
+        {
+            AskToUseAbility(
+                HostShip.PilotInfo.PilotName,
+                AlwaysUseByDefault,
+                UseRotatingArc,
+                descriptionLong: "Do you want to treat the bullseye arc requirement as turret arc for this attack?",
+                imageHolder: HostShip
+            );
+        }
+
+        private void UseRotatingArc(object sender, EventArgs e)
+        {
+            Combat.ArcForShot = GetAvailableRotatingArc();
+            DecisionSubPhase.ConfirmDecision();
         }
     }
 }
