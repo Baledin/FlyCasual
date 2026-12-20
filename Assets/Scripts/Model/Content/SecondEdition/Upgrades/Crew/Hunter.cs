@@ -84,6 +84,7 @@ namespace Abilities.SecondEdition
         private void UseAbility(object sender, EventArgs e)
         {
             HostShip.OnActionIsPerformed += Cleanup;
+            HostShip.OnActionIsReallyFailed += Cleanup;
 
             originalMaxLockRange = HostShip.TargetLockMaxRange;
             HostShip.SetTargetLockRange(HostShip.TargetLockMinRange, int.MaxValue);
@@ -93,6 +94,7 @@ namespace Abilities.SecondEdition
         private void Cleanup(GenericAction action)
         {
             HostShip.OnActionIsPerformed -= Cleanup;
+            HostShip.OnActionIsReallyFailed -= Cleanup;
 
             HostShip.SetTargetLockRange(HostShip.TargetLockMinRange, originalMaxLockRange);
             originalMaxLockRange = 0;
