@@ -23,7 +23,7 @@ namespace UpgradesList.SecondEdition
                 legalityInfo: new() { Legality.XWA }
             );
 
-            NameCanonical = "techcrew-specialoperatives";
+            NameCanonical = "tech-specialoperatives";
         }
     }
 }

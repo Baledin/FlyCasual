@@ -23,7 +23,7 @@ namespace UpgradesList.SecondEdition
                 legalityInfo: new List<Legality>() { Legality.XWA }
             );
 
-            NameCanonical = "heavytwinlaserturret-specialoperatives";
+            NameCanonical = "heavytwinlaserturret";
         }
     }
 }

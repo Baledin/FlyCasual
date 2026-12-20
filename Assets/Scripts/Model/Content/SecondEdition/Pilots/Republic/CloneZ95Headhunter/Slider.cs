@@ -16,7 +16,7 @@ namespace Ship
                 PilotInfo = new PilotCardInfo25
                 (
                     "\"Slider\"",
-                    "Slider",
+                    "Evasive Aviator",
                     Faction.Republic,
                     4,
                     2,

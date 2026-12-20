@@ -30,7 +30,7 @@ namespace UpgradesList.SecondEdition
                 legalityInfo: new List<Legality> { Legality.XWA }
             );
 
-            NameCanonical = "defenseassistmgk300-specialoperatives";
+            NameCanonical = "defenceassistmgk300-specialoperatives";
         }
     }
 }

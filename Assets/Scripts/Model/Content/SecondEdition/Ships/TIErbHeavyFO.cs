@@ -39,6 +39,8 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 legality: new List<Legality> { Legality.XWA }
             );
 
+            ShipTypeCanonical = "firstordertierbheavy";
+
             ShipImageUrl = "Ships/DA-v1";
 
             ShipIconLetter = '¤';

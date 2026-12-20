@@ -1,4 +1,5 @@
 ﻿using Arcs;
+using Content;
 using Ship;
 using SubPhases;
 using System;
@@ -19,20 +20,22 @@ namespace UpgradesList.SecondEdition
                     new BaseSizeRestriction(BaseSize.Large),
                     new FactionRestriction(Faction.Scum)
                 ),
-                abilityType: typeof(Abilities.SecondEdition.GarSaxonGunner)
+                abilityType: typeof(Abilities.SecondEdition.GarSaxonGunner),
+                legalityInfo: new() { Legality.StandardLegal, Legality.ExtendedLegal }
             );
 
             NameCanonical = "garsaxon-gunner";
 
             ImageUrl = "Upgrades/garsaxon";
         }
+    }
 
-        public class GarSaxonGunnerXWA : GarSaxonGunner
+    public class GarSaxonGunnerXWA : GarSaxonGunner
+    {
+        public GarSaxonGunnerXWA() : base()
         {
-            public GarSaxonGunnerXWA() : base()
-            {
-                NameCanonical = "garsaxon";
-            }
+            UpgradeInfo.LegalityInfo = new() { Legality.XWA };
+            NameCanonical = "garsaxon";
         }
     }
 }

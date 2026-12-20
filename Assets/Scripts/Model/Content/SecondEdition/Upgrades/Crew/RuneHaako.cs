@@ -25,7 +25,7 @@ namespace UpgradesList.SecondEdition
                 legalityInfo: new() { Legality.XWA }
             );
 
-            NameCanonical = "runehaakocrew-specialoperatives";
+            NameCanonical = "runehaako-specialoperatives";
         }
     }
 }

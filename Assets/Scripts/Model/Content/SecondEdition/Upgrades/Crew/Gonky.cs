@@ -26,7 +26,7 @@ namespace UpgradesList.SecondEdition
                 legalityInfo: new() { Legality.XWA }
             );
 
-            NameCanonical = "gonky-specialoperatives";
+            NameCanonical = "gonky";
         }
     }
 }
