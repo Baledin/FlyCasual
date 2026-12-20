@@ -35,19 +35,33 @@ namespace Abilities.SecondEdition
 
         private void RegisterModifiedAilerons(GenericShip ship)
         {
-            if (!HostShip.IsStressed)
+            RegisterAbilityTrigger(TriggerTypes.OnManeuverIsReadyToBeRevealed, CheckCanUseAbility);
+        }
+
+        private void CheckCanUseAbility(object sender, EventArgs e)
+        {
+            // AI doesn't know how to boost
+            if (HostShip.IsStressed || HostShip.Owner.GetType().IsSubclassOf(typeof(Players.GenericAiPlayer)))
             {
-                RegisterAbilityTrigger(TriggerTypes.OnManeuverIsRevealed, AskPerformBoostOrRoll);
+                Triggers.FinishTrigger();
+            }
+            else
+            {
+                AskPerformBoostOrRoll();
             }
         }
 
-        private void AskPerformBoostOrRoll(object sender, EventArgs e)
+        private void AskPerformBoostOrRoll()
         {
             HostShip.AskPerformFreeAction(
-                freeActions: new() { new BarrelRollAction(), new BoostAction() },
+                freeActions: new()
+                {
+                    new BoostAction() { HostShip = HostShip, IsRealAction = false },
+                    new BarrelRollAction() { HostShip = HostShip, IsRealAction = false }
+                },
                 callback: Triggers.FinishTrigger,
                 descriptionShort: HostShip.PilotInfo.PilotName,
-                descriptionLong: $"{Name}: You may boost or barrel roll before revealing your dial.",
+                descriptionLong: $"{Name}: You may boost or barrel roll before revealing your dial (this is not an action).",
                 imageHolder: HostShip
             );
         }
