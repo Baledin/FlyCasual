@@ -47,30 +47,36 @@ namespace Abilities.SecondEdition
     public class BoKeevilAbility : GenericAbility
     {
         // After you fully execute a maneuver, if there is an enemy ship at range 1, you may remove a disarm token.
+        // This includes the disarm token gained from a SLAM action, which is assigned after the SLAM maneuver is executed.
 
         public override void ActivateAbility()
         {
             HostShip.OnMovementFinishSuccessfully += RegisterAskRemoveDisarm;
-            HostShip.OnSlam += RegisterAskRemoveDisarm;
+            HostShip.OnSlam += CheckSlam;
         }
 
         public override void DeactivateAbility()
         {
             HostShip.OnMovementFinishSuccessfully -= RegisterAskRemoveDisarm;
-            HostShip.OnSlam -= RegisterAskRemoveDisarm;
+            HostShip.OnSlam -= CheckSlam;
         }
 
-        private void RegisterAskRemoveDisarm()
+        private void CheckSlam()
         {
-            if (HostShip.Owner.AnotherPlayer.Ships.Values.Any(s => HostShip.GetRangeToShip(s) == 1) && HostShip.Tokens.GetTokens<WeaponsDisabledToken>().Count > 0)
-            {
-                RegisterAbilityTrigger(TriggerTypes.OnMovementFinish, AskRemoveDisarm);
-            }
+            if (HostShip.CheckSuccessOfManeuver()) RegisterAskRemoveDisarm(TriggerTypes.OnSlam);
         }
 
         private void RegisterAskRemoveDisarm(GenericShip ship)
         {
-            RegisterAskRemoveDisarm();
+            RegisterAskRemoveDisarm(TriggerTypes.OnMovementFinish);
+        }
+
+        private void RegisterAskRemoveDisarm(TriggerTypes triggerType)
+        {
+            if (HostShip.Owner.AnotherPlayer.Ships.Values.Any(s => HostShip.GetRangeToShip(s) == 1) && HostShip.Tokens.GetTokens<WeaponsDisabledToken>().Count > 0)
+            {
+                RegisterAbilityTrigger(triggerType, AskRemoveDisarm);
+            }
         }
 
         private void AskRemoveDisarm(object sender, EventArgs e)
