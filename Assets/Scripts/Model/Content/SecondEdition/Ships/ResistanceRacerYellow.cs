@@ -20,7 +20,7 @@ namespace Ship.SecondEdition.ResistanceRacer
 
 namespace Abilities.SecondEdition
 {
-    // After you reveal a turn [[hard turn left] or [hard turn right]] maneuver, you may spend 2[charges] to perform that maneuver as a sideslip.
+    // After you reveal a red turn [[hard turn left] or [hard turn right]] maneuver, you may spend 2[charges] to perform that maneuver as a red sideslip.
     public class StuntFlyerAbility : GenericAbility
     {
         public override string Name => "Stunt Flyer";
@@ -37,7 +37,9 @@ namespace Abilities.SecondEdition
 
         private void RegisterStuntFlyer(GenericShip ship)
         {
-            if (HostShip.AssignedManeuver.Bearing == ManeuverBearing.Turn && HostShip.State.Charges >= 2)
+            if (HostShip.AssignedManeuver.Bearing == ManeuverBearing.Turn
+                && HostShip.AssignedManeuver.ColorComplexity == MovementComplexity.Complex
+                && HostShip.State.Charges >= 2)
             {
                 RegisterAbilityTrigger(TriggerTypes.OnManeuverIsRevealed, AskPerformSideslip);
             }
@@ -47,7 +49,7 @@ namespace Abilities.SecondEdition
         {
             AskToUseAbility(
                 descriptionShort: HostShip.PilotInfo.PilotName,
-                descriptionLong: "Spend 2 charges to perform a sideslip instead?",
+                descriptionLong: "Spend 2 charges to perform a red sideslip instead?",
                 useByDefault: NeverUseByDefault,
                 useAbility: PerformSideslip,
                 imageHolder: HostShip
@@ -58,7 +60,7 @@ namespace Abilities.SecondEdition
         {
             HostShip.SpendCharges(2);
 
-            HostShip.SetAssignedManeuver(new SideslipTurnMovement(HostShip.AssignedManeuver.Speed, HostShip.AssignedManeuver.Direction, ManeuverBearing.SideslipTurn, MovementComplexity.Normal));
+            HostShip.SetAssignedManeuver(new SideslipTurnMovement(HostShip.AssignedManeuver.Speed, HostShip.AssignedManeuver.Direction, ManeuverBearing.SideslipTurn, MovementComplexity.Complex));
 
             DecisionSubPhase.ConfirmDecision();
         }
