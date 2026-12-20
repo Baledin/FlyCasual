@@ -1,3 +1,4 @@
+using Ship;
 using Abilities.SecondEdition;
 using Content;
 using System.Collections.Generic;
@@ -59,7 +60,9 @@ namespace Abilities.SecondEdition
 
         private bool IsAvailable()
         {
-            return Combat.ShotInfo.Range <= 1 && HostShip.SectorsInfo.IsShipInSector(HostShip == Combat.Attacker ? Combat.Defender : Combat.Attacker, Arcs.ArcType.Front);
+            return Combat.ShotInfo.Range <= 1
+                && (HostShip == Combat.Defender || Combat.ChosenWeapon.WeaponType == WeaponTypes.PrimaryWeapon)
+                && HostShip.SectorsInfo.IsShipInSector(HostShip == Combat.Attacker ? Combat.Defender : Combat.Attacker, Arcs.ArcType.Front);
         }
 
         private int GetAiPriority()
