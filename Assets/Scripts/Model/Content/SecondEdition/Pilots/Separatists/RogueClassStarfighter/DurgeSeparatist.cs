@@ -48,8 +48,8 @@ namespace Ship
         {
             public DurgeSeparatistXWA() : base()
             {
-                (PilotInfo as PilotCardInfo25).Cost = 12;
-                (PilotInfo as PilotCardInfo25).LoadoutValue = 13;
+                (PilotInfo as PilotCardInfo25).Cost = 13;
+                (PilotInfo as PilotCardInfo25).LoadoutValue = 17;
                 (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
                 {
                     UpgradeType.Talent,
@@ -59,6 +59,7 @@ namespace Ship
                     UpgradeType.Modification,
                     UpgradeType.Cannon,
                     UpgradeType.Cannon,
+                    UpgradeType.Title
                 };
                 (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
             }
@@ -78,7 +79,7 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            HostShip.OnDamageWasSuccessfullyDealt += RegisterAbility;
+            HostShip.OnDamageWasSuccessfullyDealt -= RegisterAbility;
         }
 
         private void RegisterAbility(GenericShip ship, bool flag)

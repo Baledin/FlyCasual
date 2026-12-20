@@ -8,6 +8,18 @@ namespace RulesList
 {
     public class DepleteRule
     {
+        public static event GenericShip.EventHandlerShipRefBool OnCheckIsDepleted;
+
+        public static bool CheckIsDepleted(GenericShip ship)
+        {
+            // Ship is depleted while it has 1 or more deplete tokens, unless an ability overrides it
+            bool result = ship.Tokens.HasToken<DepleteToken>();
+
+            OnCheckIsDepleted?.Invoke(ship, ref result);
+
+            return result;
+        }
+
         public void CheckForDepletedDebuff(ref int count)
         {
             if (Combat.Attacker.IsDepleted)
@@ -37,7 +49,7 @@ namespace RulesList
 
         public void TryRemoveDepleteTokenAfterManeuver(GenericShip ship)
         {
-            if (Selection.ThisShip.IsDepleted && Selection.ThisShip.GetLastManeuverColor() == MovementComplexity.Easy)
+            if (Selection.ThisShip.Tokens.HasToken<DepleteToken>() && Selection.ThisShip.GetLastManeuverColor() == MovementComplexity.Easy)
             {
                 Triggers.RegisterTrigger(
                     new Trigger()

@@ -51,7 +51,6 @@ namespace Ship.SecondEdition.Mg100StarFortress
             {
                 UpgradeType.Crew,
                 UpgradeType.Sensor,
-                UpgradeType.Sensor,
                 UpgradeType.Gunner,
                 UpgradeType.Gunner,
                 UpgradeType.Modification,

@@ -54,6 +54,9 @@ namespace Ship
         public event EventHandlerAction OnActionIsPerformed;
         public static event EventHandlerAction OnActionIsPerformedGlobal;
         public event EventHandlerAction OnActionIsPerformed_System;
+        public event EventHandlerActionBool OnActionTargetIsAllowed;
+        public static EventHandlerShipActionBool OnActionTargetIsAllowedGlobal;
+
 
         public event EventHandlerShipToken OnTokenIsAssigned;
         public event EventHandlerShipToken BeforeTokenIsAssigned;
@@ -223,6 +226,12 @@ namespace Ship
                     Triggers.ResolveTriggers(TriggerTypes.OnActionIsPerformed, callBack);
                 }
             );
+        }
+
+        public void CallActionTargetIsAllowed(GenericAction action, ref bool isAllowed)
+        {
+            OnActionTargetIsAllowed?.Invoke(action, ref isAllowed);
+            OnActionTargetIsAllowedGlobal?.Invoke(this, action, ref isAllowed);
         }
 
         public void CallBeforeActionIsPerformed(GenericAction action, Action callBack, bool isFree)
