@@ -39,13 +39,15 @@ namespace Ship.SecondEdition.TIERbHeavyFO
                 legality: new List<Legality> { Legality.XWA }
             );
 
+            ShipTypeCanonical = "firstordertierbheavy";
+
             ShipImageUrl = "Ships/DA-v1";
 
             ShipIconLetter = '¤';
 
             ModelInfo = new ShipModelInfo
             (
-                "TIE Heavy",
+                "TIE rb Heavy FO",
                 "Default",
                 new Vector3(-3.73f, 7.9f, 5.55f),
                 2.3f
@@ -110,13 +112,16 @@ namespace Ship.SecondEdition.TIERbHeavyFO
             );
 
             ShipAbilities.Add(new Abilities.SecondEdition.AutomatedCannons());
-
         }
     }
 }
 
 namespace Abilities.SecondEdition
 {
+    /// <summary>
+    /// After you perform an action, you may perform a red [rotate] action. You can only rotate your [rotating arc] to your [front arc] or [rear arc]. 
+    /// You must treat the [front arc] requirement of your equipped [cannon] upgrades as [rotating arc].
+    /// </summary>
     public class AutomatedCannons : GenericAbility
     {
         public override string Name => "Automated Cannons";
@@ -149,8 +154,6 @@ namespace Abilities.SecondEdition
             HostShip.OnGetAvailableArcFacings -= RestrictArcFacings;
             HostShip.OnActionIsPerformed -= OfferTurretRotation;
         }
-
-
 
         private void RestrictArcFacings(List<ArcFacing> facings)
         {

@@ -22230,6 +22230,7 @@ GameObject:
   - component: {fileID: 6997689029759857292}
   - component: {fileID: 1189442841390089495}
   - component: {fileID: 3166712860034186200}
+  - component: {fileID: 4718205936142087531}
   m_Layer: 0
   m_Name: RemoteCollider
   m_TagString: Untagged
@@ -33828,3 +33829,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 9096464674137811080}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4718205936142087531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6774702777716087713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a23282088701e7a48b6957edc0a8c4aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  checkCollisionsNow: 0
+  OffTheBoardNow: 0
+  OverlappedMinesNow: []

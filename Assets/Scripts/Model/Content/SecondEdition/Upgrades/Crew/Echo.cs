@@ -59,9 +59,9 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            HostShip.OnCheckSystemsAbilityActivation += CheckCharges;
-            HostShip.OnSystemsAbilityActivation += RegisterSystemPhaseAbility;
-            Phases.Events.OnCombatPhaseStart_Triggers += RegisterEngagementPhaseAbility;
+            HostShip.OnCheckSystemsAbilityActivation -= CheckCharges;
+            HostShip.OnSystemsAbilityActivation -= RegisterSystemPhaseAbility;
+            Phases.Events.OnCombatPhaseStart_Triggers -= RegisterEngagementPhaseAbility;
         }
 
         private void RegisterEngagementPhaseAbility()
@@ -83,8 +83,12 @@ namespace Abilities.SecondEdition
             );
         }
 
+        private bool isEnemyJammed;
+
         private void SelectEnemyToJam(object sender, EventArgs e)
         {
+            isEnemyJammed = false;
+
             SelectTargetForAbility(
                 selectTargetAction: JamEnemy,
                 filterTargets: AllowableTargets,
@@ -93,8 +97,7 @@ namespace Abilities.SecondEdition
                 name: HostUpgrade.UpgradeInfo.Name,
                 description: "Select ship to jam.",
                 imageSource: HostUpgrade,
-                callback: GainStrain,
-                onSkip: DecisionSubPhase.ConfirmDecision
+                callback: FinishJam
             );
         }
 
@@ -110,7 +113,8 @@ namespace Abilities.SecondEdition
 
         private void JamEnemy()
         {
-            TargetShip.Tokens.AssignToken(new JamToken(HostShip, HostShip.Owner), SelectShipSubPhase.FinishSelection);
+            isEnemyJammed = true;
+            TargetShip.Tokens.AssignToken(new JamToken(TargetShip, HostShip.Owner), SelectShipSubPhase.FinishSelection);
         }
 
         private bool AllowableTargets(GenericShip ship)
@@ -118,19 +122,26 @@ namespace Abilities.SecondEdition
             return IsValidTarget(ship);
         }
 
-        private void GainStrain()
+        private void FinishJam()
         {
-            HostShip.Tokens.AssignToken(new StrainToken(HostShip), DecisionSubPhase.ConfirmDecision);
+            if (isEnemyJammed)
+            {
+                HostShip.Tokens.AssignToken(new StrainToken(HostShip), DecisionSubPhase.ConfirmDecision);
+            }
+            else
+            {
+                DecisionSubPhase.ConfirmDecision();
+            }
         }
 
         private void CheckCharges(GenericShip ship, ref bool isAvailable)
         {
-            isAvailable = HostUpgrade.State.Charges >= 2;
+            if (HostUpgrade.State.Charges >= 2) isAvailable = true;
         }
 
         private void RegisterSystemPhaseAbility(GenericShip ship)
         {
-            RegisterAbilityTrigger(TriggerTypes.OnSystemsAbilityActivation, AskSpendCharges);
+            if (HostUpgrade.State.Charges >= 2) RegisterAbilityTrigger(TriggerTypes.OnSystemsAbilityActivation, AskSpendCharges);
         }
 
         private void AskSpendCharges(object sender, EventArgs e)

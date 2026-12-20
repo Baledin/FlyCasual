@@ -37,7 +37,9 @@ namespace ActionsList
 
         public override void RevertActionOnFail(bool hasSecondChance = false)
         {
-            Phases.GoBack();
+            // The action is skipped right after this (see SecondEdition.ActionIsFailed), so don't resume the action decision:
+            // a forced action or an AI would queue a new decision command, which blocks all further commands once the action is skipped.
+            Phases.FinishSubPhase(Phases.CurrentSubPhase.GetType());
         }
 
     }

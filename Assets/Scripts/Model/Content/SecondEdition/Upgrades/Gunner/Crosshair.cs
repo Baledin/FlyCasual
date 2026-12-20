@@ -55,6 +55,7 @@ namespace Abilities.SecondEdition
         public override void DeactivateAbility()
         {
             HostShip.OnAttackStartAsAttacker -= RegisterAskSpendCharges;
+            RemoveDiceModification();
         }
 
         private void RegisterAskSpendCharges()
@@ -87,7 +88,10 @@ namespace Abilities.SecondEdition
 
         private bool DiceModIsAvailable()
         {
-            return HostShip == Combat.Attacker && Combat.AttackStep == CombatStep.CompareResults && HostUpgrade.State.Charges == 0 && Combat.DiceRollDefence.SuccessesCancelable > 0;
+            return HostShip == Combat.Attacker
+                && Combat.AttackStep == CombatStep.CompareResults
+                && Combat.ChosenWeapon.WeaponType == WeaponTypes.PrimaryWeapon
+                && HostUpgrade.State.Charges == 0 && Combat.DiceRollDefence.SuccessesCancelable > 0;
         }
 
         private int GetAiPriority()

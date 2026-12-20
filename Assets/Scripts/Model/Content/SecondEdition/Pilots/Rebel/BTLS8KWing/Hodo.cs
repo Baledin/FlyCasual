@@ -58,7 +58,8 @@ namespace Abilities.SecondEdition
         {
             foreach (IShipWeapon weapon in HostShip.GetAllWeapons())
             {
-                if (weapon.WeaponType == WeaponTypes.Torpedo || weapon.WeaponType == WeaponTypes.Missile)
+                if ((weapon.WeaponType == WeaponTypes.Torpedo || weapon.WeaponType == WeaponTypes.Missile)
+                    && weapon.WeaponInfo.ArcRestrictions.Contains(Arcs.ArcType.Front))
                 {
                     weapon.WeaponInfo.ArcRestrictions.Remove(Arcs.ArcType.Front);
                     weapon.WeaponInfo.ArcRestrictions.Add(Arcs.ArcType.SingleTurret);

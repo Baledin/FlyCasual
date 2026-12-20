@@ -1,9 +1,6 @@
 name: Sync dev into open PRs
 
 on:
-  push:
-    branches:
-      - development
   workflow_dispatch:
 
 permissions:
@@ -18,11 +15,13 @@ jobs:
         uses: actions/github-script@v8
         with:
           script: |
-            const { data: pulls } = await github.rest.pulls.list({
+            // Read every page: a single request returns 30 PRs at most by default
+            const pulls = await github.paginate(github.rest.pulls.list, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: 'open',
-              base: 'development'
+              base: 'development',
+              per_page: 100
             });
 
             for (const pr of pulls) {

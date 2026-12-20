@@ -11,7 +11,7 @@ namespace Ship.SecondEdition.GauntletFighter
             PilotInfo = new PilotCardInfo25
             (
                 "Death Watch Warrior",
-                "Fanatical Adheren",
+                "Fanatical Adherent",
                 Faction.Separatists,
                 2,
                 7,

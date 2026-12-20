@@ -13,12 +13,11 @@ namespace Ship
                 PilotInfo = new PilotCardInfo25
                 (
                     "Shadow Collective Operator",
-                    "Stoic Super Commando",
+                    "",
                     Faction.Scum,
                     1,
                     7,
                     10,
-                    isLimited: true,
                     extraUpgradeIcons: new List<UpgradeType>()
                     {
                         UpgradeType.Crew,

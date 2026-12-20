@@ -32,7 +32,7 @@ namespace UpgradesList.SecondEdition
     {
         public MarauderXWA() : base()
         {
-            UpgradeInfo.Cost = 2;
+            UpgradeInfo.Cost = 0;
             UpgradeInfo.LegalityInfo = new List<Legality>() { Legality.XWA };
             UpgradeInfo.Restrictions.AddRestriction(
                 new PilotRestriction(typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.KathScarletSV)));

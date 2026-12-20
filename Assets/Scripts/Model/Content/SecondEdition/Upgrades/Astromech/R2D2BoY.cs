@@ -20,6 +20,8 @@ namespace UpgradesList.SecondEdition
                 charges: 2
             );
             NameCanonical = "r2d2-battleofyavin";
+
+            ImageUrl = "Pilots/lukeskywalker-battleofyavin";
         }
     }
 }

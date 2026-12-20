@@ -54,7 +54,7 @@ namespace Ship.SecondEdition.ASF01BWing
                 UpgradeType.Talent,
                 UpgradeType.Sensor,
                 UpgradeType.Modification,
-                UpgradeType.Device,
+                UpgradeType.Missile,
                 UpgradeType.Cannon,
                 UpgradeType.Cannon,
                 UpgradeType.Torpedo,
