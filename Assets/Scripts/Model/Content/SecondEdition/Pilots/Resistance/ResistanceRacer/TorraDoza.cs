@@ -54,6 +54,9 @@ namespace Abilities.SecondEdition
 
         private void CheckAdditionalDie(ref int count)
         {
+            // No maneuver is revealed while ionized
+            if (HostShip.RevealedManeuver == null) return;
+
             if (HostShip.RevealedManeuver.Speed is >= 3 and <= 4)
             {
                 Messages.ShowInfoToHuman($"{HostShip.PilotInfo.PilotName}: Adds 1 die if revealed maneuver is speed 3 or 4.");
