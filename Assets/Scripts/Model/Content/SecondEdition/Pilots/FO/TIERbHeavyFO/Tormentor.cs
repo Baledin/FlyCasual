@@ -46,33 +46,45 @@ namespace Abilities.SecondEdition
 {
     public class TormentorAbility : GenericAbility
     {
+        // While you perform a [cannon] attack, you may treat the [bullseye] requirement as [rotating arc] for that attack.
+        // If you do, treat the range requirement as 2.
+        //
+        // Implemented as an extra permission rather than a replacement: a bullseye-restricted cannon may also fire from
+        // its rotating arc, but only at range 2. The bullseye option (with its normal range) stays available, so the
+        // player effectively chooses whichever of the two requirement sets the target satisfies.
         public override void ActivateAbility()
         {
-            HostShip.OnCheckIsForbiddenWeapon += CheckTormentorConditions;
+            HostShip.OnCheckWeaponArcRestriction += AllowRotatingArcForBullseyeCannon;
+            HostShip.OnUpdateWeaponRangeForArc += LimitRangeForRotatingArcShot;
         }
 
         public override void DeactivateAbility()
         {
-            HostShip.OnCheckIsForbiddenWeapon -= CheckTormentorConditions;
+            HostShip.OnCheckWeaponArcRestriction -= AllowRotatingArcForBullseyeCannon;
+            HostShip.OnUpdateWeaponRangeForArc -= LimitRangeForRotatingArcShot;
         }
 
-        private void CheckTormentorConditions(GenericShip ship, IShipWeapon weapon, ref bool isForbidden)
+        private static bool IsBullseyeRestrictedCannon(IShipWeapon weapon)
         {
-            bool isBullseyeWeapon = weapon.WeaponInfo.ArcRestrictions.Contains(ArcType.Bullseye);
+            return weapon.WeaponType == WeaponTypes.Cannon
+                && weapon.WeaponInfo.ArcRestrictions.Contains(ArcType.Bullseye);
+        }
 
-            bool inTurretArc = HostShip.ArcsInfo.HasShipInTurretArc(Combat.Defender);
-
-            bool atRange2 = HostShip.GetRangeToShip(Combat.Defender) == 2;
-
-            if (isBullseyeWeapon && inTurretArc && atRange2)
+        private void AllowRotatingArcForBullseyeCannon(GenericShip ship, IShipWeapon weapon, ArcType arcType, ref bool isAllowed)
+        {
+            if (arcType == ArcType.SingleTurret && IsBullseyeRestrictedCannon(weapon))
             {
-                int range = 2;
-                isForbidden = false;
-                HostShip.CallUpdateWeaponRange(weapon, ref range, ref range, Combat.Defender);
-
+                isAllowed = true;
             }
         }
 
-
+        private void LimitRangeForRotatingArcShot(IShipWeapon weapon, ArcType arcType, ref int minRange, ref int maxRange, GenericShip target)
+        {
+            if (arcType == ArcType.SingleTurret && IsBullseyeRestrictedCannon(weapon))
+            {
+                minRange = 2;
+                maxRange = 2;
+            }
+        }
     }
 }
