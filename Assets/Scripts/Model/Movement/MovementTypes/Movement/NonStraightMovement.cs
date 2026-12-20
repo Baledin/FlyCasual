@@ -42,10 +42,7 @@ namespace Movement
 
         public override void UpdateMovementExecution()
         {
-            float progressDelta = AnimationSpeed * Time.deltaTime;
-
-            progressDelta = Mathf.Clamp(progressDelta, 0, Mathf.Abs(ProgressTarget - ProgressCurrent));
-            ProgressCurrent += progressDelta;
+            float progressDelta = AdvanceProgress();
 
             if (!movementFinisherLaunched)
             {

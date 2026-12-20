@@ -96,7 +96,9 @@ namespace Movement
                         lastShipBumpDetector = obstacleStayDetector;
                         if (ShipsBumpedOnTheEnd.Count == 0) ShipsBumpedOnTheEnd.AddRange(obstacleStayDetector.OverlappedShips);
                     }
-                    else
+
+                    // If there is no free position along the whole path, the ship stays at its starting position
+                    if (!obstacleStayDetector.OverlapsShip || i == 0)
                     {
                         finalPositionFound = true;
                         SuccessfullMovementProgress = (float)(i) / (GeneratedShipStands.Length - 1);
