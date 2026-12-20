@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Abilities.SecondEdition;
 using ActionsList;
 using Content;
@@ -53,11 +54,17 @@ namespace Abilities.SecondEdition
                 && !Combat.Defender.IsDestroyed
                 && HostShip.GetRangeToShip(Combat.Defender) <= 2
                 && !Combat.Defender.GetAllWeapons().Any(w => w.WeaponType == WeaponTypes.PrimaryWeapon && w.IsShotAvailable(Combat.Attacker))
-                && HostUpgrade.State.Charges > 0)
+                && HostUpgrade.State.Charges > 0
+                && GetRepositionActions(Combat.Defender).Count > 0)
             {
                 TargetShip = Combat.Defender;
                 RegisterAbilityTrigger(TriggerTypes.OnAttackFinish, AskUseAbility);
             }
+        }
+
+        private List<GenericAction> GetRepositionActions(GenericShip ship)
+        {
+            return ship.ActionBar.AllActions.Where(a => a is BoostAction or BarrelRollAction).ToList();
         }
 
         private void AskUseAbility(object sender, EventArgs e)
@@ -80,7 +87,7 @@ namespace Abilities.SecondEdition
             Selection.ChangeActiveShip(TargetShip);
 
             TargetShip.AskPerformFreeAction(
-                freeActions: new() { new BoostAction(), new BarrelRollAction() },
+                freeActions: GetRepositionActions(TargetShip),
                 callback: delegate { Selection.ChangeActiveShip(activeShip); DecisionSubPhase.ConfirmDecision(); },
                 descriptionShort: HostUpgrade.UpgradeInfo.Name,
                 descriptionLong: "You may perform a free Barrel Roll or Boost action from your action bar.",
