@@ -25,7 +25,7 @@ namespace UpgradesList.SecondEdition
                 legalityInfo: new() { Legality.XWA }
             );
 
-            NameCanonical = "themarauder-specialoperatives";
+            NameCanonical = "marauder-specialoperatives";
         }
     }
 }

@@ -29,7 +29,7 @@ namespace UpgradesList.SecondEdition
                 new Vector2(360, 360)
             );
 
-            NameCanonical = "wreckergunner-specialoperatives";
+            NameCanonical = "wrecker-specialoperatives";
         }
     }
 }

@@ -38,7 +38,7 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
                 legality: new() { Legality.XWA }
             );
 
-            PilotNameCanonical = "tech-specialoperatives";
+            PilotNameCanonical = "tech-specialoperatives-galacticrepublic";
         }
     }
 }
