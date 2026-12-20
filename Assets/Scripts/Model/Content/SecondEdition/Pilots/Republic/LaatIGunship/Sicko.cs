@@ -51,7 +51,7 @@ namespace Ship
             public SickoXWA() : base()
             {
                 (PilotInfo as PilotCardInfo25).Cost = 12;
-                (PilotInfo as PilotCardInfo25).LoadoutValue = 12;
+                (PilotInfo as PilotCardInfo25).LoadoutValue = 13;
                 (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
                 (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
                 {
@@ -120,7 +120,7 @@ namespace Conditions
         {
             Name = ImageName = "Sickening Maneuver Condition";
             Temporary = false;
-            Tooltip = "https://infinitearenas.com/xw2/images/conditions/sickeningmaneuver.png";
+            Tooltip = "Conditions/sickeningmaneuver";
         }
 
         public override void WhenAssigned()

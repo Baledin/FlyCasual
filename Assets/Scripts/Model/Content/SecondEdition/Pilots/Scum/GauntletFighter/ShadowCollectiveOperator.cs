@@ -13,12 +13,11 @@ namespace Ship
                 PilotInfo = new PilotCardInfo25
                 (
                     "Shadow Collective Operator",
-                    "Stoic Super Commando",
+                    "",
                     Faction.Scum,
                     1,
                     7,
                     10,
-                    isLimited: true,
                     extraUpgradeIcons: new List<UpgradeType>()
                     {
                         UpgradeType.Crew,
@@ -43,7 +42,7 @@ namespace Ship
         {
             public ShadowCollectiveOperatorXWA() : base()
             {
-                (PilotInfo as PilotCardInfo25).Cost = 15;
+                (PilotInfo as PilotCardInfo25).Cost = 16;
                 (PilotInfo as PilotCardInfo25).LoadoutValue = 18;
                 (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
                 (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>

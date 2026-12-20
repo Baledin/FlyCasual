@@ -46,7 +46,7 @@ namespace Ship.SecondEdition.TIELnFighter
         public CaptainRexXWA() : base()
         {
             (PilotInfo as PilotCardInfo25).Cost = 6;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 4;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 1;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>()
             {
                 UpgradeType.Talent,
@@ -130,7 +130,7 @@ namespace Conditions
         public CaptainRexCondition(GenericShip host) : base(host)
         {
             Name = ImageName = "Debuff Token";
-            Tooltip = "https://infinitearenas.com/xw2/images/conditions/suppressivefire.png";
+            Tooltip = "Conditions/suppressivefire";
 
             Temporary = false;
         }

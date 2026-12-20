@@ -43,8 +43,8 @@ namespace Ship.SecondEdition.ResistanceTransportPod
     {
         public ViMoradiXWA() : base()
         {
-            (PilotInfo as PilotCardInfo25).Cost = 6;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 5;
+            (PilotInfo as PilotCardInfo25).Cost = 7;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 8;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
             {
                 UpgradeType.Crew,
@@ -153,7 +153,7 @@ namespace Conditions
             Name = ImageName = "Compromising Intel Condition";
             Temporary = false;
 
-            Tooltip = "https://vignette.wikia.nocookie.net/xwing-miniatures-second-edition/images/b/be/Swz45_compromising-intel.png";
+            Tooltip = "Conditions/compromisingintel";
         }
 
         public override void WhenAssigned()

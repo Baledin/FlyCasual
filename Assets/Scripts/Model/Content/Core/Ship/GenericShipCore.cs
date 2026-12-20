@@ -83,9 +83,16 @@ namespace Ship
             set { pilotNameCanonical = value; }
         }
 
+        private string shipTypeCanonical;
         public string ShipTypeCanonical
         {
-            get { return Tools.Canonicalize(ShipInfo.ShipName); }
+            get
+            {
+                if (!string.IsNullOrEmpty(shipTypeCanonical)) return shipTypeCanonical;
+
+                return Tools.Canonicalize(ShipInfo.ShipName);
+            }
+            set { shipTypeCanonical = value; }
         }
 
         public List<GenericAbility> PilotAbilities = new();

@@ -36,7 +36,7 @@ namespace Ship.SecondEdition.TIEBaInterceptor
         public FirstOrderProvocateurXWA() : base()
         {
             (PilotInfo as PilotCardInfo25).Cost = 9;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 5;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 3;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>()
             {
                 UpgradeType.Talent,

@@ -45,7 +45,7 @@ namespace Ship.SecondEdition.RZ1AWing
         public ArvelCrynydXWA() : base()
         {
             (PilotInfo as PilotCardInfo25).Cost = 9;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 10;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 11;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
                 {
                     UpgradeType.Talent,
@@ -79,7 +79,7 @@ namespace Abilities.SecondEdition
         {
             ShotInfo.OnRangeIsMeasured -= SetMinRange;
 
-            HostShip.OnActionIsReadyToBeFailed += CheckAbility;
+            HostShip.OnActionIsReadyToBeFailed -= CheckAbility;
         }
 
         private void SetMinRange(GenericShip thisShip, GenericShip anotherShip, IShipWeapon chosenWeapon, ref int range)
