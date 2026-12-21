@@ -39,7 +39,11 @@ public class ErrorReporter : MonoBehaviour
 
     private void ReportButtonEffect()
     {
-        Application.OpenURL("https://github.com/Baledin/FlyCasual/issues");
+        string body = $"Version: {Global.CurrentVersion}\nFormat: {Telemetry.Format}\nOS: {SystemInfo.operatingSystem}\n\n" +
+            "What happened:\n\n\nPlease attach LastReplay.replay from the replays folder.\n\n" +
+            $"```\n{Telemetry.Truncate(ErrorText.text, 1500)}\n```";
+
+        Application.OpenURL("https://github.com/Baledin/FlyCasual/issues/new?body=" + Uri.EscapeDataString(body));
     }
 
     private void CloseButtonEffect()

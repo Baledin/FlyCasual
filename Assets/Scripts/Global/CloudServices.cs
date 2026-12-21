@@ -20,14 +20,11 @@ public class CloudServices : MonoBehaviour
         public string UpdateLink;
     }
 
-   private void Start()
-    {
-        AnalyticsService.Instance.StartDataCollection();
-    }
-
     private async void Awake()
     {
         await InitializeUnityServices();
+        // Analytics service doesn't exist until initialization is finished
+        if (UnityServices.State == ServicesInitializationState.Initialized) AnalyticsService.Instance.StartDataCollection();
         await AuthenticateUnityServices();
         await InitializeRemoteConfigAsync();
     }
@@ -63,8 +60,11 @@ namespace Analytics
 {
     public class BattleStartedEvent : Unity.Services.Analytics.Event
     {
-        public string Edition { set { SetParameter("Edition", Editions.Edition.Current.Name); } }
+        public string Edition { set { SetParameter("Edition", value); } }
         public string GameMode { set { SetParameter("GameMode", value); } }
+        public string Format { set { SetParameter("Format", value); } }
+        public string GameVersion { set { SetParameter("GameVersion", value); } }
+        public string OSVersion { set { SetParameter("osVersion", value); } }
 
         public BattleStartedEvent() : base("battleStarted") { }        
     }
@@ -80,6 +80,13 @@ namespace Analytics
         public string Pilot { set { SetParameter("Pilot", value); } }
         public string Trigger { set { SetParameter("Trigger", value); } }
         public string Subphase { set { SetParameter("Subphase", value); } }
+        public string Format { set { SetParameter("Format", value); } }
+        public string GameVersion { set { SetParameter("GameVersion", value); } }
+        public string OSVersion { set { SetParameter("osVersion", value); } }
+        public string ErrorType { set { SetParameter("ErrorType", value); } }
+        public string ErrorMessage { set { SetParameter("ErrorMessage", value); } }
+        public string ErrorSite { set { SetParameter("ErrorSite", value); } }
+        public string ErrorStack { set { SetParameter("ErrorStack", value); } }
 
         public GameErrorEvent() : base("gameError") { }
     }

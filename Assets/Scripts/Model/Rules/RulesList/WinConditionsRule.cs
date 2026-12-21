@@ -1,7 +1,5 @@
-﻿using Analytics;
-using ExtraOptions.ExtraOptionsList;
+﻿using ExtraOptions.ExtraOptionsList;
 using Players;
-using Unity.Services.Analytics;
 
 namespace RulesList
 {
@@ -44,7 +42,7 @@ namespace RulesList
                     UI.ShowGameResults("Draw!");
                 }
 
-                AnalyticsService.Instance.RecordEvent(new BattleEndedEvent());
+                Telemetry.BattleEnded();
 
                 Rules.FinishGame();
             }

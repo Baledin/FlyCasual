@@ -1,0 +1,139 @@
+using Analytics;
+using GameCommands;
+using GameModes;
+using Players;
+using System;
+using System.Linq;
+using Unity.Services.Analytics;
+using UnityEngine;
+using UnityEngine.CrashReportHandler;
+
+/// <summary>
+/// Everything that is sent to Unity Cloud: analytics events and context for crash reports.
+/// Unity adds "clientVersion" from Player Settings, it can differ from the version of the game, so own parameter is used.
+/// </summary>
+public static class Telemetry
+{
+    // Full text is available in Cloud Diagnostics
+    private const int MAX_EVENT_TEXT_LENGTH = 1000;
+    private const int MAX_METADATA_LENGTH = 1000;
+
+    public static string Format
+    {
+        get
+        {
+            if (Global.ActiveScene == Global.Scene.Battle)
+            {
+                try
+                {
+                    // Format of the squad that is really played, option can be different
+                    return Global.SquadBuilder.SquadLists[PlayerNo.Player1].SavedConfiguration["ruleset"].str;
+                }
+                catch (NullReferenceException) { }
+            }
+
+            return Options.ListFormat.ToString();
+        }
+    }
+
+    public static void BattleStarted()
+    {
+        SetCrashMetadata("GameVersion", Global.CurrentVersion);
+        SetCrashMetadata("Format", Format);
+        SetCrashMetadata("Edition", Options.Edition);
+        SetCrashMetadata("GameMode", GameMode.CurrentGameMode.Name);
+
+        Record(() => new BattleStartedEvent()
+        {
+            Edition = Editions.Edition.Current.Name,
+            GameMode = GameMode.CurrentGameMode.Name,
+            Format = Format,
+            GameVersion = Global.CurrentVersion,
+            OSVersion = SystemInfo.operatingSystem
+        });
+    }
+
+    public static void BattleEnded()
+    {
+        Record(() => new BattleEndedEvent());
+    }
+
+    public static void GameError(string message, string stackTrace, LogType type)
+    {
+        // The event is defined only in the production environment
+        if (DebugManager.FullDebug) return;
+
+        Record(() => new GameErrorEvent()
+        {
+            Scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
+            Pilot = Selection.ThisShip != null ? Selection.ThisShip.PilotInfo.PilotName : "None",
+            Trigger = Triggers.CurrentTrigger != null ? Triggers.CurrentTrigger.Name : "None",
+            Subphase = Phases.CurrentSubPhase != null ? Phases.CurrentSubPhase.GetType().ToString() : "None",
+            Format = Format,
+            GameVersion = Global.CurrentVersion,
+            OSVersion = SystemInfo.operatingSystem,
+            ErrorType = type == LogType.Exception ? message.Split(':')[0] : type.ToString(),
+            ErrorMessage = Truncate(message, MAX_EVENT_TEXT_LENGTH),
+            ErrorSite = GetErrorSite(stackTrace),
+            ErrorStack = Truncate(stackTrace, MAX_EVENT_TEXT_LENGTH)
+        });
+    }
+
+    /// <summary>
+    /// Crash reports are captured by Unity before the game is notified, so context has to be up to date all the time
+    /// </summary>
+    public static void UpdateCrashContext(GameCommand command)
+    {
+        SetCrashMetadata("Round", Phases.RoundCounter.ToString());
+        SetCrashMetadata("Subphase", Phases.CurrentSubPhase?.GetType().ToString());
+        SetCrashMetadata("Trigger", Triggers.CurrentTrigger?.Name);
+        SetCrashMetadata("Pilot", Selection.ThisShip?.PilotInfo.PilotName);
+        // Squads contain names of the players, they must not be sent
+        SetCrashMetadata("LastCommand", command.Type == GameCommandTypes.SquadsSync ? command.Type.ToString() : command.ToString());
+    }
+
+    /// <summary>
+    /// First method of the game in the stack trace: errors with the same message can be told apart by it
+    /// </summary>
+    public static string GetErrorSite(string stackTrace)
+    {
+        string site = (stackTrace ?? "").Split('\n').Select(n => n.Trim()).FirstOrDefault(n =>
+            n.Length > 0
+            && !n.StartsWith("UnityEngine.")
+            && !n.StartsWith("System.")
+            && !n.StartsWith("(wrapper")
+            && !n.StartsWith("Rethrow as")
+        );
+        if (site == null) return "Unknown";
+
+        int fileInfo = site.IndexOf(" (at ");
+        return Truncate(fileInfo > 0 ? site.Substring(0, fileInfo) : site, 250);
+    }
+
+    private static void Record(Func<Unity.Services.Analytics.Event> createEvent)
+    {
+        // Debugging of a replay is not a real game
+        if (ReplaysManager.Mode == ReplaysMode.Read) return;
+
+        try
+        {
+            AnalyticsService.Instance.RecordEvent(createEvent());
+        }
+        catch (Exception e)
+        {
+            // Services are not available, it must not affect the game
+            Debug.LogWarning("Analytics event is not recorded: " + e.Message);
+        }
+    }
+
+    private static void SetCrashMetadata(string key, string value)
+    {
+        CrashReportHandler.SetUserMetadata(key, Truncate(value ?? "None", MAX_METADATA_LENGTH));
+    }
+
+    public static string Truncate(string text, int maxLength)
+    {
+        if (string.IsNullOrEmpty(text)) return "None";
+        return text.Length > maxLength ? text.Substring(0, maxLength) : text;
+    }
+}

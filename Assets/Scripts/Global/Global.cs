@@ -1,8 +1,6 @@
-﻿using Analytics;
-using GameModes;
+﻿using GameModes;
 using Players;
 using SquadBuilderNS;
-using Unity.Services.Analytics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -56,7 +54,7 @@ public class Global : MonoBehaviour
 
     public static void StartBattle()
     {
-        AnalyticsService.Instance.RecordEvent(new BattleStartedEvent() { GameMode = GameMode.CurrentGameMode.Name });
+        Telemetry.BattleStarted();
 
         SquadBuilder.Instance.Database.ClearData();
         LoadingScreen.NextSceneIsReady(Phases.StartPhases);
