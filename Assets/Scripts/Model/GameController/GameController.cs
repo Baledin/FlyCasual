@@ -9,15 +9,19 @@ public static class GameController
     public static List<GameCommand> CommandsReceived { get; private set; }
     public static string LastMessage { get; set; }
 
+    // Only commands that are present in the replay file are counted
+    public static int CommandsExecuted { get; private set; }
+
     public static void Initialize()
     {
         CommandsReceived = new List<GameCommand>();
+        CommandsExecuted = 0;
     }
 
-    public static void StartBattle(ReplaysMode mode = ReplaysMode.Write)
+    public static void StartBattle(ReplaysMode mode = ReplaysMode.Write, string replayPath = null)
     {
         GameController.Initialize();
-        if (ReplaysManager.TryInitialize(mode))
+        if (ReplaysManager.TryInitialize(mode, replayPath))
         {
             if (mode == ReplaysMode.Read) MainMenu.CurrentMainMenu.InitializeSquadBuilder("Replay");
 
@@ -27,6 +31,13 @@ public static class GameController
 
     public static void SendCommand(GameCommand command)
     {
+        // Everything that happens in a replay is already recorded in its file
+        if (ReplaysManager.Mode == ReplaysMode.Read && !ReplaysManager.IsLoading)
+        {
+            SessionLog.Write("REPLAY", $"Command that is not from the replay is ignored: {command.Type}");
+            return;
+        }
+
         Console.Write($"Command is received: {command.GetType().ToString().Replace("GameCommands.","")}", isBold: true, color: "cyan");
         CommandsReceived.Add(command);
 
@@ -144,14 +155,23 @@ public static class GameController
 
     public static void ConfirmCommand()
     {
-        Telemetry.UpdateCrashContext(CommandsReceived[0]);
+        GameCommand command = CommandsReceived[0];
         CommandsReceived.RemoveAt(0);
+
+        if (ReplaysManager.Mode == ReplaysMode.Read || ReplaysManager.ShouldBeRecorded(command)) CommandsExecuted++;
+
+        string description = Telemetry.Truncate(command.ToString(), 500);
+        SessionLog.WriteShipsState();
+        SessionLog.Write("COMMAND", $"#{CommandsExecuted} round {Phases.RoundCounter} {description}");
+        Telemetry.UpdateCrashContext(command);
+
+        ReplayController.OnCommandIsExecuted(command);
     }
 
     public static void WaitForCommand()
     {
         GameCommand command = GameController.GetCommand();
-        if (command != null)
+        if (command != null && ReplayController.CanExecuteNextCommand())
         {
             // Console.Write("=> Execute");
             command.TryExecute();

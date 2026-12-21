@@ -42,7 +42,7 @@ namespace MainPhases
 
         private void FinishPlanningPhase()
         {
-            int randomPlayer = UnityEngine.Random.Range(1, 3);
+            int randomPlayer = SharedRandom.Range(1, 3, Phases.RoundCounter);
             if (randomPlayer != Tools.PlayerToInt(Phases.PlayerWithInitiative)) Messages.ShowInfo("First Player is changed");
             Phases.PlayerWithInitiative = Tools.IntToPlayer(randomPlayer);
 
