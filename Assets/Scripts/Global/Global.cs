@@ -13,8 +13,8 @@ public class Global : MonoBehaviour
 
     private static bool isAlreadyInitialized;
 
-    public static string CurrentVersion = "v2.5.20261220.01";
-    public static int CurrentVersionInt = 102511001;  // literal(10) XwingVersion(25) MajorUpdate#(increments) MinorUpdate#(increments)
+    public static string CurrentVersion = "v2.5.20261220.02";
+    public static int CurrentVersionInt = 102511002;  // literal(10) XwingVersion(25) MajorUpdate#(increments) MinorUpdate#(increments)
     public static int LatestVersionInt = 0;
 
     // Used for json exports, update when vendor version changes
