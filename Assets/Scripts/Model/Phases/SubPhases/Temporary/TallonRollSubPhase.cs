@@ -77,7 +77,9 @@ namespace SubPhases
                 subPhase.DescriptionShort = "Select final position";
 
                 subPhase.DecisionOwner = Selection.ThisShip.Owner;
-                subPhase.DefaultDecisionName = "Center";
+                subPhase.DefaultDecisionName = tallonRollHelper.IsPositionAllowed[0] ? "Center"
+                    : tallonRollHelper.IsPositionAllowed[1] ? "Forward"
+                    : "Backward";
                 subPhase.OnNextButtonIsPressed = delegate { FinishTallonRoll(tallonRollHelper); };
 
                 subPhase.Start();

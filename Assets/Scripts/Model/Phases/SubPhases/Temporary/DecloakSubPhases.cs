@@ -3,6 +3,7 @@ using ActionsList;
 using BoardTools;
 using Bombs;
 using Editions;
+using GameModes;
 using Movement;
 using Obstacles;
 using Ship;
@@ -99,6 +100,8 @@ namespace SubPhases
         }
 
         public List<ActionFailReason> BarrelRollProblems { get; private set; } = new List<ActionFailReason>();
+
+        private bool IsPositionSelectionCancelled;
 
         public bool inReposition;
 
@@ -469,6 +472,12 @@ namespace SubPhases
 
         public void ConfirmBarrelRollPosition()
         {
+            if (IsPositionSelectionCancelled)
+            {
+                CancelBarrelRoll();
+                return;
+            }
+
             CheckBarrelRollThroughObstacle();
             CheckMines();
             SyncCollisions(TemporaryBaseCollider);
@@ -643,12 +652,13 @@ namespace SubPhases
 
             selectDecloakPosition.DescriptionShort = "Barrel Roll: Select position";
 
-            selectDecloakPosition.DefaultDecisionName = "Center";
+            selectDecloakPosition.DefaultDecisionName = GetFirstValidPositionName() ?? "Center";
 
             selectDecloakPosition.RequiredPlayer = Controller.PlayerNo;
 
             selectDecloakPosition.ShowSkipButton = false;
             selectDecloakPosition.OnNextButtonIsPressed = DecisionSubPhase.ConfirmDecision;
+            selectDecloakPosition.OnSkipButtonIsPressedOverwrite = CancelPositionSelection;
 
             selectDecloakPosition.Start();
         }
@@ -667,7 +677,8 @@ namespace SubPhases
 
             BarrelRollProblems = new List<ActionFailReason>();
 
-            if (!IsColliderDataAllowed(TemporaryBaseCollider, isBaseFinalPosition: true))
+            bool isPositionValid = IsColliderDataAllowed(TemporaryBaseCollider, isBaseFinalPosition: true);
+            if (!isPositionValid)
             {
                 Messages.ShowError("This final position is not valid, choose another position");
                 UI.HideNextButton();
@@ -679,6 +690,52 @@ namespace SubPhases
             }
 
             DecisionSubPhase.ResetInput();
+
+            if (Controller is Players.GenericAiPlayer) ContinuePositionSelectionByAi(isPositionValid);
+        }
+
+        // Human player presses "Next" or selects another position, AI must do the same using commands
+        private void ContinuePositionSelectionByAi(bool isPositionValid)
+        {
+            if (isPositionValid)
+            {
+                UI.CallClickNextPhase();
+                return;
+            }
+
+            // Collisions are only accumulated after the first check, so a rejected position cannot become valid again
+            string anotherPositionName = GetFirstValidPositionName();
+            if (anotherPositionName != null)
+            {
+                GameMode.CurrentGameMode.ExecuteCommand(DecisionSubPhase.GenerateDecisionCommand(anotherPositionName));
+            }
+            else
+            {
+                UI.SkipButtonPressedEffect();
+            }
+        }
+
+        private string GetFirstValidPositionName()
+        {
+            if (IsPositionValid(Direction.None)) return "Center";
+            if (IsPositionValid(Direction.Top)) return "Forward";
+            if (IsPositionValid(Direction.Bottom)) return "Backwards";
+            return null;
+        }
+
+        private bool IsPositionValid(Direction direction)
+        {
+            BarrelRollProblems = new List<ActionFailReason>();
+            return IsColliderDataAllowed(
+                BarrelRollShiftVariants.First(n => n.Direction == direction).Collider,
+                isBaseFinalPosition: true
+            );
+        }
+
+        private void CancelPositionSelection()
+        {
+            IsPositionSelectionCancelled = true;
+            DecisionSubPhase.ConfirmDecision();
         }
 
         private void ShowBarrelRollTemplate()
