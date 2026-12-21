@@ -88,7 +88,7 @@ namespace Ship
 
             if (faceDownCards.Count > 0)
             {
-                int randomIndex = UnityEngine.Random.Range(0, faceDownCards.Count);
+                int randomIndex = SharedRandom.Range(0, faceDownCards.Count, Phases.RoundCounter, Phases.CurrentSubPhase.ID, Host.ShipId, faceDownCards.Count);
                 GenericDamageCard randomCard = faceDownCards[randomIndex];
 
                 Host.CallSelectDamageCardToExpose(randomIndex, ExposeFacedownCardByIndex, callback);
