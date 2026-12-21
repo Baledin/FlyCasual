@@ -1,4 +1,5 @@
-﻿using Bombs;
+﻿using BoardTools;
+using Bombs;
 using Obstacles;
 using Remote;
 using Ship;
@@ -29,7 +30,13 @@ namespace Movement
         public bool IsLandedOnAsteroid { get { return LandedOnObstacles.Count > 0; } }
         public List<GenericObstacle> LandedOnObstacles = new();
 
+        /// <summary>
+        /// Positions where Tallon Roll can be finished: -1 is backward, 0 is center, 1 is forward. Value is true if there are no ships.
+        /// </summary>
+        public Dictionary<int, bool> TallonRollPositions { get; private set; }
+
         private GameObject[] GeneratedShipStands;
+        private readonly Dictionary<int, GameObject> TallonRollShiftedStands = new();
 
         public MovementPrediction(GenericShip ship, GenericMovement movement)
         {
@@ -64,6 +71,39 @@ namespace Movement
             {
                 RotateAroundCenter(GeneratedShipStands.Last(), CurrentMovement.RotationEndDegrees);
             }
+
+            if (CurrentMovement is TallonRollMovement) GenerateTallonRollShiftedStands();
+        }
+
+        private void GenerateTallonRollShiftedStands()
+        {
+            GameObject centerStand = GeneratedShipStands.Last();
+
+            foreach (int direction in new int[] { -1, 1 })
+            {
+                Vector3 shift = direction * Board.BoardIntoWorld(Board.DISTANCE_1 / 4f) * centerStand.transform.forward;
+                TallonRollShiftedStands.Add(direction, GameObject.Instantiate(
+                    centerStand,
+                    centerStand.transform.position + shift,
+                    centerStand.transform.rotation,
+                    centerStand.transform.parent
+                ));
+            }
+        }
+
+        // Maneuver is executed fully if the ship can be placed in any of three positions,
+        // otherwise the ship is moved back along the template as after any other overlap
+        private void CheckTallonRollPositions()
+        {
+            ObstaclesStayDetector centerDetector = GeneratedShipStands.Last().GetComponentInChildren<ObstaclesStayDetector>();
+
+            TallonRollPositions = new Dictionary<int, bool> { { 0, !centerDetector.OverlapsShip } };
+            foreach (KeyValuePair<int, GameObject> stand in TallonRollShiftedStands)
+            {
+                TallonRollPositions.Add(stand.Key, !stand.Value.GetComponentInChildren<ObstaclesStayDetector>().OverlapsShip);
+            }
+
+            if (TallonRollPositions.Values.Any(isFree => isFree)) centerDetector.OverlapsShip = false;
         }
 
         private void RotateAroundCenter(GameObject shipStand, int degrees)
@@ -82,6 +122,8 @@ namespace Movement
         {
             bool finalPositionFound = false;
             ObstaclesStayDetector lastShipBumpDetector = null;
+
+            if (CurrentMovement is TallonRollMovement) CheckTallonRollPositions();
 
             for (int i = GeneratedShipStands.Length - 1; i >= 0; i--)
             {
@@ -264,7 +306,7 @@ namespace Movement
 
         private void DestroyGeneratedShipStands()
         {
-            foreach (GameObject shipStand in GeneratedShipStands)
+            foreach (GameObject shipStand in GeneratedShipStands.Concat(TallonRollShiftedStands.Values))
             {
                 GameObject.Destroy(shipStand);
             }

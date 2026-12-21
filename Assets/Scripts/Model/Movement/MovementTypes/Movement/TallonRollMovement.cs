@@ -42,7 +42,9 @@ namespace Movement
         {
             if (!TheShip.IsBumped)
             {
-                Phases.StartTemporarySubPhaseOld("Tallon Roll", typeof(SubPhases.TallonRollSubPhase), callBack);
+                SubPhases.TallonRollSubPhase subphase = Phases.StartTemporarySubPhaseNew<SubPhases.TallonRollSubPhase>("Tallon Roll", callBack);
+                subphase.AvailablePositions = movementPrediction.TallonRollPositions;
+                subphase.Start();
             }
             else
             {

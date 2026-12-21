@@ -15,6 +15,9 @@ namespace SubPhases
         private int direction;
         private bool isFinished;
 
+        // Result of the movement prediction, at least one position is always available here
+        public Dictionary<int, bool> AvailablePositions { get; set; }
+
         public override void Start()
         {
             Name = "Tallon Roll SubPhase";
@@ -59,35 +62,27 @@ namespace SubPhases
 
         private IEnumerator CheckAvailablePositions()
         {
-            TallonRollHelper tallonRollHelper = new(Selection.ThisShip);
-            yield return tallonRollHelper.CheckPositions();
+            TallonRollHelper tallonRollHelper = new(Selection.ThisShip, AvailablePositions);
+            yield return tallonRollHelper.PreparePositions();
 
-            bool isAnyPositionAvailable = tallonRollHelper.IsPositionAllowed.Values.Any(n => n == true);
-            if (isAnyPositionAvailable)
-            {
-                TallonRollShiftSubPhase subPhase = Phases.StartTemporarySubPhaseNew<TallonRollShiftSubPhase>(
-                    "Tallon Roll Shift",
-                    delegate { Phases.FinishSubPhase(typeof(TallonRollSubPhase)); }
-                );
+            TallonRollShiftSubPhase subPhase = Phases.StartTemporarySubPhaseNew<TallonRollShiftSubPhase>(
+                "Tallon Roll Shift",
+                delegate { Phases.FinishSubPhase(typeof(TallonRollSubPhase)); }
+            );
 
-                subPhase.AddDecision("Forward", delegate { TrySelectPosition(tallonRollHelper, 1); }, isCentered: true);
-                subPhase.AddDecision("Center", delegate { TrySelectPosition(tallonRollHelper, 0); }, isCentered: true);
-                subPhase.AddDecision("Backward", delegate { TrySelectPosition(tallonRollHelper, -1); }, isCentered: true);
+            subPhase.AddDecision("Forward", delegate { TrySelectPosition(tallonRollHelper, 1); }, isCentered: true);
+            subPhase.AddDecision("Center", delegate { TrySelectPosition(tallonRollHelper, 0); }, isCentered: true);
+            subPhase.AddDecision("Backward", delegate { TrySelectPosition(tallonRollHelper, -1); }, isCentered: true);
 
-                subPhase.DescriptionShort = "Select final position";
+            subPhase.DescriptionShort = "Select final position";
 
-                subPhase.DecisionOwner = Selection.ThisShip.Owner;
-                subPhase.DefaultDecisionName = tallonRollHelper.IsPositionAllowed[0] ? "Center"
-                    : tallonRollHelper.IsPositionAllowed[1] ? "Forward"
-                    : "Backward";
-                subPhase.OnNextButtonIsPressed = delegate { FinishTallonRoll(tallonRollHelper); };
+            subPhase.DecisionOwner = Selection.ThisShip.Owner;
+            subPhase.DefaultDecisionName = tallonRollHelper.IsPositionAllowed[0] ? "Center"
+                : tallonRollHelper.IsPositionAllowed[1] ? "Forward"
+                : "Backward";
+            subPhase.OnNextButtonIsPressed = delegate { FinishTallonRoll(tallonRollHelper); };
 
-                subPhase.Start();
-            }
-            else
-            {
-                Messages.ShowError("Tallon Roll: No available positions");
-            }
+            subPhase.Start();
         }
 
         private void FinishTallonRoll(TallonRollHelper helper)
@@ -151,11 +146,12 @@ public class TallonRollHelper
     private Vector3 PositionInitial { get; }
 
     private Dictionary<int, GameObject> TemporaryShipBases;
-    public Dictionary<int, bool> IsPositionAllowed { get; private set; }
+    public Dictionary<int, bool> IsPositionAllowed { get; }
 
-    public TallonRollHelper(GenericShip ship)
+    public TallonRollHelper(GenericShip ship, Dictionary<int, bool> availablePositions)
     {
         Ship = ship;
+        IsPositionAllowed = availablePositions;
         PositionInitial = ship.GetPosition();
     }
 
@@ -167,11 +163,10 @@ public class TallonRollHelper
         return (PositionInitial + shiftAmount);
     }
 
-    public IEnumerator CheckPositions()
+    public IEnumerator PreparePositions()
     {
         GenerateTemporaryShipBases();
         yield return CheckCollisions();
-        ProcessResults();
     }
 
     private void GenerateTemporaryShipBases()
@@ -208,18 +203,6 @@ public class TallonRollHelper
             detector.ReCheckCollisionsStart();
             yield return new WaitForFixedUpdate();
             detector.ReCheckCollisionsFinish();
-        }
-    }
-
-    private void ProcessResults()
-    {
-        IsPositionAllowed = new Dictionary<int, bool>();
-
-        for (int i = -1; i < 2; i++)
-        {
-            List<GenericShip> overlappedShips = TemporaryShipBases[i].GetComponentInChildren<ObstaclesStayDetectorForced>().OverlappedShipsNow;
-            bool isPositionAllowed = !overlappedShips.Where(n => n.ShipId != Ship.ShipId).Any();
-            IsPositionAllowed.Add(i, isPositionAllowed);
         }
     }
 
