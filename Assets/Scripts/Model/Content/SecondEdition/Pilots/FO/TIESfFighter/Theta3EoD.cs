@@ -39,6 +39,7 @@ namespace Ship.SecondEdition.TIESfFighter
             );
 
             PilotNameCanonical = "theta3-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
 
             MustHaveUpgrades.Add(typeof(PassiveSensors));
             MustHaveUpgrades.Add(typeof(SeekerMissiles));

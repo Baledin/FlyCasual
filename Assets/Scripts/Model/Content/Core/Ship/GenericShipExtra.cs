@@ -64,7 +64,7 @@ namespace Ship
             get
             {
                 string result = imageUrl ?? ImageUrls.GetImageUrl(this);
-                CardImageFormats.Remember(result, ImageFormat); // Tooltips know only the path of the image
+                if (IsStandardLayout) StandardLayoutImages.Remember(result); // Tooltips know only the path of the image
                 return result;
             }
             set
@@ -73,20 +73,9 @@ namespace Ship
             }
         }
 
-        private CardImageFormat? imageFormat;
-        public CardImageFormat ImageFormat
-        {
-            get
-            {
-                if (imageFormat.HasValue) return imageFormat.Value;
+        public CardImageFormat ImageFormat { get; set; } = CardImageFormat.Original;
 
-                return (PilotInfo is PilotCardInfo25 { IsStandardLayout: true }) ? CardImageFormat.StandardLayout : CardImageFormat.Original;
-            }
-            set
-            {
-                imageFormat = value;
-            }
-        }
+        public bool IsStandardLayout => PilotInfo is PilotCardInfo25 { IsStandardLayout: true };
 
         public string ShipImageUrl { get; protected set; }
 

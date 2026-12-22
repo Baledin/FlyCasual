@@ -42,6 +42,7 @@ namespace Ship.SecondEdition.TIEVnSilencer
             );
 
             PilotNameCanonical = "kyloren-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
 
             MustHaveUpgrades.Add(typeof(Determination));
             MustHaveUpgrades.Add(typeof(Malice));

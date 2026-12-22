@@ -56,7 +56,7 @@ public class SmallCardArt : MonoBehaviour {
         {
             if (!textureIsScaled)
             {
-                if (ship.ImageFormat == CardImageFormat.StandardLayout) TextureScale.Bilinear(newTexture, 860, 500);
+                if (ship.IsStandardLayout) TextureScale.Bilinear(newTexture, 860, 500);
                 else TextureScale.Bilinear(newTexture, 503, 700);
             }
             crop = CardImageCrops.GetArt(ship);

@@ -52,6 +52,7 @@ namespace Ship.SecondEdition.NabooRoyalN1Starfighter
             MustHaveUpgrades.Add(typeof(KinesoSwitch));
 
             PilotNameCanonical = "themandalorian-armedanddangerous";
+            ImageFormat = CardImageFormat.XWA;
 
             ShipAbilities.Remove(ShipAbilities.First(a => a is FullThrottleAbility));
             ShipAbilities.Add(new RestoredSpeedsterAbility());

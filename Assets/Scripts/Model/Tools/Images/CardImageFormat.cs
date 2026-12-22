@@ -10,28 +10,24 @@ using Upgrade;
 /// </summary>
 public enum CardImageFormat
 {
-    Original,       // FFG / AMG layout, also used by older XWA cards
-    StandardLayout, // Landscape pilot card, default for pilots with IsStandardLayout
-    XWA             // Wide art at the top, text box shifted to a side below it
+    Original, // FFG / AMG layout, also used by older XWA cards
+    XWA       // New XWA layout. Standard Layout cards have both layouts too, see GenericShip.IsStandardLayout
 }
 
 /// <summary>
-/// Formats of pilot images by path. Tooltips receive only a path (from actions, tokens, decisions etc.),
-/// and that path is always read from ImageUrl of a card, so the card reports its format at that moment.
+/// Paths of landscape (Standard Layout) pilot images. Tooltips receive only a path (from actions, tokens, decisions etc.),
+/// and that path is always read from ImageUrl of a card, so the card reports itself at that moment.
 /// </summary>
-public static class CardImageFormats
+public static class StandardLayoutImages
 {
-    private static readonly Dictionary<string, CardImageFormat> Formats = new();
+    private static readonly HashSet<string> Paths = new();
 
-    public static void Remember(string imagePath, CardImageFormat format)
+    public static void Remember(string imagePath)
     {
-        if (!string.IsNullOrEmpty(imagePath)) Formats[imagePath] = format;
+        if (!string.IsNullOrEmpty(imagePath)) Paths.Add(imagePath);
     }
 
-    public static CardImageFormat Get(string imagePath)
-    {
-        return Formats.TryGetValue(imagePath, out CardImageFormat format) ? format : CardImageFormat.Original;
-    }
+    public static bool Contains(string imagePath) => Paths.Contains(imagePath);
 }
 
 /// <summary>
@@ -43,6 +39,7 @@ public static class CardImageCrops
     // Art shown next to descriptions of abilities and decisions
     private static readonly Rect PilotArt = new(0f, 0f, 1f, 0.293f);
     private static readonly Rect PilotArtStandardLayout = new(0.15f, 0.15f, 0.47f, 0.33f);
+    private static readonly Rect PilotArtStandardLayoutXwa = new(0.15f, 0.15f, 0.50f, 0.34f);
     private static readonly Rect PilotArtXwa = new(0.22f, 0.17f, 0.70f, 0.26f);
     private static readonly Rect UpgradeArt = new(0.401f, 0f, 0.563f, 0.402f);
     private static readonly Rect UpgradeArtXwa = new(0.125f, 0.015f, 0.67f, 0.48f);
@@ -60,12 +57,11 @@ public static class CardImageCrops
 
     public static Rect GetArt(GenericShip ship)
     {
-        return ship.ImageFormat switch
-        {
-            CardImageFormat.StandardLayout => PilotArtStandardLayout,
-            CardImageFormat.XWA => PilotArtXwa,
-            _ => PilotArt
-        };
+        bool isXwa = ship.ImageFormat == CardImageFormat.XWA;
+
+        if (ship.IsStandardLayout) return isXwa ? PilotArtStandardLayoutXwa : PilotArtStandardLayout;
+
+        return isXwa ? PilotArtXwa : PilotArt;
     }
 
     public static Rect GetArt(GenericUpgrade upgrade)

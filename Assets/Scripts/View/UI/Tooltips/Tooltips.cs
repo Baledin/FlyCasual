@@ -208,10 +208,10 @@ public static class Tooltips {
         entry.callback.AddListener((data) => StartTooltip(sender, tooltipUrl));
     }
 
-    // Depends only on the type and the format of the card, sizes of the images are not consistent
+    // Depends only on the type of the card, sizes of the images are not consistent
     private static string GetNameOfImagePanel(string url)
     {
-        if (CardImageFormats.Get(url) == CardImageFormat.StandardLayout) return "ImagePilotStandardLayout";
+        if (StandardLayoutImages.Contains(url)) return "ImagePilotStandardLayout";
         if (url.StartsWith("Upgrades/")) return "ImageUpgradeSE";
         if (url.StartsWith("DamageCards/")) return "DamageCardSE";
 

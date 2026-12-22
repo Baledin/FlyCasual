@@ -47,6 +47,7 @@ namespace Ship.SecondEdition.RZ2AWing
             ShipInfo.ActionIcons.AddLinkedAction(new LinkedActionInfo(typeof(FocusAction), typeof(CoordinateAction), ActionColor.Red));
 
             PilotNameCanonical = "tallissanlintra-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }
