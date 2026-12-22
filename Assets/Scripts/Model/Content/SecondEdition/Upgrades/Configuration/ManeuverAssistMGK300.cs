@@ -1,5 +1,6 @@
 ﻿using Actions;
 using ActionsList;
+using Content;
 using Movement;
 using Ship;
 using System.Collections.Generic;
@@ -21,9 +22,25 @@ namespace UpgradesList.SecondEdition
                     new ActionInfo(typeof(BarrelRollAction))
                 },
                 addActionLink: new LinkedActionInfo(typeof(BarrelRollAction), typeof(CalculateAction), ActionColor.Red),
-                restriction: new ShipRestriction(typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy), typeof(Ship.SecondEdition.TIERbHeavyFO.TIERbHeavyFO)),
-                abilityType: typeof(Abilities.SecondEdition.ManeuverAssistMGK300Ability)
+                restriction: new ShipRestriction(typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy)),
+                abilityType: typeof(Abilities.SecondEdition.ManeuverAssistMGK300Ability),
+                legalityInfo: new() { Legality.StandardLegal, Legality.ExtendedLegal }
             );
+        }
+    }
+
+    public class ManeuverAssistMGK300XWA : ManeuverAssistMGK300
+    {
+        public ManeuverAssistMGK300XWA() : base()
+        {
+            UpgradeInfo.LegalityInfo = new() { Legality.XWA };
+            ImageUrl = "Upgrades/maneuverassistmgk300-xwa";
+
+            UpgradeInfo.Restrictions.Restrictions.Clear();
+            UpgradeInfo.Restrictions.AddRestriction(new ShipRestriction(
+                typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy),
+                typeof(Ship.SecondEdition.TIERbHeavyFO.TIERbHeavyFO)
+            ));
         }
     }
 }
