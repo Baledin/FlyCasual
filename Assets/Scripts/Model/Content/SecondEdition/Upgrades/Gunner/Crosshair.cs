@@ -25,6 +25,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "crosshair-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

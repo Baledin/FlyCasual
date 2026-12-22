@@ -37,6 +37,7 @@ namespace Ship.SecondEdition.TIEFoFighter
             );
 
             PilotNameCanonical = "tamararyvora-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

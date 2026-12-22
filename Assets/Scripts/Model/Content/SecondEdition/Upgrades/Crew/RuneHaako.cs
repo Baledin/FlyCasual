@@ -26,6 +26,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "runehaako-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

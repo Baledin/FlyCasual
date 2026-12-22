@@ -31,6 +31,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "zoriibliss-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

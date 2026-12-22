@@ -20,6 +20,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "unhingedastromech-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

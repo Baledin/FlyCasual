@@ -24,6 +24,7 @@ namespace UpgradesList.SecondEdition
             IsHidden = true;
 
             NameCanonical = "partinggift-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 

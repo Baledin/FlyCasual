@@ -35,6 +35,7 @@ namespace UpgradesList.SecondEdition
             UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.AurraSing), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.BobaFettSep),
                 typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.HondoOhnaka), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.JangoFett), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.ZamWesell), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.BobaFettSV)));
             ImageUrl = "Upgrades/slavei-swz82-xwa";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

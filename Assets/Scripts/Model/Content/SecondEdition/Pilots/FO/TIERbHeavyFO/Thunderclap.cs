@@ -36,6 +36,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
             );
 
             PilotNameCanonical = "thunderclap-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

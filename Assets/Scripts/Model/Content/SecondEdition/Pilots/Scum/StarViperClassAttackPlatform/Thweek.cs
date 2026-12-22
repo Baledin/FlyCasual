@@ -35,6 +35,7 @@ namespace Ship.SecondEdition.StarViperClassAttackPlatform
             );
 
             PilotNameCanonical = "thweek-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

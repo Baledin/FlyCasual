@@ -24,6 +24,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "tech-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

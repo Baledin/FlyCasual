@@ -27,6 +27,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "admiraltrench-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

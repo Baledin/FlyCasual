@@ -42,6 +42,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
             );
 
             PilotNameCanonical = "pulse-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

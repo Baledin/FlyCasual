@@ -38,6 +38,7 @@ namespace Ship.SecondEdition.ResistanceRacer
             );
 
             PilotNameCanonical = "bokeevil-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

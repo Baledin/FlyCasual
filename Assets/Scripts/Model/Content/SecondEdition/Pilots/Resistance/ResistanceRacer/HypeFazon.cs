@@ -36,6 +36,7 @@ namespace Ship.SecondEdition.ResistanceRacer
             );
 
             PilotNameCanonical = "hypefazon-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

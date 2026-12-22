@@ -27,6 +27,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "sarnath-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

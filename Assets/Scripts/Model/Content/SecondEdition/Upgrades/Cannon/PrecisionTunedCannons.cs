@@ -27,6 +27,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "precisiontunedcannons-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         } 
     }
 

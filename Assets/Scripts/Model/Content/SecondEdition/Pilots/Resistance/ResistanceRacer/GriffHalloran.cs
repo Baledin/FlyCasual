@@ -32,6 +32,7 @@ namespace Ship.SecondEdition.ResistanceRacer
             );
 
             PilotNameCanonical = "griffhalloran-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

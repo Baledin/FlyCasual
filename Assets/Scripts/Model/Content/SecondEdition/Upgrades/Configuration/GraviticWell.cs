@@ -26,6 +26,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "graviticwell-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

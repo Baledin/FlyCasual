@@ -22,6 +22,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "pogglethelesser-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

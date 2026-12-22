@@ -22,6 +22,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "roilinganger-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 

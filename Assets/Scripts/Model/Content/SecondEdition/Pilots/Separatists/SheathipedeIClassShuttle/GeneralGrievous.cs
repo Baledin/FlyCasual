@@ -32,6 +32,7 @@ namespace Ship.SecondEdition.SheathipedeIClassShuttle
             );
 
             PilotNameCanonical = "generalgrievous-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

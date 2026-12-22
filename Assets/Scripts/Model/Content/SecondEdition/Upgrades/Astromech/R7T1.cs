@@ -25,6 +25,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "r7t1-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

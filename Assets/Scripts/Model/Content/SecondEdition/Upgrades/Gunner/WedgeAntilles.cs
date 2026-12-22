@@ -21,6 +21,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "wedgeantilles-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

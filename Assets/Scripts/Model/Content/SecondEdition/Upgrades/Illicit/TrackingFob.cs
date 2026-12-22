@@ -106,7 +106,7 @@ namespace Conditions
             Name = ImageName = "Marked for Elimination Condition";
             Temporary = false;
 
-            Tooltip = "https://infinitearenas.com/xw2/images/conditions/markedforelimination.png";
+            Tooltip = "Conditions/markedforelimination";
         }
 
         public override void WhenAssigned()

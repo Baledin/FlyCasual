@@ -44,6 +44,7 @@ namespace Ship.SecondEdition.Eta2Actis
             );
 
             PilotNameCanonical = "quinlanvos-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

@@ -36,6 +36,7 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
             );
 
             PilotNameCanonical = "wrecker-specialoperatives-galacticrepublic";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

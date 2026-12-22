@@ -24,6 +24,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "captive-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

@@ -42,6 +42,7 @@ namespace Ship.SecondEdition.TIERbHeavy
             );
 
             PilotNameCanonical = "hansolo-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

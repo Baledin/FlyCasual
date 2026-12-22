@@ -28,6 +28,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "fennecshand-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

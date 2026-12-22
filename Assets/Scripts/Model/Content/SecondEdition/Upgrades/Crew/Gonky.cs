@@ -27,6 +27,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "gonky";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

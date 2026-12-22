@@ -31,6 +31,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "defenceassistmgk300-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

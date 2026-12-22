@@ -25,6 +25,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "nutegunray-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

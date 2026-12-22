@@ -30,6 +30,7 @@ namespace Ship.SecondEdition.ResistanceRacer
             );
 
             PilotNameCanonical = "torradoza-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

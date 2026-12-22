@@ -22,6 +22,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "tsj1atargetingcomputer-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

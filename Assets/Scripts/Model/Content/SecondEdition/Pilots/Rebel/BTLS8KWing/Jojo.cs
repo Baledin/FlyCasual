@@ -36,6 +36,7 @@ namespace Ship.SecondEdition.BTLS8KWing
                 }
             );
             PilotNameCanonical = "jojo-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

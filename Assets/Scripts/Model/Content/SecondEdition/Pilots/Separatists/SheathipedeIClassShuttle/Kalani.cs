@@ -40,6 +40,7 @@ namespace Ship.SecondEdition.SheathipedeIClassShuttle
             );
 
             PilotNameCanonical = "kalani-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
 
             ShipAbilities.Add(new NetworkCrashAbility());
             ShipInfo.ActionIcons.SwitchToDroidActions();

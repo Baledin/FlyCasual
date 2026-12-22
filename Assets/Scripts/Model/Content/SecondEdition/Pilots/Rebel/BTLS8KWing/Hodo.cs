@@ -35,6 +35,7 @@ namespace Ship.SecondEdition.BTLS8KWing
             );
 
             PilotNameCanonical = "hodo-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

@@ -34,6 +34,7 @@ namespace Ship.SecondEdition.SheathipedeIClassShuttle
             );
 
             PilotNameCanonical = "nutegunray-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

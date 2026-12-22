@@ -22,6 +22,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "targetingmatrix-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 

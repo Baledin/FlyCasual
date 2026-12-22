@@ -27,6 +27,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "wingedreversal-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

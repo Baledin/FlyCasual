@@ -24,6 +24,7 @@ namespace UpgradesList.SecondEdition
             IsHidden = true;
 
             NameCanonical = "automatedloaders-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 

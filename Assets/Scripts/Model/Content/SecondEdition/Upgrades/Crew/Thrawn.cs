@@ -27,6 +27,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "thrawn-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

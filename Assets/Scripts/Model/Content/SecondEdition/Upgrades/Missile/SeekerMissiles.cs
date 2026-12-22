@@ -31,6 +31,7 @@ namespace UpgradesList.SecondEdition
             IsHidden = true;
 
             NameCanonical = "seekermissiles-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 

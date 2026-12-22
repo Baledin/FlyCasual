@@ -39,6 +39,7 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
             );
 
             PilotNameCanonical = "tech-specialoperatives-galacticrepublic";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

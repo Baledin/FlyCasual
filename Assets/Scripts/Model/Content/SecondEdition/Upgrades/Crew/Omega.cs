@@ -25,6 +25,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "omega-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

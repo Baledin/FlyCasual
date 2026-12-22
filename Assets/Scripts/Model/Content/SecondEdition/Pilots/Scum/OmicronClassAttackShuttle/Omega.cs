@@ -41,6 +41,7 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
             );
 
             PilotNameCanonical = "omega-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

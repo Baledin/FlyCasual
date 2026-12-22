@@ -19,6 +19,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "blindspottargeter-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

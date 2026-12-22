@@ -46,6 +46,7 @@ namespace Ship.SecondEdition.VCX100LightFreighter
             );
 
             PilotNameCanonical = "herasyndulla-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

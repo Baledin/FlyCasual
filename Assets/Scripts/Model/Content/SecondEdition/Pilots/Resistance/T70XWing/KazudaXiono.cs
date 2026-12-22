@@ -35,6 +35,7 @@ namespace Ship.SecondEdition.T70XWing
             );
 
             PilotNameCanonical = "kazudaxiono-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

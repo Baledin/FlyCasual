@@ -36,6 +36,7 @@ namespace Ship.SecondEdition.SheathipedeIClassShuttle
             );
 
             PilotNameCanonical = "runehaako-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }
