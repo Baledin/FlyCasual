@@ -36,17 +36,36 @@ public static class Telemetry
         }
     }
 
+    /// <summary>
+    /// Who plays the battle: Network, HotSeat, vsAI or AIvsAI (GameMode.Name is only Local or Network)
+    /// </summary>
+    public static string BattleMode
+    {
+        get
+        {
+            if (GameMode.CurrentGameMode is NetworkGame) return "Network";
+
+            int aiPlayers = Global.SquadBuilder.SquadLists.Squads.Values.Count(n => typeof(GenericAiPlayer).IsAssignableFrom(n.PlayerType));
+            return aiPlayers switch
+            {
+                0 => "HotSeat",
+                1 => "vsAI",
+                _ => "AIvsAI"
+            };
+        }
+    }
+
     public static void BattleStarted()
     {
         SetCrashMetadata("GameVersion", Global.CurrentVersion);
         SetCrashMetadata("Format", Format);
         SetCrashMetadata("Edition", Options.Edition);
-        SetCrashMetadata("GameMode", GameMode.CurrentGameMode.Name);
+        SetCrashMetadata("GameMode", BattleMode);
 
         Record(() => new BattleStartedEvent()
         {
             Edition = Editions.Edition.Current.Name,
-            GameMode = GameMode.CurrentGameMode.Name,
+            GameMode = BattleMode,
             Format = Format,
             GameVersion = Global.CurrentVersion,
             OSVersion = SystemInfo.operatingSystem
