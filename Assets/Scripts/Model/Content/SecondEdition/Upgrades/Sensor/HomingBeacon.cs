@@ -31,15 +31,21 @@ namespace Abilities.SecondEdition
 {
     public class HomingBeaconAbility : GenericAbility
     {
+        private bool rangeRestrictionsIgnored;
+
         public override void ActivateAbility()
         {
             HostShip.BeforeActionIsPerformed += RegisterHomingBeaconAbilityOnAction;
             HostShip.OnMovementFinishSuccessfully += RegisterHomingBeaconAbilityOnMovement;
+            HostShip.OnActionIsPerformed += ResetRangesAfterActionPerformed;
+            HostShip.OnActionIsSkipped += ResetRangesAfterActionSkipped;
         }
         public override void DeactivateAbility()
         {
             HostShip.BeforeActionIsPerformed -= RegisterHomingBeaconAbilityOnAction;
             HostShip.OnMovementFinishSuccessfully -= RegisterHomingBeaconAbilityOnMovement;
+            HostShip.OnActionIsPerformed -= ResetRangesAfterActionPerformed;
+            HostShip.OnActionIsSkipped -= ResetRangesAfterActionSkipped;
         }
 
         private void RegisterHomingBeaconAbilityOnMovement(GenericShip ship)
@@ -64,10 +70,11 @@ namespace Abilities.SecondEdition
         {
             if (HostUpgrade.State.Charges > 0 && action is TargetLockAction)
             {
+                // Must resolve before the action's target selection, so the range change applies to it
                 Triggers.RegisterTrigger(new Trigger()
                 {
                     Name = "Homing Beacon",
-                    TriggerType = TriggerTypes.OnActionIsPerformed,
+                    TriggerType = TriggerTypes.BeforeActionIsPerformed,
                     EventHandler = delegate { UseHomingBeaconTargetLock(); }
                 });
             }
@@ -80,23 +87,48 @@ namespace Abilities.SecondEdition
                 useAbility: UseHomingBeaconRanges,
                 descriptionLong: "You may spend a charge to ignore range restrictions",
                 imageHolder: HostShip,
-                callback: delegate { ResetTargetLockRanges(); Triggers.FinishTrigger(); });
+                callback: Triggers.FinishTrigger);
         }
 
         private void UseHomingBeaconRanges(object sender, EventArgs e)
         {
             HostUpgrade.State.SpendCharge();
 
+            rangeRestrictionsIgnored = true;
             HostShip.SetTargetLockRange(0, int.MaxValue);
 
             DecisionSubPhase.ConfirmDecision();
+        }
+
+        private void ResetRangesAfterActionPerformed(GenericAction action)
+        {
+            ResetRangesIfIgnored();
+        }
+
+        private void ResetRangesAfterActionSkipped(GenericShip ship)
+        {
+            ResetRangesIfIgnored();
+        }
+
+        private void ResetRangesIfIgnored()
+        {
+            if (rangeRestrictionsIgnored)
+            {
+                rangeRestrictionsIgnored = false;
+                ResetTargetLockRanges();
+            }
         }
 
         private void UseHomingBeaconAcquireTargetLock()
         {
             if (HostShip.Owner.AnotherPlayer.Ships.Values.Any(FilterTargets))
             {
-                RegisterAbilityTrigger(TriggerTypes.OnCombatPhaseEnd, AskAcquireLock);
+                // Offered immediately after the advanced maneuver, not deferred to combat phase end
+                AskAcquireLock(null, null);
+            }
+            else
+            {
+                Triggers.FinishTrigger();
             }
         }
 
