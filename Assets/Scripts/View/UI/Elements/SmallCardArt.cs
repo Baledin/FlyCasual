@@ -1,4 +1,3 @@
-using Editions;
 using Ship;
 using SquadBuilderNS;
 using UnityEngine;
@@ -52,49 +51,26 @@ public class SmallCardArt : MonoBehaviour {
 
     private void SetObjectSprite(Texture2D newTexture, object imageSource, GameObject targetObject, bool textureIsScaled)
     {
-        Rect imageRect = new Rect();
-        if (imageSource is GenericShip)
+        Rect crop = new Rect(0, 0, 1, 1);
+        if (imageSource is GenericShip ship)
         {
-            if (Edition.Current is SecondEdition)
+            if (!textureIsScaled)
             {
-                if (!textureIsScaled) TextureScale.Bilinear(newTexture, 503, 700);
-                imageRect = new Rect(0, 0, 503, 205);
+                if (ship.ImageFormat == CardImageFormat.StandardLayout) TextureScale.Bilinear(newTexture, 860, 500);
+                else TextureScale.Bilinear(newTexture, 503, 700);
             }
+            crop = CardImageCrops.GetArt(ship);
         }
-        else if (imageSource is GenericUpgrade)
+        else if (imageSource is GenericUpgrade upgrade)
         {
-            if (Edition.Current is SecondEdition)
-            {
-                if (!textureIsScaled) TextureScale.Bilinear(newTexture, 700, 503);
-
-                if (!(imageSource as GenericUpgrade).HasType(UpgradeType.Configuration))
-                {
-                    imageRect = new Rect(281, 0, 394, 202);
-                }
-                else
-                {
-                    imageRect = new Rect(25, 0, 394, 202);
-                }
-            }
-            else
-            {
-                if (!textureIsScaled) TextureScale.Bilinear(newTexture, 194, 300);
-                imageRect = new Rect(0, 0, 194, 103);
-            }
+            if (!textureIsScaled) TextureScale.Bilinear(newTexture, 700, 503);
+            crop = CardImageCrops.GetArt(upgrade);
         }
         if (!TextureCache.Cache.ContainsKey(textureCacheKey)) TextureCache.Cache.Add(textureCacheKey, newTexture);
-        Sprite newSprite = Sprite.Create(
-            newTexture,
-            new Rect(
-                imageRect.x,
-                newTexture.height - imageRect.height - imageRect.y,
-                imageRect.width,
-                imageRect.height),
-            Vector2.zero
-        );
+        Sprite newSprite = CardImageCrops.CreateSprite(newTexture, crop);
 
         targetObject.transform.GetComponent<Image>().sprite = newSprite;
-        targetObject.GetComponent<RectTransform>().sizeDelta = new Vector2(188, 188 / imageRect.width * imageRect.height);
+        targetObject.GetComponent<RectTransform>().sizeDelta = new Vector2(188, 188 / newSprite.rect.width * newSprite.rect.height);
 
         this.gameObject.SetActive(true);
     }
