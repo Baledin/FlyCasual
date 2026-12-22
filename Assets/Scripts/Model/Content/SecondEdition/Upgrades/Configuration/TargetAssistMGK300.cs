@@ -25,7 +25,7 @@ namespace UpgradesList.SecondEdition
                     new ActionInfo(typeof(RotateArcAction))
                 },
                 addActionLink: new LinkedActionInfo(typeof(RotateArcAction), typeof(CalculateAction), ActionColor.White),
-                restriction: new ShipRestriction(typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy), typeof(Ship.SecondEdition.TIERbHeavyFO.TIERbHeavyFO)),
+                restriction: new ShipRestriction(typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy)),
                 abilityType: typeof(Abilities.SecondEdition.TargetAssistMGK300Ability),
                 legalityInfo: new() { Legality.StandardLegal, Legality.ExtendedLegal }
             );
@@ -38,6 +38,13 @@ namespace UpgradesList.SecondEdition
         {
             UpgradeInfo.Cost = 2;
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
+            ImageUrl = "Upgrades/targetassistmgk300-xwa";
+
+            UpgradeInfo.Restrictions.Restrictions.Clear();
+            UpgradeInfo.Restrictions.AddRestriction(new ShipRestriction(
+                typeof(Ship.SecondEdition.TIERbHeavy.TIERbHeavy),
+                typeof(Ship.SecondEdition.TIERbHeavyFO.TIERbHeavyFO)
+            ));
         }
     }
 }
