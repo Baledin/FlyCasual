@@ -74,7 +74,9 @@ public static class Telemetry
 
     public static void BattleEnded()
     {
-        Record(() => new BattleEndedEvent());
+        // Players often quit after a battle: an event that is not uploaded yet is sent only when the game is started again,
+        // and is rejected as invalid if it is older than 30 days
+        Record(() => new BattleEndedEvent(), uploadNow: true);
     }
 
     public static void GameError(string message, string stackTrace, LogType type)
@@ -129,7 +131,7 @@ public static class Telemetry
         return Truncate(fileInfo > 0 ? site.Substring(0, fileInfo) : site, 250);
     }
 
-    private static void Record(Func<Unity.Services.Analytics.Event> createEvent)
+    private static void Record(Func<Unity.Services.Analytics.Event> createEvent, bool uploadNow = false)
     {
         // Debugging of a replay is not a real game
         if (ReplaysManager.Mode == ReplaysMode.Read) return;
@@ -137,6 +139,7 @@ public static class Telemetry
         try
         {
             AnalyticsService.Instance.RecordEvent(createEvent());
+            if (uploadNow) AnalyticsService.Instance.Flush();
         }
         catch (Exception e)
         {
