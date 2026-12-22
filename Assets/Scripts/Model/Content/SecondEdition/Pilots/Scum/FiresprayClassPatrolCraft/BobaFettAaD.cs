@@ -20,7 +20,6 @@ namespace Ship.SecondEdition.FiresprayClassPatrolCraft
                 cost: 18,
                 loadoutValue: 0,
                 isLimited: true,
-                limited: 1,
                 abilityType: typeof(BobaFettAaDAbility),
                 extraUpgradeIcons: new List<UpgradeType>
                 {
