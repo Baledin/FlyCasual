@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Unity.Services.Analytics;
 using Unity.Services.Authentication;
@@ -22,11 +23,19 @@ public class CloudServices : MonoBehaviour
 
     private async void Awake()
     {
-        await InitializeUnityServices();
-        // Analytics service doesn't exist until initialization is finished
-        if (UnityServices.State == ServicesInitializationState.Initialized) AnalyticsService.Instance.StartDataCollection();
-        await AuthenticateUnityServices();
-        await InitializeRemoteConfigAsync();
+        try
+        {
+            await InitializeUnityServices();
+            // Analytics service doesn't exist until initialization is finished
+            if (UnityServices.State == ServicesInitializationState.Initialized) AnalyticsService.Instance.StartDataCollection();
+            await AuthenticateUnityServices();
+            await InitializeRemoteConfigAsync();
+        }
+        catch (Exception e)
+        {
+            // The game can be played offline: warnings are not shown to the player
+            Debug.LogWarning("Online services are not available: " + e.Message);
+        }
     }
 
     async Task InitializeUnityServices()
