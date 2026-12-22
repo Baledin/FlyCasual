@@ -32,7 +32,8 @@ namespace Abilities.SecondEdition
 
         private void RegisterFennecShandGunnerDefenceAbility()
         {
-            if (ActionsHolder.HasTargetLockOn(HostShip, Selection.AnotherShip))
+            // When defending, the enemy is the attacker, not Selection.AnotherShip (which is the defender)
+            if (ActionsHolder.HasTargetLockOn(HostShip, Combat.Attacker))
             {
                 Combat.Attacker.AfterGotNumberOfAttackDice += ReduceAttackDice;
             }
@@ -42,7 +43,7 @@ namespace Abilities.SecondEdition
         {
             Combat.Attacker.AfterGotNumberOfAttackDice -= ReduceAttackDice;
 
-            Messages.ShowInfo($"Fennec Shand: {Selection.AnotherShip.PilotInfo.PilotName} loses 1 attack die");
+            Messages.ShowInfo($"Fennec Shand: {Combat.Attacker.PilotInfo.PilotName} loses 1 attack die");
 
             count--;
         }
