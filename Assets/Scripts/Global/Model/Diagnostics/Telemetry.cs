@@ -81,9 +81,6 @@ public static class Telemetry
 
     public static void GameError(string message, string stackTrace, LogType type)
     {
-        // The event is defined only in the production environment
-        if (DebugManager.FullDebug) return;
-
         Record(() => new GameErrorEvent()
         {
             Scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
