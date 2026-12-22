@@ -79,7 +79,8 @@ namespace Abilities.SecondEdition
                 HostShip.Owner.PlayerNo,
                 name: "Kalani",
                 description: "Choose a ship and spend 1 charge - it acquires a lock on enemy ship, then gains 1 stress token",
-                imageSource: HostUpgrade
+                imageSource: HostUpgrade,
+                onSkip: RestoreActiveShip
             );
         }
 
@@ -96,9 +97,15 @@ namespace Abilities.SecondEdition
 
         private void Cleanup()
         {
-            Selection.ChangeActiveShip(LastMovedShip);
+            RestoreActiveShip();
 
             SelectShipSubPhase.FinishSelection();
+        }
+
+        // Skipping finishes the selection by itself, so only the active ship must be restored
+        private void RestoreActiveShip()
+        {
+            Selection.ChangeActiveShip(LastMovedShip);
         }
 
         private bool FilterTargets(GenericShip ship)
