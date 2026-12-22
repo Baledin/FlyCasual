@@ -56,12 +56,7 @@ namespace Abilities.SecondEdition
 
                 if (move.IsAdvancedManeuver())
                 {
-                    Triggers.RegisterTrigger(new Trigger()
-                    {
-                        Name = "Homing Beacon",
-                        TriggerType = TriggerTypes.OnMovementFinish,
-                        EventHandler = delegate { UseHomingBeaconAcquireTargetLock(); }
-                    });
+                    RegisterAbilityTrigger(TriggerTypes.OnMovementFinish, delegate { UseHomingBeaconAcquireTargetLock(); });
                 }
             }
         }
@@ -71,12 +66,7 @@ namespace Abilities.SecondEdition
             if (HostUpgrade.State.Charges > 0 && action is TargetLockAction)
             {
                 // Must resolve before the action's target selection, so the range change applies to it
-                Triggers.RegisterTrigger(new Trigger()
-                {
-                    Name = "Homing Beacon",
-                    TriggerType = TriggerTypes.BeforeActionIsPerformed,
-                    EventHandler = delegate { UseHomingBeaconTargetLock(); }
-                });
+                RegisterAbilityTrigger(TriggerTypes.BeforeActionIsPerformed, delegate { UseHomingBeaconTargetLock(); });
             }
         }
 
