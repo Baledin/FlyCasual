@@ -12,6 +12,7 @@ public class ReplayPicker : MonoBehaviour
     private List<(string Path, string Description)> Replays;
     private Vector2 ScrollPosition;
     private EventSystem MenuEventSystem;
+    private bool IsReportNotFound;
 
     public static void Show()
     {
@@ -49,15 +50,23 @@ public class ReplayPicker : MonoBehaviour
         if (Replays.Count == 0) GUILayout.Label("No replays are found");
         foreach ((string path, string description) in Replays)
         {
-            if (GUILayout.Button($"{Path.GetFileNameWithoutExtension(path)}   {description}"))
-            {
-                Destroy(gameObject);
-                GameController.StartBattle(ReplaysMode.Read, path);
-            }
+            if (GUILayout.Button($"{Path.GetFileNameWithoutExtension(path)}   {description}")) Play(path);
         }
         GUILayout.EndScrollView();
 
         ReplayController.StartPaused = GUILayout.Toggle(ReplayController.StartPaused, "Start paused");
+        if (GUILayout.Button(IsReportNotFound ? "Clipboard has no replay: copy the text of the bug report first" : "Play replay from a copied bug report"))
+        {
+            string reportedReplay = ReplaysManager.SaveReportedReplay(GUIUtility.systemCopyBuffer);
+            IsReportNotFound = reportedReplay == null;
+            if (!IsReportNotFound) Play(reportedReplay);
+        }
         if (GUILayout.Button("Close")) Destroy(gameObject);
+    }
+
+    private void Play(string path)
+    {
+        Destroy(gameObject);
+        GameController.StartBattle(ReplaysMode.Read, path);
     }
 }

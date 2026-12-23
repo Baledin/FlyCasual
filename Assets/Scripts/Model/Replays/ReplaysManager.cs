@@ -21,7 +21,7 @@ public static class ReplaysManager
 
     public static ReplaysMode Mode { get; private set; }
     public static bool IsLoading { get; private set; }
-    private static string FilePath;
+    public static string FilePath { get; private set; }
 
     public static string DirectoryPath => Application.persistentDataPath + "/" + Edition.Current.Name + "/Replays";
     private static string LastReplayPath => DirectoryPath + "/LastReplay.replay";
@@ -168,6 +168,20 @@ public static class ReplaysManager
     {
         Directory.CreateDirectory(DirectoryPath);
         return Directory.GetFiles(DirectoryPath, "*.replay").OrderByDescending(n => File.GetLastWriteTime(n)).ToList();
+    }
+
+    /// <summary>
+    /// Saves a replay from a text of a bug report, returns null if the text has no replay
+    /// </summary>
+    public static string SaveReportedReplay(string reportText)
+    {
+        string replay = ReplayReport.Extract(reportText);
+        if (replay == null) return null;
+
+        Directory.CreateDirectory(DirectoryPath);
+        string filePath = $"{DirectoryPath}/Report_{DateTime.Now:yyyy-MM-dd_HHmmss}.replay";
+        File.WriteAllText(filePath, replay + "\n");
+        return filePath;
     }
 
     public static string GetDescription(string filePath)
