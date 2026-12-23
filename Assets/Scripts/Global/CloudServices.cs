@@ -12,6 +12,10 @@ public class CloudServices : MonoBehaviour
     private const string environmentIdDev = "1630a476-212c-45b9-add1-924ac00d114b";
     private const string environmentIdProd = "76391cb2-067a-4633-9c0c-938aeec9d376";
 
+    // True in the editor and if "Development Build" is enabled in Build Settings.
+    // Environment selected in Project Settings is ignored.
+    private static bool IsDevelopmentEnvironment => Debug.isDebugBuild;
+
     public struct UserAttributes { }
 
     public struct AppAttributes
@@ -42,7 +46,7 @@ public class CloudServices : MonoBehaviour
     {
         if (UnityServices.State == ServicesInitializationState.Uninitialized)
         {
-            InitializationOptions options = new InitializationOptions().SetEnvironmentName(DebugManager.FullDebug ? "development" : "production");
+            InitializationOptions options = new InitializationOptions().SetEnvironmentName(IsDevelopmentEnvironment ? "development" : "production");
             await UnityServices.InitializeAsync(options);
         }
     }
@@ -51,7 +55,7 @@ public class CloudServices : MonoBehaviour
     {
         if (RemoteConfigService.Instance.requestStatus == ConfigRequestStatus.None)
         {
-            RemoteConfigService.Instance.SetEnvironmentID(DebugManager.FullDebug ? environmentIdDev : environmentIdProd);
+            RemoteConfigService.Instance.SetEnvironmentID(IsDevelopmentEnvironment ? environmentIdDev : environmentIdProd);
             await RemoteConfigService.Instance.FetchConfigsAsync(new UserAttributes(), new AppAttributes());
         }
     }
