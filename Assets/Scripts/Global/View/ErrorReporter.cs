@@ -1,8 +1,5 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,12 +11,12 @@ public class ErrorReporter : MonoBehaviour
     public Button OpenReplayLocationButton;
     public Button ReportButton;
     public Button CloseButton;
-    
+
 
     public void Awake()
     {
         Instance = this;
-        
+
         OpenReplayLocationButton.onClick.AddListener(OpenReplayLocationButtonEffect);
         ReportButton.onClick.AddListener(ReportButtonEffect);
         CloseButton.onClick.AddListener(CloseButtonEffect);
