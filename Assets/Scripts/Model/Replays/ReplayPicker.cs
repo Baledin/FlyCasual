@@ -13,6 +13,7 @@ public class ReplayPicker : MonoBehaviour
     private Vector2 ScrollPosition;
     private EventSystem MenuEventSystem;
     private bool IsReportNotFound;
+    private string CopyResult = "To add a replay to a bug report, copy it here and paste it on GitHub. Names of the players are removed.";
 
     public static void Show()
     {
@@ -50,9 +51,13 @@ public class ReplayPicker : MonoBehaviour
         if (Replays.Count == 0) GUILayout.Label("No replays are found");
         foreach ((string path, string description) in Replays)
         {
+            GUILayout.BeginHorizontal();
             if (GUILayout.Button($"{Path.GetFileNameWithoutExtension(path)}   {description}")) Play(path);
+            if (GUILayout.Button("Copy for bug report", GUILayout.Width(150))) CopyForReport(path);
+            GUILayout.EndHorizontal();
         }
         GUILayout.EndScrollView();
+        GUILayout.Label(CopyResult);
 
         ReplayController.StartPaused = GUILayout.Toggle(ReplayController.StartPaused, "Start paused");
         if (GUILayout.Button(IsReportNotFound ? "Clipboard has no replay: copy the text of the bug report first" : "Play replay from a copied bug report"))
@@ -62,6 +67,20 @@ public class ReplayPicker : MonoBehaviour
             if (!IsReportNotFound) Play(reportedReplay);
         }
         if (GUILayout.Button("Close")) Destroy(gameObject);
+    }
+
+    private void CopyForReport(string path)
+    {
+        string name = Path.GetFileNameWithoutExtension(path);
+        string replay = ReplayReport.Create(path);
+
+        if (replay == null) CopyResult = $"{name} cannot be read";
+        else if (replay.Length > ErrorReport.MAX_REPLAY_LENGTH) CopyResult = $"{name} is too long for GitHub";
+        else
+        {
+            GUIUtility.systemCopyBuffer = ErrorReport.GetReplayText(replay);
+            CopyResult = $"{name} is copied, paste it on GitHub with Ctrl+V. It shows squads of both players.";
+        }
     }
 
     private void Play(string path)

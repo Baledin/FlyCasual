@@ -20,6 +20,11 @@ public class Console : MonoBehaviour
         set { ConsoleWindow.SetActive(value); }
     }
 
+    /// <summary>
+    /// Player is typing a text, so keys must not control the game
+    /// </summary>
+    public static bool IsKeyboardUsed => IsActive || ErrorReporter.IsFormOpen;
+
     public class LogEntry
     {
         public string Text;
