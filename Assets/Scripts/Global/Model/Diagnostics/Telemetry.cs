@@ -4,6 +4,7 @@ using GameModes;
 using Players;
 using System;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Unity.Services.Analytics;
 using UnityEngine;
 using UnityEngine.CrashReportHandler;
@@ -90,10 +91,10 @@ public static class Telemetry
             Format = Format,
             GameVersion = Global.CurrentVersion,
             OSVersion = SystemInfo.operatingSystem,
-            ErrorType = type == LogType.Exception ? message.Split(':')[0] : type.ToString(),
-            ErrorMessage = Truncate(message, MAX_EVENT_TEXT_LENGTH),
-            ErrorSite = GetErrorSite(stackTrace),
-            ErrorStack = Truncate(stackTrace, MAX_EVENT_TEXT_LENGTH)
+            ErrorType = ToEventText(type == LogType.Exception ? message.Split(':')[0] : type.ToString()),
+            ErrorMessage = ToEventText(message),
+            ErrorSite = ToEventText(GetErrorSite(stackTrace)),
+            ErrorStack = ToEventText(stackTrace)
         });
     }
 
@@ -148,6 +149,16 @@ public static class Telemetry
     private static void SetCrashMetadata(string key, string value)
     {
         CrashReportHandler.SetUserMetadata(key, Truncate(value ?? "None", MAX_METADATA_LENGTH));
+    }
+
+    /// <summary>
+    /// Analytics package (5.1.1) escapes line breaks and other control characters as "\U000A", it is not a valid JSON.
+    /// Server rejects the whole batch of events because of it, and they are not shown even as invalid.
+    /// </summary>
+    public static string ToEventText(string text)
+    {
+        string singleLine = Regex.Replace((text ?? "").Trim(), @"\s*[\r\n]+\s*", " | ");
+        return Truncate(Regex.Replace(singleLine, @"\p{Cc}", " "), MAX_EVENT_TEXT_LENGTH);
     }
 
     public static string Truncate(string text, int maxLength)

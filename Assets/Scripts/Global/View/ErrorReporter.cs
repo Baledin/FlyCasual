@@ -23,6 +23,16 @@ public class ErrorReporter : MonoBehaviour
         OpenReplayLocationButton.onClick.AddListener(OpenReplayLocationButtonEffect);
         ReportButton.onClick.AddListener(ReportButtonEffect);
         CloseButton.onClick.AddListener(CloseButtonEffect);
+
+        // The button is disabled in the scene
+        ReportButton.gameObject.SetActive(true);
+        SetButtonPosition(ReportButton, -150);
+        SetButtonPosition(CloseButton, 150);
+    }
+
+    private static void SetButtonPosition(Button button, float x)
+    {
+        ((RectTransform)button.transform).anchoredPosition = new Vector2(x, 0);
     }
 
     private void OpenReplayLocationButtonEffect()
@@ -39,9 +49,9 @@ public class ErrorReporter : MonoBehaviour
 
     private void ReportButtonEffect()
     {
-        string body = $"Version: {Global.CurrentVersion}\nFormat: {Telemetry.Format}\nOS: {SystemInfo.operatingSystem}\n\n" +
-            "What happened:\n\n\nPlease attach LastReplay.replay and LastReplay.log from the replays folder.\n\n" +
-            $"```\n{Telemetry.Truncate(ErrorText.text, 1500)}\n```";
+        string body = $"What happened:\n\n\n\nVersion: {Global.CurrentVersion}\nFormat: {Telemetry.Format}\nOS: {SystemInfo.operatingSystem}\n\n" +
+            $"```\n{Telemetry.Truncate(ErrorText.text, 1500)}\n```\n\n" +
+            "Optional: attach LastReplay.replay and LastReplay.log from the replays folder, they help to find the cause. They have names and squads of both players.\n";
 
         Application.OpenURL("https://github.com/Baledin/FlyCasual/issues/new?body=" + Uri.EscapeDataString(body));
     }
