@@ -25,7 +25,7 @@ public enum BattleResult
 
 /// <summary>
 /// Everything that is sent to Unity Cloud: analytics events and context for crash reports.
-/// Unity adds "clientVersion" from Player Settings, it can differ from the version of the game, so own parameter is used.
+/// Version of the game is not sent here: Unity adds it to events as "clientVersion", and to crash reports.
 /// </summary>
 public static class Telemetry
 {
@@ -164,7 +164,6 @@ public static class Telemetry
         SharedBattleId = null;
 
         SetCrashMetadata("BattleId", BattleId);
-        SetCrashMetadata("GameVersion", Global.CurrentVersion);
         SetCrashMetadata("Format", Format);
         SetCrashMetadata("Edition", Options.Edition);
         SetCrashMetadata("GameMode", BattleMode);
@@ -175,7 +174,6 @@ public static class Telemetry
             Edition = Editions.Edition.Current.Name,
             GameMode = BattleMode,
             Format = Format,
-            GameVersion = Global.CurrentVersion,
             OSVersion = SystemInfo.operatingSystem
         });
 
@@ -210,8 +208,7 @@ public static class Telemetry
             Player1 = GetPlayerType(PlayerNo.Player1),
             Player2 = GetPlayerType(PlayerNo.Player2),
             GameMode = BattleMode,
-            Format = Format,
-            GameVersion = Global.CurrentVersion
+            Format = Format
         });
     }
 
@@ -225,7 +222,6 @@ public static class Telemetry
             Trigger = Triggers.CurrentTrigger != null ? Triggers.CurrentTrigger.Name : "None",
             Subphase = Phases.CurrentSubPhase != null ? Phases.CurrentSubPhase.GetType().ToString() : "None",
             Format = Format,
-            GameVersion = Global.CurrentVersion,
             OSVersion = SystemInfo.operatingSystem,
             ErrorType = ToEventText(type == LogType.Exception ? message.Split(':')[0] : type.ToString()),
             ErrorMessage = ToEventText(message),

@@ -77,7 +77,6 @@ namespace Analytics
         public string Edition { set { SetParameter("Edition", value); } }
         public string GameMode { set { SetParameter("GameMode", value); } }
         public string Format { set { SetParameter("Format", value); } }
-        public string GameVersion { set { SetParameter("GameVersion", value); } }
         public string OSVersion { set { SetParameter("osVersion", value); } }
 
         public BattleStartedEvent() : base("battleStarted") { }        
@@ -91,7 +90,6 @@ namespace Analytics
         public string Player2 { set { SetParameter("Player2", value); } }
         public string GameMode { set { SetParameter("GameMode", value); } }
         public string Format { set { SetParameter("Format", value); } }
-        public string GameVersion { set { SetParameter("GameVersion", value); } }
 
         public BattleEndedEvent() : base("battleEnded") { }
     }
@@ -104,7 +102,6 @@ namespace Analytics
         public string Trigger { set { SetParameter("Trigger", value); } }
         public string Subphase { set { SetParameter("Subphase", value); } }
         public string Format { set { SetParameter("Format", value); } }
-        public string GameVersion { set { SetParameter("GameVersion", value); } }
         public string OSVersion { set { SetParameter("osVersion", value); } }
         public string ErrorType { set { SetParameter("ErrorType", value); } }
         public string ErrorMessage { set { SetParameter("ErrorMessage", value); } }
