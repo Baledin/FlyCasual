@@ -53,8 +53,9 @@ public class NetworkIdentity : NetworkBehaviour
     }
 
     [ClientRpc]
-    private void RpcBattleIsReady()
+    private void RpcBattleIsReady(string battleId)
     {
+        Telemetry.SharedBattleId = battleId;
         Global.BattleIsReady();
     }
 
@@ -88,7 +89,7 @@ public class NetworkIdentity : NetworkBehaviour
                 new NetworkTask
                 (
                     "Load Battle Scene",
-                    RpcBattleIsReady
+                    () => RpcBattleIsReady(Telemetry.GenerateBattleId())
                 );
             }
             else

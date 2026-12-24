@@ -11,7 +11,11 @@ public class Global : MonoBehaviour
 
     private static bool isAlreadyInitialized;
 
-    public static string CurrentVersion = "v2.5.20261220.02";
+    // For each release:
+    // 1. Change CurrentVersion and CurrentVersionInt. Version in Player Settings is updated automatically by VersionSync.
+    // 2. Build and publish the release.
+    // 3. Only then change LatestVersion and LatestVersionInt in Remote Config (production): it tells players to update.
+    public static string CurrentVersion = "2.5.20261220.02";
     public static int CurrentVersionInt = 102511002;  // literal(10) XwingVersion(25) MajorUpdate#(increments) MinorUpdate#(increments)
     public static int LatestVersionInt = 0;
 
@@ -82,6 +86,8 @@ public class Global : MonoBehaviour
 
     public static void ReturnToMainMenu()
     {
+        Telemetry.BattleEnded(BattleResult.Left);
+
         Phases.EndGame();
         LoadingScreen.Show();
         SceneManager.LoadScene("MainMenu");
@@ -90,6 +96,7 @@ public class Global : MonoBehaviour
 
     public static void ShowAnotherPlayerDisconnected()
     {
+        Telemetry.BattleEnded(BattleResult.OpponentLeft);
         UI.ShowGameResults(Roster.GetOpponent().NickName + " is disconnected");
     }
 
