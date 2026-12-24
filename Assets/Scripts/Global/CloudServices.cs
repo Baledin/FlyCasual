@@ -84,6 +84,13 @@ namespace Analytics
 
     public class BattleEndedEvent : Unity.Services.Analytics.Event
     {
+        public string Result { set { SetParameter("Result", value); } }
+        public string Winner { set { SetParameter("Winner", value); } }
+        public string WinnerType { set { SetParameter("WinnerType", value); } }
+        public string GameMode { set { SetParameter("GameMode", value); } }
+        public string Format { set { SetParameter("Format", value); } }
+        public string GameVersion { set { SetParameter("GameVersion", value); } }
+
         public BattleEndedEvent() : base("battleEnded") { }
     }
 

@@ -3,11 +3,23 @@ using GameCommands;
 using GameModes;
 using Players;
 using System;
+using System.Collections;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Unity.Services.Analytics;
 using UnityEngine;
 using UnityEngine.CrashReportHandler;
+
+/// <summary>
+/// How a battle is ended, names are sent in "battleEnded" event
+/// </summary>
+public enum BattleResult
+{
+    Finished,
+    Left,
+    Restarted,
+    OpponentLeft
+}
 
 /// <summary>
 /// Everything that is sent to Unity Cloud: analytics events and context for crash reports.
@@ -19,17 +31,65 @@ public static class Telemetry
     private const int MAX_EVENT_TEXT_LENGTH = 1000;
     private const int MAX_METADATA_LENGTH = 1000;
 
+    // Time to finish uploading of events before the game is closed
+    private const float EXIT_DELAY = 2f;
+
     private static bool IsBattleInProgress;
+    private static bool IsExitDelayed;
+    private static float LastUploadTime;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
     {
         IsBattleInProgress = false;
+        IsExitDelayed = false;
+        LastUploadTime = float.NegativeInfinity;
 
+        Application.wantsToQuit -= IsReadyToExit;
+        Application.wantsToQuit += IsReadyToExit;
+
+        // The editor doesn't ask before it stops the game.
         // Subscribed before analytics is initialized: the package saves events to disk when the game is closed,
         // so this event is not lost even if there is no time to upload it
-        Application.quitting -= BattleEnded;
-        Application.quitting += BattleEnded;
+        Application.quitting -= BattleLeft;
+        Application.quitting += BattleLeft;
+    }
+
+    private static void BattleLeft()
+    {
+        BattleEnded(BattleResult.Left);
+    }
+
+    /// <summary>
+    /// Exit is delayed only if something was uploaded just now. Second attempt to exit is never delayed.
+    /// </summary>
+    private static bool IsReadyToExit()
+    {
+        if (IsExitDelayed) return true;
+
+        try
+        {
+            BattleLeft();
+
+            float delay = LastUploadTime + EXIT_DELAY - Time.realtimeSinceStartup;
+            if (delay <= 0) return true;
+
+            Global.Instance.StartCoroutine(ExitAfterDelay(delay));
+            IsExitDelayed = true;
+            return false;
+        }
+        catch (Exception e)
+        {
+            // Player must always be able to exit
+            Debug.LogWarning("Exit is not delayed: " + e.Message);
+            return true;
+        }
+    }
+
+    private static IEnumerator ExitAfterDelay(float delay)
+    {
+        yield return new WaitForSecondsRealtime(delay);
+        Application.Quit();
     }
 
     public static string Format
@@ -91,12 +151,24 @@ public static class Telemetry
     /// <summary>
     /// Called when a battle is finished, and when a player leaves or restarts it. Event is sent only once for each battle.
     /// </summary>
-    public static void BattleEnded()
+    /// <param name="winner">Null if it is a draw or the battle is not finished</param>
+    public static void BattleEnded(BattleResult result, GenericPlayer winner = null)
     {
         if (!IsBattleInProgress) return;
         IsBattleInProgress = false;
 
-        Record(() => new BattleEndedEvent());
+        string noWinner = result == BattleResult.Finished ? "Draw" : "None";
+
+        Record(() => new BattleEndedEvent()
+        {
+            Result = result.ToString(),
+            // Names of players must not be sent
+            Winner = winner != null ? winner.PlayerNo.ToString() : noWinner,
+            WinnerType = winner != null ? (winner is GenericAiPlayer ? "AI" : "Human") : noWinner,
+            GameMode = BattleMode,
+            Format = Format,
+            GameVersion = Global.CurrentVersion
+        });
     }
 
     public static void GameError(string message, string stackTrace, LogType type)
@@ -161,6 +233,7 @@ public static class Telemetry
         {
             AnalyticsService.Instance.RecordEvent(createEvent());
             AnalyticsService.Instance.Flush();
+            LastUploadTime = Time.realtimeSinceStartup;
         }
         catch (Exception e)
         {

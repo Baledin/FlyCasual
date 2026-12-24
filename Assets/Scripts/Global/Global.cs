@@ -82,7 +82,7 @@ public class Global : MonoBehaviour
 
     public static void ReturnToMainMenu()
     {
-        Telemetry.BattleEnded();
+        Telemetry.BattleEnded(BattleResult.Left);
 
         Phases.EndGame();
         LoadingScreen.Show();
@@ -92,6 +92,7 @@ public class Global : MonoBehaviour
 
     public static void ShowAnotherPlayerDisconnected()
     {
+        Telemetry.BattleEnded(BattleResult.OpponentLeft);
         UI.ShowGameResults(Roster.GetOpponent().NickName + " is disconnected");
     }
 

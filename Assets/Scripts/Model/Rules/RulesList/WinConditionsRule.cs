@@ -22,6 +22,9 @@ namespace RulesList
 
             if (eliminatedTeam != 0)
             {
+                // Before results are shown: the match is restarted by it during batch testing of AI
+                Telemetry.BattleEnded(BattleResult.Finished, eliminatedTeam < 3 ? Roster.GetPlayer(Roster.AnotherPlayer(eliminatedTeam)) : null);
+
                 if (eliminatedTeam < 3)
                 {
                     if (DebugManager.BatchAiSquadTestingModeActive)
@@ -41,8 +44,6 @@ namespace RulesList
                     UI.AddTestLogEntry("Draw!");
                     UI.ShowGameResults("Draw!");
                 }
-
-                Telemetry.BattleEnded();
 
                 Rules.FinishGame();
             }
