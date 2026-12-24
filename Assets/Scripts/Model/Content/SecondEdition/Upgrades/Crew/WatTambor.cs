@@ -24,6 +24,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "wattambor-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

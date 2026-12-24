@@ -24,6 +24,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "heavytwinlaserturret";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

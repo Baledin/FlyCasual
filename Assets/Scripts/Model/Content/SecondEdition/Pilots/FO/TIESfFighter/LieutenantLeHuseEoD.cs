@@ -41,6 +41,7 @@ namespace Ship.SecondEdition.TIESfFighter
             );
 
             PilotNameCanonical = "lieutenantlehuse-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
 
             MustHaveUpgrades.Add(typeof(Determination));
             MustHaveUpgrades.Add(typeof(ConcussionMissiles));

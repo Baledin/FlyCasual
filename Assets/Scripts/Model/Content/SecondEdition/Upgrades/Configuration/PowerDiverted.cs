@@ -27,6 +27,7 @@ namespace UpgradesList.SecondEdition
             NameCanonical = "powerdiverted-specialoperatives";
             AnotherSide = typeof(PowerDivertedOrdnance);
             ImageUrl = "Upgrades/powerdivertedturrets-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 
@@ -46,6 +47,7 @@ namespace UpgradesList.SecondEdition
             NameCanonical = "powerdiverted-sideb-specialoperatives";
             AnotherSide = typeof(PowerDivertedTurrets);
             ImageUrl = "Upgrades/powerdivertedordnance-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
             IsHidden = true;
             IsSecondSide = true;
         }

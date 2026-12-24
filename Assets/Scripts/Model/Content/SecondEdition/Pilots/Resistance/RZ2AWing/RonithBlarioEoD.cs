@@ -39,6 +39,7 @@ namespace Ship.SecondEdition.RZ2AWing
             MustHaveUpgrades.Add(typeof(Heroic));
 
             PilotNameCanonical = "ronithblario-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

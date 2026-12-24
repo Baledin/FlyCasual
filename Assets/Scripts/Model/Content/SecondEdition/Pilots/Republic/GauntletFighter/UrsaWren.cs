@@ -41,6 +41,7 @@ namespace Ship.SecondEdition.GauntletFighter
             );
 
             PilotNameCanonical = "ursawren-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

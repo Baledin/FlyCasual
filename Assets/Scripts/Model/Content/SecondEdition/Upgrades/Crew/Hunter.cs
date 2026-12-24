@@ -25,6 +25,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "hunter-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

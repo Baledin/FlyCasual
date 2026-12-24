@@ -46,6 +46,7 @@ namespace Ship.SecondEdition.T70XWing
             MustHaveUpgrades.Add(typeof(BlackOneEoD));
 
             PilotNameCanonical = "poedameron-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

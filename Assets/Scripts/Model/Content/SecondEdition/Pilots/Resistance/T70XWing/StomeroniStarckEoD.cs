@@ -40,6 +40,7 @@ namespace Ship.SecondEdition.T70XWing
             MustHaveUpgrades.Add(typeof(R5X3XWA));
 
             PilotNameCanonical = "stomeronistarck-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

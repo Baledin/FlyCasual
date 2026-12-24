@@ -11,6 +11,7 @@ using UnityEngine;
 public interface IImageHolder
 {
     string ImageUrl { get; set; }
+    CardImageFormat ImageFormat { get; set; }
 }
 
 public static class ImageManager

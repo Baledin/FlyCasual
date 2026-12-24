@@ -40,6 +40,7 @@ namespace Ship.SecondEdition.FangFighter
             MustHaveUpgrades.Add(typeof(AdaptablePowerSystems));
 
             PilotNameCanonical = "fennrau-armedanddangerous";
+            ImageFormat = CardImageFormat.XWA;
 
             ShipInfo.Hull++;
         }

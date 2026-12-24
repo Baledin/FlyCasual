@@ -48,6 +48,7 @@ namespace Ship.SecondEdition.Mg100StarFortress
 
             ModelInfo.SkinName = "Cobalt";
             PilotNameCanonical = "finchdallow-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

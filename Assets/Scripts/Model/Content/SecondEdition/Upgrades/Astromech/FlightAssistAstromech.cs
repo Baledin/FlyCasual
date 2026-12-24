@@ -27,6 +27,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "flightassistastromech-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

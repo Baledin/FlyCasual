@@ -41,6 +41,7 @@ namespace Ship.SecondEdition.RZ2AWing
             MustHaveUpgrades.Add(typeof(PrecisionHoloTargeter));
 
             PilotNameCanonical = "zizitlo-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

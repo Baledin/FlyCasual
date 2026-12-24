@@ -35,6 +35,7 @@ namespace Ship.SecondEdition.ResistanceRacer
             );
 
             PilotNameCanonical = "freyafenris-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

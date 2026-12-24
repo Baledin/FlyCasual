@@ -33,6 +33,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
             );
 
             PilotNameCanonical = "iotasquadronpilot-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

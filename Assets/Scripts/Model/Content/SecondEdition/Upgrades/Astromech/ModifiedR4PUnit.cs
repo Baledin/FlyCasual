@@ -23,6 +23,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "modifiedr4punit-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 

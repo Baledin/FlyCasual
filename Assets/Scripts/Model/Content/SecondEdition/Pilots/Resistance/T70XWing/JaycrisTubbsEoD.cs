@@ -36,6 +36,7 @@ namespace Ship.SecondEdition.T70XWing
             MustHaveUpgrades.Add(typeof(R0Astromech));
 
             PilotNameCanonical = "jaycristubbs-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

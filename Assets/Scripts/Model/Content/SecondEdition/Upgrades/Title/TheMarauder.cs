@@ -26,6 +26,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "marauder-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

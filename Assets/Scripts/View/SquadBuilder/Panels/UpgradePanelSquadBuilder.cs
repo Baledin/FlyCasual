@@ -17,6 +17,7 @@ public class UpgradePanelSquadBuilder : MonoBehaviour {
     private UpgradeSlot Slot;
     private Action<UpgradeSlot, GenericUpgrade> OnClick;
     private const string TEXTURENAME = "UPGRADEPANEL_";
+    private const string TEXTURENAME_COMPACT_XWA = "UPGRADEPANEL_COMPACT_XWA_";
     private string textureCacheKey;
     private bool ShowFromModInfo;
     private bool Compact;
@@ -52,7 +53,7 @@ public class UpgradePanelSquadBuilder : MonoBehaviour {
         }
         else
         {
-            textureCacheKey = TEXTURENAME + Upgrade.ImageUrl;
+            textureCacheKey = (IsCompactXwa() ? TEXTURENAME_COMPACT_XWA : TEXTURENAME) + Upgrade.ImageUrl;
             LoadTooltipImage(gameObject, Upgrade.ImageUrl);
             if (ShowFromModInfo) SetFromModeName();
 
@@ -71,6 +72,11 @@ public class UpgradePanelSquadBuilder : MonoBehaviour {
                 SetOnClickHandler();
             }
         }
+    }
+
+    private bool IsCompactXwa()
+    {
+        return Compact && Upgrade.ImageFormat == CardImageFormat.XWA;
     }
 
     private bool IsSlotImage()
@@ -112,30 +118,24 @@ public class UpgradePanelSquadBuilder : MonoBehaviour {
 
     private void SetObjectSprite(GameObject targetObject, Texture2D newTexture, bool textureIsScaled)
     {
-        if (!textureIsScaled) TextureScale.Bilinear(newTexture, (int)Edition.Current.UpgradeCardSize.x, (int)Edition.Current.UpgradeCardSize.y);
+        if (!textureIsScaled)
+        {
+            if (IsCompactXwa())
+            {
+                Texture2D source = newTexture;
+                newTexture = CardImageCrops.CreateCompactXwa(source, Upgrade, Edition.Current.UpgradeCardCompactSize);
+                Destroy(source);
+            }
+            else
+            {
+                TextureScale.Bilinear(newTexture, (int)Edition.Current.UpgradeCardSize.x, (int)Edition.Current.UpgradeCardSize.y);
+            }
+        }
         if (!TextureCache.Cache.ContainsKey(textureCacheKey)) TextureCache.Cache.Add(textureCacheKey, newTexture);
-        Sprite newSprite;
-        if (!Compact)
-        {
-            newSprite = Sprite.Create(
-                newTexture,
-                new Rect(0, 0, newTexture.width, newTexture.height),
-                Vector2.zero
-            );
-        }
-        else
-        {
-            newSprite = Sprite.Create(
-                newTexture,
-                new Rect(
-                    (!Upgrade.UpgradeInfo.HasType(UpgradeType.Configuration)) ? Edition.Current.UpgradeCardCompactOffset.x : Edition.Current.UpgradeCardCompactOffset.x - 155,
-                    Edition.Current.UpgradeCardCompactOffset.y,
-                    Edition.Current.UpgradeCardCompactSize.x,
-                    Edition.Current.UpgradeCardCompactSize.y
-                ),
-                Vector2.zero
-            );
-        }
+
+        // Compact texture of XWA card is already assembled for this panel
+        Rect crop = (Compact && !IsCompactXwa()) ? CardImageCrops.GetCompact(Upgrade) : new Rect(0, 0, 1, 1);
+        Sprite newSprite = CardImageCrops.CreateSprite(newTexture, crop);
 
         Image image = targetObject.transform.GetComponent<Image>();
         image.sprite = newSprite;

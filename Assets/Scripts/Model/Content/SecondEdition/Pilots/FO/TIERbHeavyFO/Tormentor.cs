@@ -42,6 +42,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
             );
 
             PilotNameCanonical = "tormentor-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

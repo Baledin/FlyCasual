@@ -38,6 +38,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
             );
 
             PilotNameCanonical = "screech-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

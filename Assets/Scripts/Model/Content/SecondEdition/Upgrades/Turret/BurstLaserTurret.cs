@@ -32,6 +32,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "burstlaserturret-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

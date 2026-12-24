@@ -28,6 +28,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "echo-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

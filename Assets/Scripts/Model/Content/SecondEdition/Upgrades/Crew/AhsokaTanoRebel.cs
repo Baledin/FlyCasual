@@ -24,6 +24,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "ahsokatano-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

@@ -43,6 +43,7 @@ namespace Ship.SecondEdition.TIERbHeavyFO
             );
 
             PilotNameCanonical = "disruptor-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

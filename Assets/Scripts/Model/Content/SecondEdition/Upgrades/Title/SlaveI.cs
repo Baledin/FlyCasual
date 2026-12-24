@@ -39,6 +39,7 @@ namespace UpgradesList.SecondEdition
             UpgradeInfo.Cost = 10;
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
             ImageUrl = "Upgrades/slavei-xwa";
+            ImageFormat = CardImageFormat.XWA;
 
             UpgradeInfo.Restrictions.Restrictions.Clear();
             UpgradeInfo.Restrictions.AddRestriction(new ShipRestriction(typeof(FiresprayClassPatrolCraft)));

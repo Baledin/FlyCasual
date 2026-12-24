@@ -58,20 +58,20 @@ public static class Tooltips {
                 if (texture != null)
                 {
                     if (!TextureCache.Cache.ContainsKey(url)) TextureCache.Cache.Add(url, texture);
-                    SetTooltipTexture(texture);
+                    SetTooltipTexture(texture, url);
                 }
             }, url));
         }
         else
         {
-            SetTooltipTexture(TextureCache.Cache[url]);
+            SetTooltipTexture(TextureCache.Cache[url], url);
         }
     }
 
-    private static void SetTooltipTexture(Texture2D newTexture)
+    private static void SetTooltipTexture(Texture2D newTexture, string url)
     {
         Sprite sprite = Sprite.Create(newTexture, new Rect(0, 0, newTexture.width, newTexture.height), Vector2.zero, 100, 0, SpriteMeshType.Tight, Vector4.zero);
-        string panelName = GetNameOfImagePanelBySize(sprite);
+        string panelName = GetNameOfImagePanel(url);
         ImagePanel = TooltipsPanel.Find(panelName);
         ImagePanel.GetComponent<Image>().sprite = sprite;
         PrepareImagePanel();
@@ -92,8 +92,9 @@ public static class Tooltips {
     {
         float targetHeight = Screen.height * 0.9f;
         float targetWidth = Screen.width * 0.9f;
-        float width = ImagePanel.GetComponent<Image>().sprite.rect.width;
-        float height = ImagePanel.GetComponent<Image>().sprite.rect.height;
+        Vector2 panelSize = ImagePanel.GetComponent<RectTransform>().sizeDelta;
+        float width = panelSize.x;
+        float height = panelSize.y;
         float scaleX = 1, scaleY = 1, scale = 1;
         if (height > targetHeight)
         {
@@ -207,32 +208,14 @@ public static class Tooltips {
         entry.callback.AddListener((data) => StartTooltip(sender, tooltipUrl));
     }
 
-    private static string GetNameOfImagePanelBySize(Sprite sprite)
+    // Depends only on the type of the card, sizes of the images are not consistent
+    private static string GetNameOfImagePanel(string url)
     {
-        if (sprite.rect.height > 800 && sprite.rect.width > 1000)
-        {
-            return "ImagePilotStandardLayout";
-        }
-        if (sprite.rect.height > 290 && sprite.rect.width < 210)
-        {
-            return "ImageUpgradeFE";
-        }
-        else if (sprite.rect.height == 612 && sprite.rect.width == 432)
-        {
-            return "DamageCardSE";
-        }
-        else if (sprite.rect.height > sprite.rect.width)
-        {
-            return "ImagePilot";
-        }
-        else if (sprite.rect.width > sprite.rect.height)
-        {
-            return "ImageUpgradeSE";
-        }
-        else
-        {
-            return "ImagePilot";
-        }
+        if (StandardLayoutImages.Contains(url)) return "ImagePilotStandardLayout";
+        if (url.StartsWith("Upgrades/")) return "ImageUpgradeSE";
+        if (url.StartsWith("DamageCards/")) return "DamageCardSE";
+
+        return "ImagePilot"; // Pilots, conditions and remotes
     }
 
 }

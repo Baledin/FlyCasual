@@ -31,6 +31,7 @@ namespace Ship.SecondEdition.ResistanceTransport
             );
 
             PilotNameCanonical = "pammichnerrogoode-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
 
             ShipAbilities.Add(new LeaveNoOneBehind());
 

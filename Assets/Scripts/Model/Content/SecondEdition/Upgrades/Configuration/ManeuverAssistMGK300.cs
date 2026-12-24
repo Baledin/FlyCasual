@@ -35,6 +35,7 @@ namespace UpgradesList.SecondEdition
         {
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
             ImageUrl = "Upgrades/maneuverassistmgk300-xwa";
+            ImageFormat = CardImageFormat.XWA;
 
             UpgradeInfo.Restrictions.Restrictions.Clear();
             UpgradeInfo.Restrictions.AddRestriction(new ShipRestriction(

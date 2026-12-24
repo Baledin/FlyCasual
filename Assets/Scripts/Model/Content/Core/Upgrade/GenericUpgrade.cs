@@ -95,6 +95,8 @@ namespace Upgrade
             }
         }
 
+        public CardImageFormat ImageFormat { get; set; } = CardImageFormat.Original;
+
         public bool IsSecondSide;
 
         public AvatarInfo Avatar;

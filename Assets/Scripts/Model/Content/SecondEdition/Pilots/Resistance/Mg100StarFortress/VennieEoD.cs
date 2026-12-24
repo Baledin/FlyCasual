@@ -46,6 +46,7 @@ namespace Ship.SecondEdition.Mg100StarFortress
 
             ModelInfo.SkinName = "Crimson";
             PilotNameCanonical = "vennie-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

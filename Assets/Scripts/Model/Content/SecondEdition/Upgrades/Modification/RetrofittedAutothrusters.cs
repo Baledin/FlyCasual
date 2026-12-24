@@ -24,6 +24,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "retrofittedautothrusters-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

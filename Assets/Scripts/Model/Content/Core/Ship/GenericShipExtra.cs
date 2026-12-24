@@ -63,13 +63,19 @@ namespace Ship
         {
             get
             {
-                return imageUrl ?? ImageUrls.GetImageUrl(this);
+                string result = imageUrl ?? ImageUrls.GetImageUrl(this);
+                if (IsStandardLayout) StandardLayoutImages.Remember(result); // Tooltips know only the path of the image
+                return result;
             }
             set
             {
                 imageUrl = value;
             }
         }
+
+        public CardImageFormat ImageFormat { get; set; } = CardImageFormat.Original;
+
+        public bool IsStandardLayout => PilotInfo is PilotCardInfo25 { IsStandardLayout: true };
 
         public string ShipImageUrl { get; protected set; }
 

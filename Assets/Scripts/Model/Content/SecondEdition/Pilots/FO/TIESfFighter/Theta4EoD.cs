@@ -39,6 +39,7 @@ namespace Ship.SecondEdition.TIESfFighter
             );
 
             PilotNameCanonical = "theta4-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
 
             MustHaveUpgrades.Add(typeof(Determination));
             MustHaveUpgrades.Add(typeof(BarrageRockets));

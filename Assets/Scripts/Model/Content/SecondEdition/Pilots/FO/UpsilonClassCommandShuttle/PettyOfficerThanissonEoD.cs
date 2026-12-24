@@ -37,6 +37,7 @@ namespace Ship.SecondEdition.UpsilonClassCommandShuttle
             );
 
             PilotNameCanonical = "pettyofficerthanisson-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
 
             MustHaveUpgrades.Add(typeof(GeneralHuxEoD));
             MustHaveUpgrades.Add(typeof(AdvancedSensors));

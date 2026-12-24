@@ -40,6 +40,7 @@ namespace Ship.SecondEdition.OmicronClassAttackShuttle
             );
 
             PilotNameCanonical = "hunter-specialoperatives-galacticrepublic";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

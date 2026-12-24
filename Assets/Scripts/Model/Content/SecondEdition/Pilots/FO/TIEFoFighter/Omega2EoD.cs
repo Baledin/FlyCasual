@@ -37,6 +37,7 @@ namespace Ship.SecondEdition.TIEFoFighter
             );
 
             PilotNameCanonical = "omega2-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
 
             ShipAbilities.Add(new Merciless());
 

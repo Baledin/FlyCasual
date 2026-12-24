@@ -30,6 +30,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "wrecker-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

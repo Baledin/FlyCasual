@@ -40,6 +40,7 @@ namespace Ship.SecondEdition.DroidTriFighter
             );
 
             PilotNameCanonical = "disl9b2-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

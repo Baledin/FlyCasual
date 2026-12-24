@@ -21,6 +21,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "targetingrelay-legendsandrelics";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

@@ -40,6 +40,7 @@ namespace Ship.SecondEdition.T70XWing
             MustHaveUpgrades.Add(typeof(RepulsorliftEngines));
 
             PilotNameCanonical = "caithrenalli-evacuationofdqar";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

@@ -22,6 +22,7 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "lapizcutter-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }

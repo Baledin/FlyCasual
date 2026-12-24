@@ -33,6 +33,7 @@ namespace Ship.SecondEdition.SheathipedeIClassShuttle
             );
 
             PilotNameCanonical = "nuvovindi-specialoperatives";
+            ImageFormat = CardImageFormat.XWA;
         }
     }
 }
