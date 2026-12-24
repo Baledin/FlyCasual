@@ -184,22 +184,6 @@ public static class ReplaysManager
         return filePath;
     }
 
-    public static string GetDescription(string filePath)
-    {
-        try
-        {
-            JSONObject json = new JSONObject(File.ReadLines(filePath).First());
-            if (!json.HasField("header")) return "";
-
-            JSONObject header = json["header"];
-            return $"{header["version"].str}, {header["format"].str}, {header["os"].str}";
-        }
-        catch (Exception)
-        {
-            return "(cannot be read)";
-        }
-    }
-
     public static void RecordCommand(GameCommand command)
     {
         if (ShouldBeRecorded(command))

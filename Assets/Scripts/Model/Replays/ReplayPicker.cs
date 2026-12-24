@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,7 +8,15 @@ using UnityEngine.EventSystems;
 /// </summary>
 public class ReplayPicker : MonoBehaviour
 {
-    private List<(string Path, string Description)> Replays;
+    private const int WIDTH = 800;
+    private const int HEIGHT = 680;
+    private const int REPLAY_HEIGHT = 40;
+    private const int DETAILS_HEIGHT = 150;
+
+    private List<ReplayInfo> Replays;
+    private GUIStyle ReplayStyle;
+    private GUIStyle DetailsStyle;
+    private string Details = "";
     private Vector2 ScrollPosition;
     private EventSystem MenuEventSystem;
     private bool IsReportNotFound;
@@ -22,7 +29,7 @@ public class ReplayPicker : MonoBehaviour
 
     private void Awake()
     {
-        Replays = ReplaysManager.GetReplayFiles().Select(n => (n, ReplaysManager.GetDescription(n))).ToList();
+        Replays = ReplaysManager.GetReplayFiles().Select(n => new ReplayInfo(n)).ToList();
 
         // Don't press the buttons of the menu under the window
         MenuEventSystem = EventSystem.current;
@@ -39,8 +46,11 @@ public class ReplayPicker : MonoBehaviour
         float scale = Mathf.Max(1, Screen.height / 1080f);
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
 
-        Rect window = new Rect((Screen.width / scale - 700) / 2, (Screen.height / scale - 500) / 2, 700, 500);
-        GUILayout.Window(GetInstanceID(), window, DrawWindow, "Replays");
+        ReplayStyle ??= new GUIStyle(GUI.skin.button) { alignment = TextAnchor.MiddleLeft, clipping = TextClipping.Clip };
+        DetailsStyle ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.UpperLeft, wordWrap = true, normal = { textColor = Color.white } };
+
+        Rect window = new Rect((Screen.width / scale - WIDTH) / 2, (Screen.height / scale - HEIGHT) / 2, WIDTH, HEIGHT);
+        ReplayWindow.Draw(GetInstanceID(), window, DrawWindow, "Replays");
     }
 
     private void DrawWindow(int id)
@@ -49,14 +59,18 @@ public class ReplayPicker : MonoBehaviour
 
         ScrollPosition = GUILayout.BeginScrollView(ScrollPosition);
         if (Replays.Count == 0) GUILayout.Label("No replays are found");
-        foreach ((string path, string description) in Replays)
+        foreach (ReplayInfo replay in Replays)
         {
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button($"{Path.GetFileNameWithoutExtension(path)}   {description}")) Play(path);
-            if (GUILayout.Button("Copy for bug report", GUILayout.Width(150))) CopyForReport(path);
+            if (GUILayout.Button(new GUIContent(replay.Summary, replay.Details), ReplayStyle, GUILayout.Width(WIDTH - 200), GUILayout.Height(REPLAY_HEIGHT))) Play(replay.Path);
+            if (GUILayout.Button("Copy for bug report", GUILayout.Height(REPLAY_HEIGHT))) CopyForReport(replay);
             GUILayout.EndHorizontal();
         }
         GUILayout.EndScrollView();
+
+        // Tooltip is known only when the window is drawn
+        if (Event.current.type == EventType.Repaint) Details = GUI.tooltip;
+        GUILayout.Label(Details == "" ? "Point at a replay to see its squads" : Details, DetailsStyle, GUILayout.ExpandWidth(true), GUILayout.Height(DETAILS_HEIGHT));
         GUILayout.Label(CopyResult);
 
         ReplayController.StartPaused = GUILayout.Toggle(ReplayController.StartPaused, "Start paused");
@@ -69,10 +83,10 @@ public class ReplayPicker : MonoBehaviour
         if (GUILayout.Button("Close")) Destroy(gameObject);
     }
 
-    private void CopyForReport(string path)
+    private void CopyForReport(ReplayInfo info)
     {
-        string name = Path.GetFileNameWithoutExtension(path);
-        string replay = ReplayReport.Create(path);
+        string name = info.Name;
+        string replay = ReplayReport.Create(info.Path);
 
         if (replay == null) CopyResult = $"{name} cannot be read";
         else if (replay.Length > ErrorReport.MAX_REPLAY_LENGTH) CopyResult = $"{name} is too long for GitHub";

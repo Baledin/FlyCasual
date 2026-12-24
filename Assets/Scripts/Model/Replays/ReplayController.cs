@@ -126,7 +126,7 @@ public class ReplayController : MonoBehaviour
     {
         float scale = Mathf.Max(1, Screen.height / 1080f);
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
-        WindowRect = GUILayout.Window(GetInstanceID(), WindowRect, DrawWindow, "Replay");
+        WindowRect = ReplayWindow.Draw(GetInstanceID(), WindowRect, DrawWindow, "Replay");
     }
 
     private void DrawWindow(int id)
