@@ -36,7 +36,12 @@ public static class Telemetry
 
     private const string NO_BATTLE = "None";
 
-    // Random, connects events of the same battle. Each player of a network game has a different one.
+    /// <summary>
+    /// Id of the next battle that is received from the host of a network game, both players have the same one
+    /// </summary>
+    public static string SharedBattleId { private get; set; }
+
+    // Random, connects events of the same battle
     private static string BattleId = NO_BATTLE;
     private static bool IsBattleInProgress;
     private static bool IsExitDelayed;
@@ -46,6 +51,7 @@ public static class Telemetry
     private static void Initialize()
     {
         BattleId = NO_BATTLE;
+        SharedBattleId = null;
         IsBattleInProgress = false;
         IsExitDelayed = false;
         LastUploadTime = float.NegativeInfinity;
@@ -134,9 +140,15 @@ public static class Telemetry
         }
     }
 
+    public static string GenerateBattleId()
+    {
+        return Guid.NewGuid().ToString("N");
+    }
+
     public static void BattleStarted()
     {
-        BattleId = Guid.NewGuid().ToString("N");
+        BattleId = SharedBattleId ?? GenerateBattleId();
+        SharedBattleId = null;
 
         SetCrashMetadata("BattleId", BattleId);
         SetCrashMetadata("GameVersion", Global.CurrentVersion);
