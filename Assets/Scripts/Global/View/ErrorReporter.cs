@@ -21,7 +21,9 @@ public class ErrorReporter : MonoBehaviour
 
     public void Awake()
     {
-        Instance = this;
+        // Main menu creates another GlobalUI each time it is opened, and that copy is destroyed when a battle is loaded.
+        // Only the first one is always present.
+        if (Instance == null) Instance = this;
 
         OpenReplayLocationButton.onClick.AddListener(OpenReplayLocationButtonEffect);
         ReportButton.onClick.AddListener(ReportButtonEffect);
