@@ -164,11 +164,11 @@ PlayerSettings:
     Standalone: com.Baledin.Fly-Casual
   buildNumber:
     Bratwurst: 0
-    Standalone: 2.5.20260816.01
+    Standalone: 2.5.20261220.02
     iPhone: 0
     tvOS: 0
   overrideDefaultApplicationIdentifier: 0
-  AndroidBundleVersionCode: 1
+  AndroidBundleVersionCode: 102511002
   AndroidMinSdkVersion: 30
   AndroidTargetSdkVersion: 0
   AndroidPreferredInstallLocation: 1
