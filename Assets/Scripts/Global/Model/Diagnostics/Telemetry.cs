@@ -208,8 +208,8 @@ public static class Telemetry
             Result = result.ToString(),
             // Names of players must not be sent
             Winner = winner?.PlayerNo.ToString() ?? (result == BattleResult.Finished ? "Draw" : "None"),
-            Player1Type = GetPlayerType(PlayerNo.Player1),
-            Player2Type = GetPlayerType(PlayerNo.Player2),
+            Player1 = GetPlayerType(PlayerNo.Player1),
+            Player2 = GetPlayerType(PlayerNo.Player2),
             GameMode = BattleMode,
             Format = Format,
             GameVersion = Global.CurrentVersion

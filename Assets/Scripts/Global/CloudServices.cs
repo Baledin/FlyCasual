@@ -88,8 +88,8 @@ namespace Analytics
         public string BattleId { set { SetParameter("BattleId", value); } }
         public string Result { set { SetParameter("Result", value); } }
         public string Winner { set { SetParameter("Winner", value); } }
-        public string Player1Type { set { SetParameter("Player1Type", value); } }
-        public string Player2Type { set { SetParameter("Player2Type", value); } }
+        public string Player1 { set { SetParameter("Player1", value); } }
+        public string Player2 { set { SetParameter("Player2", value); } }
         public string GameMode { set { SetParameter("GameMode", value); } }
         public string Format { set { SetParameter("Format", value); } }
         public string GameVersion { set { SetParameter("GameVersion", value); } }
