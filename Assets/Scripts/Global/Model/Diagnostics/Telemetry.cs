@@ -130,7 +130,7 @@ public static class Telemetry
         {
             if (GameMode.CurrentGameMode is NetworkGame) return "Network";
 
-            int aiPlayers = Global.SquadBuilder.SquadLists.Squads.Values.Count(n => typeof(GenericAiPlayer).IsAssignableFrom(n.PlayerType));
+            int aiPlayers = Global.SquadBuilder.SquadLists.Squads.Values.Count(n => IsAi(n.PlayerType));
             return aiPlayers switch
             {
                 0 => "HotSeat",
@@ -138,6 +138,17 @@ public static class Telemetry
                 _ => "AIvsAI"
             };
         }
+    }
+
+    private static bool IsAi(Type playerType)
+    {
+        return typeof(GenericAiPlayer).IsAssignableFrom(playerType);
+    }
+
+    // Opponent in a network game is a human too
+    private static string GetPlayerType(PlayerNo playerNo)
+    {
+        return IsAi(Global.SquadBuilder.SquadLists[playerNo].PlayerType) ? "AI" : "Human";
     }
 
     public static string GenerateBattleId()
@@ -191,15 +202,14 @@ public static class Telemetry
 
     private static void RecordBattleEnded(BattleResult result, GenericPlayer winner)
     {
-        string noWinner = result == BattleResult.Finished ? "Draw" : "None";
-
         Record(() => new BattleEndedEvent()
         {
             BattleId = BattleId,
             Result = result.ToString(),
             // Names of players must not be sent
-            Winner = winner != null ? winner.PlayerNo.ToString() : noWinner,
-            WinnerType = winner != null ? (winner is GenericAiPlayer ? "AI" : "Human") : noWinner,
+            Winner = winner?.PlayerNo.ToString() ?? (result == BattleResult.Finished ? "Draw" : "None"),
+            Player1Type = GetPlayerType(PlayerNo.Player1),
+            Player2Type = GetPlayerType(PlayerNo.Player2),
             GameMode = BattleMode,
             Format = Format,
             GameVersion = Global.CurrentVersion
