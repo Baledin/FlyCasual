@@ -375,6 +375,8 @@ public class UI : MonoBehaviour {
 
     public static void RestartMatchStatic()
     {
+        Telemetry.BattleEnded();
+
         Rules.FinishGame();
         if (ReplaysManager.Mode == ReplaysMode.Write)
         {

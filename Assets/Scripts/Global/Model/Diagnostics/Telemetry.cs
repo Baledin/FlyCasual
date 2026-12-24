@@ -19,6 +19,19 @@ public static class Telemetry
     private const int MAX_EVENT_TEXT_LENGTH = 1000;
     private const int MAX_METADATA_LENGTH = 1000;
 
+    private static bool IsBattleInProgress;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void Initialize()
+    {
+        IsBattleInProgress = false;
+
+        // Subscribed before analytics is initialized: the package saves events to disk when the game is closed,
+        // so this event is not lost even if there is no time to upload it
+        Application.quitting -= BattleEnded;
+        Application.quitting += BattleEnded;
+    }
+
     public static string Format
     {
         get
@@ -71,10 +84,18 @@ public static class Telemetry
             GameVersion = Global.CurrentVersion,
             OSVersion = SystemInfo.operatingSystem
         });
+
+        IsBattleInProgress = ReplaysManager.Mode == ReplaysMode.Write;
     }
 
+    /// <summary>
+    /// Called when a battle is finished, and when a player leaves or restarts it. Event is sent only once for each battle.
+    /// </summary>
     public static void BattleEnded()
     {
+        if (!IsBattleInProgress) return;
+        IsBattleInProgress = false;
+
         Record(() => new BattleEndedEvent());
     }
 

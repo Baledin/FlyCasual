@@ -82,6 +82,8 @@ public class Global : MonoBehaviour
 
     public static void ReturnToMainMenu()
     {
+        Telemetry.BattleEnded();
+
         Phases.EndGame();
         LoadingScreen.Show();
         SceneManager.LoadScene("MainMenu");
