@@ -73,6 +73,7 @@ namespace Analytics
 {
     public class BattleStartedEvent : Unity.Services.Analytics.Event
     {
+        public string BattleId { set { SetParameter("BattleId", value); } }
         public string Edition { set { SetParameter("Edition", value); } }
         public string GameMode { set { SetParameter("GameMode", value); } }
         public string Format { set { SetParameter("Format", value); } }
@@ -84,6 +85,7 @@ namespace Analytics
 
     public class BattleEndedEvent : Unity.Services.Analytics.Event
     {
+        public string BattleId { set { SetParameter("BattleId", value); } }
         public string Result { set { SetParameter("Result", value); } }
         public string Winner { set { SetParameter("Winner", value); } }
         public string WinnerType { set { SetParameter("WinnerType", value); } }
@@ -96,6 +98,7 @@ namespace Analytics
 
     public class GameErrorEvent : Unity.Services.Analytics.Event
     {
+        public string BattleId { set { SetParameter("BattleId", value); } }
         public string Scene { set { SetParameter("Scene", value); } }
         public string Pilot { set { SetParameter("Pilot", value); } }
         public string Trigger { set { SetParameter("Trigger", value); } }

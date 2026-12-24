@@ -34,6 +34,10 @@ public static class Telemetry
     // Time to finish uploading of events before the game is closed
     private const float EXIT_DELAY = 2f;
 
+    private const string NO_BATTLE = "None";
+
+    // Random, connects events of the same battle. Each player of a network game has a different one.
+    private static string BattleId = NO_BATTLE;
     private static bool IsBattleInProgress;
     private static bool IsExitDelayed;
     private static float LastUploadTime;
@@ -41,6 +45,7 @@ public static class Telemetry
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
     {
+        BattleId = NO_BATTLE;
         IsBattleInProgress = false;
         IsExitDelayed = false;
         LastUploadTime = float.NegativeInfinity;
@@ -131,6 +136,9 @@ public static class Telemetry
 
     public static void BattleStarted()
     {
+        BattleId = Guid.NewGuid().ToString("N");
+
+        SetCrashMetadata("BattleId", BattleId);
         SetCrashMetadata("GameVersion", Global.CurrentVersion);
         SetCrashMetadata("Format", Format);
         SetCrashMetadata("Edition", Options.Edition);
@@ -138,6 +146,7 @@ public static class Telemetry
 
         Record(() => new BattleStartedEvent()
         {
+            BattleId = BattleId,
             Edition = Editions.Edition.Current.Name,
             GameMode = BattleMode,
             Format = Format,
@@ -154,13 +163,27 @@ public static class Telemetry
     /// <param name="winner">Null if it is a draw or the battle is not finished</param>
     public static void BattleEnded(BattleResult result, GenericPlayer winner = null)
     {
-        if (!IsBattleInProgress) return;
-        IsBattleInProgress = false;
+        if (IsBattleInProgress)
+        {
+            IsBattleInProgress = false;
+            RecordBattleEnded(result, winner);
+        }
 
+        // Errors on the screen of results still belong to the battle, but later errors don't
+        if (result == BattleResult.Left || result == BattleResult.Restarted)
+        {
+            BattleId = NO_BATTLE;
+            SetCrashMetadata("BattleId", BattleId);
+        }
+    }
+
+    private static void RecordBattleEnded(BattleResult result, GenericPlayer winner)
+    {
         string noWinner = result == BattleResult.Finished ? "Draw" : "None";
 
         Record(() => new BattleEndedEvent()
         {
+            BattleId = BattleId,
             Result = result.ToString(),
             // Names of players must not be sent
             Winner = winner != null ? winner.PlayerNo.ToString() : noWinner,
@@ -175,6 +198,7 @@ public static class Telemetry
     {
         Record(() => new GameErrorEvent()
         {
+            BattleId = BattleId,
             Scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
             Pilot = Selection.ThisShip != null ? Selection.ThisShip.PilotInfo.PilotName : "None",
             Trigger = Triggers.CurrentTrigger != null ? Triggers.CurrentTrigger.Name : "None",
