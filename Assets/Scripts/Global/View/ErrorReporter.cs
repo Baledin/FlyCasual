@@ -1,10 +1,16 @@
-﻿using System;
+﻿using GameModes;
+using System;
 using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class ErrorReporter : MonoBehaviour
 {
+    private const string ISSUE_URL = "https://github.com/Baledin/FlyCasual/issues/new";
+    private const int MAX_TITLE_LENGTH = 100;
+    // GitHub fails to open too long links if the player is not signed in
+    private const int MAX_ERROR_LENGTH = 1500;
+
     public static ErrorReporter Instance;
     public GameObject ErrorReportPanel;
     public Text ErrorText;
@@ -46,11 +52,28 @@ public class ErrorReporter : MonoBehaviour
 
     private void ReportButtonEffect()
     {
-        string body = $"What happened:\n\n\n\nVersion: {Global.CurrentVersion}\nFormat: {Telemetry.Format}\nOS: {SystemInfo.operatingSystem}\n\n" +
-            $"```\n{Telemetry.Truncate(ErrorText.text, 1500)}\n```\n\n" +
-            "Optional: attach LastReplay.replay from the replays folder, it helps to find the cause. It has names and squads of both players.\n";
+        string error = ErrorText.text.Trim();
+        string title = Telemetry.Truncate(error.Split('\n')[0].Trim(), MAX_TITLE_LENGTH);
 
-        Application.OpenURL("https://github.com/Baledin/FlyCasual/issues/new?body=" + Uri.EscapeDataString(body));
+        Application.OpenURL($"{ISSUE_URL}?title={Uri.EscapeDataString(title)}&body={Uri.EscapeDataString(GetReportText(error))}");
+    }
+
+    /// <summary>
+    /// Sections are the same as in the template of bug reports (.github/ISSUE_TEMPLATE/bug_report.md)
+    /// </summary>
+    private static string GetReportText(string error)
+    {
+        string onlineGame = GameMode.CurrentGameMode is NetworkGame ? "Yes" : "No";
+
+        return $"**Fly Casual Release Version**\n{Global.CurrentVersion}\n\n" +
+            $"**Online Game Mode**\n{onlineGame}\n\n" +
+            "**Describe the bug**\n\n\n" +
+            "**To Reproduce**\n1. \n\n" +
+            "**Expected behavior**\n\n\n" +
+            "**Screenshots**\n\n\n" +
+            $"**Platform/Device**\n - OS: {SystemInfo.operatingSystem}\n\n" +
+            $"**Additional context**\nFormat: {Telemetry.Format}\n```\n{Telemetry.Truncate(error, MAX_ERROR_LENGTH).Trim()}\n```\n\n" +
+            "Optional: attach LastReplay.replay from the replays folder, it helps to find the cause. It has names and squads of both players.\n";
     }
 
     private void CloseButtonEffect()
