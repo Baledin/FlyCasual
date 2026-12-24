@@ -14,6 +14,7 @@ public class ReplayPicker : MonoBehaviour
     private const int DETAILS_HEIGHT = 150;
 
     private List<ReplayInfo> Replays;
+    private Rect? WindowRect;
     private GUIStyle ReplayStyle;
     private GUIStyle DetailsStyle;
     private string Details = "";
@@ -49,8 +50,9 @@ public class ReplayPicker : MonoBehaviour
         ReplayStyle ??= new GUIStyle(GUI.skin.button) { alignment = TextAnchor.MiddleLeft, clipping = TextClipping.Clip };
         DetailsStyle ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.UpperLeft, wordWrap = true, normal = { textColor = Color.white } };
 
-        Rect window = new Rect((Screen.width / scale - WIDTH) / 2, (Screen.height / scale - HEIGHT) / 2, WIDTH, HEIGHT);
-        ReplayWindow.Draw(GetInstanceID(), window, DrawWindow, "Replays");
+        // The window is opened in the center, then the player can drag it
+        WindowRect ??= new Rect((Screen.width / scale - WIDTH) / 2, (Screen.height / scale - HEIGHT) / 2, WIDTH, HEIGHT);
+        WindowRect = ReplayWindow.Draw(GetInstanceID(), WindowRect.Value, DrawWindow, "Replays");
     }
 
     private void DrawWindow(int id)
@@ -81,6 +83,8 @@ public class ReplayPicker : MonoBehaviour
             if (!IsReportNotFound) Play(reportedReplay);
         }
         if (GUILayout.Button("Close")) Destroy(gameObject);
+
+        GUI.DragWindow();
     }
 
     private void CopyForReport(ReplayInfo info)
