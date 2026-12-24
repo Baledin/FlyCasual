@@ -1,12 +1,8 @@
-﻿using Analytics;
-using System;
-using System.Collections;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using Unity.Services.Analytics;
 using UnityEngine;
-using UnityEngine.Networking;
 using UnityEngine.UI;
 
 public class Console : MonoBehaviour
@@ -101,10 +97,8 @@ public class Console : MonoBehaviour
 
             if (!DebugManager.ErrorIsAlreadyReported)
             {
-                if (DebugManager.ReleaseVersion && Global.CurrentVersionInt == Global.LatestVersionInt)
-                {
-                    SendReport(stackTrace);
-                }
+                DebugManager.ErrorIsAlreadyReported = true;
+                if (DebugManager.ReleaseVersion) Telemetry.GameError(logString, stackTrace, type);
             }
 
             if (ErrorReporter.Instance != null)
@@ -120,68 +114,6 @@ public class Console : MonoBehaviour
         }
     }
 
-    private void SendReport(string stackTrace)
-    {
-        DebugManager.ErrorIsAlreadyReported = true;
-
-        GameErrorEvent gameErrorEvent = new GameErrorEvent()
-        {
-            Scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
-            Pilot = Selection.ThisShip != null ? Selection.ThisShip.PilotInfo.PilotName : "None",
-            Trigger = Triggers.CurrentTrigger != null ? Triggers.CurrentTrigger.Name : "None",
-            Subphase = Phases.CurrentSubPhase != null ? Phases.CurrentSubPhase.GetType().ToString() : "None"
-        };
-
-        AnalyticsService.Instance.RecordEvent(gameErrorEvent);
-
-        StartCoroutine(UploadCustomReport(stackTrace));
-    }
-
-    IEnumerator UploadCustomReport(string stackTrace)
-    {
-        JSONObject jsonData = new JSONObject();
-        jsonData.AddField("rowKey", Guid.NewGuid().ToString());
-        jsonData.AddField("partitionKey", "CrashReport");
-        jsonData.AddField("playerName", Options.NickName);
-        jsonData.AddField("description", "No description");
-        jsonData.AddField("p1pilot", (Selection.ThisShip != null) ? Selection.ThisShip.PilotInfo.PilotName : "None");
-        jsonData.AddField("p2pilot", (Selection.AnotherShip != null) ? Selection.AnotherShip.PilotInfo.PilotName : "None");
-        jsonData.AddField("stackTrace", stackTrace.Replace("\n", "NEWLINE"));
-        jsonData.AddField("trigger", (Triggers.CurrentTrigger != null) ? Triggers.CurrentTrigger.Name : "None");
-        jsonData.AddField("subphase", (Phases.CurrentSubPhase != null) ? Phases.CurrentSubPhase.GetType().ToString() : "None");
-        jsonData.AddField("scene", UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
-        jsonData.AddField("version", Global.CurrentVersion);
-
-        try
-        {
-            jsonData.AddField("p1squad", Global.SquadBuilder.SquadLists[Players.PlayerNo.Player1].SavedConfiguration.ToString().Replace("\"", "\\\""));
-            jsonData.AddField("p2squad", Global.SquadBuilder.SquadLists[Players.PlayerNo.Player2].SavedConfiguration.ToString().Replace("\"", "\\\""));
-        }
-        catch (Exception)
-        {
-            jsonData.AddField("p1squad", "None");
-            jsonData.AddField("p2squad", "None");
-        }
-
-        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Battle")
-        {
-            jsonData.AddField("replay", ReplaysManager.GetReplayContent().Replace("\"", "\\\""));
-        }
-        else
-        {
-            jsonData.AddField("replay", "None");
-        }
-
-        var request = new UnityWebRequest("https://flycasualdataserver.azurewebsites.net/api/crashreports/create", "POST");
-        Debug.Log(jsonData.ToString());
-        byte[] bodyRaw = System.Text.Encoding.UTF8.GetBytes(jsonData.ToString());
-        request.uploadHandler = (UploadHandler)new UploadHandlerRaw(bodyRaw);
-        request.downloadHandler = (DownloadHandler)new DownloadHandlerBuffer();
-        request.SetRequestHeader("Content-Type", "application/json");
-        yield return request.SendWebRequest();
-        Debug.Log("Status Code: " + request.responseCode);
-    }
-
     private bool IsHiddenError(string text)
     {
         if ((text == "ClientDisconnected due to error: Timeout") ||
@@ -193,7 +125,8 @@ public class Console : MonoBehaviour
         if (text == "Material doesn't have a color property '_Color'") return true;
 
         // Offline client errors, no need to report to user
-        if (text.StartsWith("WebRequestException: Cannot resolve destination host")) return true;
+        if (text.StartsWith("WebRequestException:")) return true;
+        if (text.StartsWith("Curl error")) return true;
         if (text.StartsWith("Unable to perform online search:")) return true;
 
         return false;

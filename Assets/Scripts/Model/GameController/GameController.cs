@@ -144,6 +144,7 @@ public static class GameController
 
     public static void ConfirmCommand()
     {
+        Telemetry.UpdateCrashContext(CommandsReceived[0]);
         CommandsReceived.RemoveAt(0);
     }
 

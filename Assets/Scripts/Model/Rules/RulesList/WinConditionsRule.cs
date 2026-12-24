@@ -1,7 +1,5 @@
-﻿using Analytics;
-using ExtraOptions.ExtraOptionsList;
+﻿using ExtraOptions.ExtraOptionsList;
 using Players;
-using Unity.Services.Analytics;
 
 namespace RulesList
 {
@@ -24,6 +22,14 @@ namespace RulesList
 
             if (eliminatedTeam != 0)
             {
+                // Before results are shown: the match is restarted by it during batch testing of AI
+                Telemetry.BattleEnded(eliminatedTeam switch
+                {
+                    1 => BattleResult.Player2,
+                    2 => BattleResult.Player1,
+                    _ => BattleResult.Draw
+                });
+
                 if (eliminatedTeam < 3)
                 {
                     if (DebugManager.BatchAiSquadTestingModeActive)
@@ -43,8 +49,6 @@ namespace RulesList
                     UI.AddTestLogEntry("Draw!");
                     UI.ShowGameResults("Draw!");
                 }
-
-                AnalyticsService.Instance.RecordEvent(new BattleEndedEvent());
 
                 Rules.FinishGame();
             }

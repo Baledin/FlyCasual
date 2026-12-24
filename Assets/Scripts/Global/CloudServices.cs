@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Unity.Services.Analytics;
 using Unity.Services.Authentication;
@@ -11,6 +12,10 @@ public class CloudServices : MonoBehaviour
     private const string environmentIdDev = "1630a476-212c-45b9-add1-924ac00d114b";
     private const string environmentIdProd = "76391cb2-067a-4633-9c0c-938aeec9d376";
 
+    // True in the editor and if "Development Build" is enabled in Build Settings.
+    // Environment selected in Project Settings is ignored.
+    private static bool IsDevelopmentEnvironment => Debug.isDebugBuild;
+
     public struct UserAttributes { }
 
     public struct AppAttributes
@@ -20,23 +25,28 @@ public class CloudServices : MonoBehaviour
         public string UpdateLink;
     }
 
-   private void Start()
-    {
-        AnalyticsService.Instance.StartDataCollection();
-    }
-
     private async void Awake()
     {
-        await InitializeUnityServices();
-        await AuthenticateUnityServices();
-        await InitializeRemoteConfigAsync();
+        try
+        {
+            await InitializeUnityServices();
+            // Analytics service doesn't exist until initialization is finished
+            if (UnityServices.State == ServicesInitializationState.Initialized) AnalyticsService.Instance.StartDataCollection();
+            await AuthenticateUnityServices();
+            await InitializeRemoteConfigAsync();
+        }
+        catch (Exception e)
+        {
+            // The game can be played offline: warnings are not shown to the player
+            Debug.LogWarning("Online services are not available: " + e.Message);
+        }
     }
 
     async Task InitializeUnityServices()
     {
         if (UnityServices.State == ServicesInitializationState.Uninitialized)
         {
-            InitializationOptions options = new InitializationOptions().SetEnvironmentName(DebugManager.FullDebug ? "development" : "production");
+            InitializationOptions options = new InitializationOptions().SetEnvironmentName(IsDevelopmentEnvironment ? "development" : "production");
             await UnityServices.InitializeAsync(options);
         }
     }
@@ -45,7 +55,7 @@ public class CloudServices : MonoBehaviour
     {
         if (RemoteConfigService.Instance.requestStatus == ConfigRequestStatus.None)
         {
-            RemoteConfigService.Instance.SetEnvironmentID(DebugManager.FullDebug ? environmentIdDev : environmentIdProd);
+            RemoteConfigService.Instance.SetEnvironmentID(IsDevelopmentEnvironment ? environmentIdDev : environmentIdProd);
             await RemoteConfigService.Instance.FetchConfigsAsync(new UserAttributes(), new AppAttributes());
         }
     }
@@ -63,23 +73,40 @@ namespace Analytics
 {
     public class BattleStartedEvent : Unity.Services.Analytics.Event
     {
-        public string Edition { set { SetParameter("Edition", Editions.Edition.Current.Name); } }
+        public string BattleId { set { SetParameter("BattleId", value); } }
+        public string Edition { set { SetParameter("Edition", value); } }
         public string GameMode { set { SetParameter("GameMode", value); } }
+        public string Format { set { SetParameter("Format", value); } }
+        public string OSVersion { set { SetParameter("osVersion", value); } }
 
         public BattleStartedEvent() : base("battleStarted") { }        
     }
 
     public class BattleEndedEvent : Unity.Services.Analytics.Event
     {
+        public string BattleId { set { SetParameter("BattleId", value); } }
+        public string Result { set { SetParameter("Result", value); } }
+        public string Player1 { set { SetParameter("Player1", value); } }
+        public string Player2 { set { SetParameter("Player2", value); } }
+        public string GameMode { set { SetParameter("GameMode", value); } }
+        public string Format { set { SetParameter("Format", value); } }
+
         public BattleEndedEvent() : base("battleEnded") { }
     }
 
     public class GameErrorEvent : Unity.Services.Analytics.Event
     {
+        public string BattleId { set { SetParameter("BattleId", value); } }
         public string Scene { set { SetParameter("Scene", value); } }
         public string Pilot { set { SetParameter("Pilot", value); } }
         public string Trigger { set { SetParameter("Trigger", value); } }
         public string Subphase { set { SetParameter("Subphase", value); } }
+        public string Format { set { SetParameter("Format", value); } }
+        public string OSVersion { set { SetParameter("osVersion", value); } }
+        public string ErrorType { set { SetParameter("ErrorType", value); } }
+        public string ErrorMessage { set { SetParameter("ErrorMessage", value); } }
+        public string ErrorSite { set { SetParameter("ErrorSite", value); } }
+        public string ErrorStack { set { SetParameter("ErrorStack", value); } }
 
         public GameErrorEvent() : base("gameError") { }
     }
