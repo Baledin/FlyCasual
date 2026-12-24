@@ -72,8 +72,7 @@ public class ErrorReporter : MonoBehaviour
             "**Expected behavior**\n\n\n" +
             "**Screenshots**\n\n\n" +
             $"**Platform/Device**\n - OS: {SystemInfo.operatingSystem}\n\n" +
-            $"**Additional context**\nFormat: {Telemetry.Format}\n```\n{Telemetry.Truncate(error, MAX_ERROR_LENGTH).Trim()}\n```\n\n" +
-            "Optional: attach LastReplay.replay from the replays folder, it helps to find the cause. It has names and squads of both players.\n";
+            $"**Additional context**\nFormat: {Telemetry.Format}\n```\n{Telemetry.Truncate(error, MAX_ERROR_LENGTH).Trim()}\n```\n";
     }
 
     private void CloseButtonEffect()
