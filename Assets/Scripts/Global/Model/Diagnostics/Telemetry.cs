@@ -11,11 +11,13 @@ using UnityEngine;
 using UnityEngine.CrashReportHandler;
 
 /// <summary>
-/// How a battle is ended, names are sent in "battleEnded" event
+/// Winner of a battle or the reason why it is not finished, names are sent in "battleEnded" event
 /// </summary>
 public enum BattleResult
 {
-    Finished,
+    Player1,
+    Player2,
+    Draw,
     Left,
     Restarted,
     OpponentLeft
@@ -183,13 +185,12 @@ public static class Telemetry
     /// <summary>
     /// Called when a battle is finished, and when a player leaves or restarts it. Event is sent only once for each battle.
     /// </summary>
-    /// <param name="winner">Null if it is a draw or the battle is not finished</param>
-    public static void BattleEnded(BattleResult result, GenericPlayer winner = null)
+    public static void BattleEnded(BattleResult result)
     {
         if (IsBattleInProgress)
         {
             IsBattleInProgress = false;
-            RecordBattleEnded(result, winner);
+            RecordBattleEnded(result);
         }
 
         // Errors on the screen of results still belong to the battle, but later errors don't
@@ -200,14 +201,12 @@ public static class Telemetry
         }
     }
 
-    private static void RecordBattleEnded(BattleResult result, GenericPlayer winner)
+    private static void RecordBattleEnded(BattleResult result)
     {
         Record(() => new BattleEndedEvent()
         {
             BattleId = BattleId,
             Result = result.ToString(),
-            // Names of players must not be sent
-            Winner = winner?.PlayerNo.ToString() ?? (result == BattleResult.Finished ? "Draw" : "None"),
             Player1 = GetPlayerType(PlayerNo.Player1),
             Player2 = GetPlayerType(PlayerNo.Player2),
             GameMode = BattleMode,

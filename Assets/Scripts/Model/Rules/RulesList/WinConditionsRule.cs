@@ -23,7 +23,12 @@ namespace RulesList
             if (eliminatedTeam != 0)
             {
                 // Before results are shown: the match is restarted by it during batch testing of AI
-                Telemetry.BattleEnded(BattleResult.Finished, eliminatedTeam < 3 ? Roster.GetPlayer(Roster.AnotherPlayer(eliminatedTeam)) : null);
+                Telemetry.BattleEnded(eliminatedTeam switch
+                {
+                    1 => BattleResult.Player2,
+                    2 => BattleResult.Player1,
+                    _ => BattleResult.Draw
+                });
 
                 if (eliminatedTeam < 3)
                 {
