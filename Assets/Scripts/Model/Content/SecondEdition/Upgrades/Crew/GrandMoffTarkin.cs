@@ -61,7 +61,7 @@ namespace Abilities.SecondEdition
         public override void DeactivateAbility()
         {
             HostShip.OnCheckSystemsAbilityActivation -= CheckForAbility;
-            HostShip.OnSystemsAbilityActivation += RegisterAbility;
+            HostShip.OnSystemsAbilityActivation -= RegisterAbility;
         }
 
         private void CheckForAbility(GenericShip ship, ref bool flag)

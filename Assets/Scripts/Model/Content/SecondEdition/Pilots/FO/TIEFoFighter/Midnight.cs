@@ -41,15 +41,14 @@ namespace Ship.SecondEdition.TIEFoFighter
         public MidnightXWA() : base()
         {
             (PilotInfo as PilotCardInfo25).Cost = 10;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 9;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 10;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
             {
                 UpgradeType.Talent,
                 UpgradeType.Sensor,
                 UpgradeType.Modification,
                 UpgradeType.Modification,
-                UpgradeType.Tech,
-                UpgradeType.Missile
+                UpgradeType.Tech
             };
             (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
         }

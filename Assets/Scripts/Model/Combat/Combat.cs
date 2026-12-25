@@ -240,17 +240,20 @@ public static class Combat
 
         SpentTokens = new Dictionary<GenericShip, List<Type>>();
         DamageInfo = new DamageInfo();
-        SetArcAsUsedForAttack();
+        ArcForShot = ShotInfo.ShotAvailableFromArcs.FirstOrDefault();
         DeclareAttackerAndDefender();
         ShotInfo = new ShotInfo(Selection.ThisShip, Selection.AnotherShip, ChosenWeapon);
         DamageCardsWereDealtToDefender = 0;
 
-        PayAttackCost();
+        Attacker.CallArcForShotSelection(() =>
+        {
+            SetArcAsUsedForAttack();
+            PayAttackCost();
+        });
     }
 
     private static void SetArcAsUsedForAttack()
     {
-        Combat.ArcForShot = Combat.ShotInfo.ShotAvailableFromArcs.FirstOrDefault();
         if (ArcForShot != null) ArcForShot.WasUsedForAttackThisRound = true;
     }
 

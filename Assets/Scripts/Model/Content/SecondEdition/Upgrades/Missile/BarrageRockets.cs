@@ -35,7 +35,7 @@ namespace UpgradesList.SecondEdition
     {
         public BarrageRocketsXWA() : base()
         {
-            UpgradeInfo.Cost = 8;
+            UpgradeInfo.Cost = 10;
             UpgradeInfo.LegalityInfo = new() { Legality.XWA };
             UpgradeInfo.Limited = 2;
         }

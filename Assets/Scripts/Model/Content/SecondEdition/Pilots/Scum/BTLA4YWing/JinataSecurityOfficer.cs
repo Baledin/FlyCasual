@@ -38,12 +38,13 @@ namespace Ship
         {
             public JinataSecurityOfficerXWA() : base()
             {
-                (PilotInfo as PilotCardInfo25).Cost = 8;
-                (PilotInfo as PilotCardInfo25).LoadoutValue = 8;
+                (PilotInfo as PilotCardInfo25).Cost = 9;
+                (PilotInfo as PilotCardInfo25).LoadoutValue = 11;
                 (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
                 {
                     UpgradeType.Astromech,
                     UpgradeType.Modification,
+                    UpgradeType.Tech,
                     UpgradeType.Device,
                     UpgradeType.Turret,
                     UpgradeType.Torpedo,

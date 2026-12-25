@@ -193,6 +193,9 @@ namespace Ship
 
         public event EventHandelerWeaponRange OnUpdateWeaponRange;
         public static event EventHandelerWeaponRange OnUpdateWeaponRangeGlobal;
+        public event EventHandelerWeaponArcRange OnUpdateWeaponRangeForArc;
+        public event EventHandlerShipWeaponArcRefBool OnCheckWeaponArcRestriction;
+        public event EventHandler OnArcForShotSelection;
 
         public event EventHandlerShipRefInt OnShotObstructedByMe;
 
@@ -1111,6 +1114,28 @@ namespace Ship
             OnUpdateWeaponRange?.Invoke(weapon, ref minRange, ref maxRange, target);
 
             OnUpdateWeaponRangeGlobal?.Invoke(weapon, ref minRange, ref maxRange, target);
+        }
+
+        public void CallUpdateWeaponRangeForArc(IShipWeapon weapon, Arcs.ArcType arcType, ref int minRange, ref int maxRange, GenericShip target)
+        {
+            OnUpdateWeaponRangeForArc?.Invoke(weapon, arcType, ref minRange, ref maxRange, target);
+        }
+
+        public bool CallCheckWeaponArcRestriction(IShipWeapon weapon, Arcs.ArcType arcType)
+        {
+            bool isAllowed = false;
+            OnCheckWeaponArcRestriction?.Invoke(this, weapon, arcType, ref isAllowed);
+            return isAllowed;
+        }
+
+        /// <summary>
+        /// Allows abilities to change Combat.ArcForShot before the attack starts
+        /// </summary>
+        public void CallArcForShotSelection(Action callback)
+        {
+            OnArcForShotSelection?.Invoke();
+
+            Triggers.ResolveTriggers(TriggerTypes.OnArcForShotSelection, callback);
         }
 
         public void ShowAttackAnimationAndSound()

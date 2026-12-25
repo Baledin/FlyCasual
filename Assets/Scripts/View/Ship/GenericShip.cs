@@ -14,6 +14,7 @@ namespace Ship
     {
         protected Transform ShipAllParts;
         protected Transform modelCenter;
+        private Vector3? modelCenterRestPosition;
 
         private readonly string originalSkinName;
 
@@ -301,7 +302,7 @@ namespace Ship
 
         public Texture GetSkinTexture()
         {
-            string skinName = (PilotInfo as PilotCardInfo25).SkinName ?? ModelInfo.SkinName;
+            string skinName = string.IsNullOrWhiteSpace((PilotInfo as PilotCardInfo25).SkinName) ? ModelInfo.SkinName : (PilotInfo as PilotCardInfo25).SkinName;
             Texture skin = GetAvailableSkins().FirstOrDefault(n => n.name == skinName);
 
             if (skin == null)
@@ -449,8 +450,21 @@ namespace Ship
 
         public void MoveUpwards(float progress)
         {
+            // Capture the prefab's own ModelCenter offset so the lift is relative to it
+            if (modelCenterRestPosition == null) modelCenterRestPosition = modelCenter.localPosition;
+
             progress = (progress > 0.5f) ? 1 - progress : progress;
-            modelCenter.localPosition = new Vector3(0, 3.67f + 4f * progress, 0);
+            modelCenter.localPosition = modelCenterRestPosition.Value + Vector3.up * 4f * progress;
+        }
+
+        public void ResetModelCenter()
+        {
+            if (modelCenterRestPosition != null)
+            {
+                modelCenter.localPosition = modelCenterRestPosition.Value;
+                modelCenterRestPosition = null;
+            }
+            modelCenter.localEulerAngles = Vector3.zero;
         }
 
         public Transform GetSelectionProjector()

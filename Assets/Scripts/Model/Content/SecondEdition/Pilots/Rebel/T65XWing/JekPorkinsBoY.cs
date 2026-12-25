@@ -50,7 +50,7 @@ namespace Ship.SecondEdition.T65XWing
     {
         public JekPorkinsBoYXWA() : base()
         {
-            (PilotInfo as PilotCardInfo25).Cost = 12;
+            (PilotInfo as PilotCardInfo25).Cost = 11;
             (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
         }
     }

@@ -46,7 +46,6 @@ namespace Actions
 
 namespace ActionsList
 {
-
     public class CoordinateAction : GenericAction
     {
         protected CoordinateActionData CoordinateActionData;
@@ -213,7 +212,10 @@ namespace ActionsList
             }
             else
             {
-                Phases.GoBack();
+                // The action step is skipped right after this (see SecondEdition.ActionIsFailed),
+                // so don't resume the action decision: resuming it asks an AI to choose an action again,
+                // and that queued decision command would block all further commands once the step is skipped.
+                Phases.FinishSubPhase(Phases.CurrentSubPhase.GetType());
             }
         }
     }
@@ -241,6 +243,8 @@ namespace SubPhases
 
         protected override void CancelShipSelection()
         {
+            // Allow another target to be selected after a wrong one was clicked
+            IsLocked = false;
             Rules.Actions.ActionIsFailed(TheShip, HostAction, ActionFailReason.WrongRange, true);
         }
 
@@ -269,10 +273,14 @@ namespace SubPhases
 
         protected bool FilterCoordinateTargets(GenericShip ship)
         {
-            return ship.Owner.PlayerNo == Selection.ThisShip.Owner.PlayerNo
+            bool result = ship.Owner.PlayerNo == Selection.ThisShip.Owner.PlayerNo
                 && Board.CheckInRange(Selection.ThisShip, ship, MinRange, MaxRange, RangeCheckReason.CoordinateAction)
                 && ship.CanBeCoordinated
                 && Selection.ThisShip.CallCheckCanCoordinate(ship);
+
+            ship.CallActionTargetIsAllowed(HostAction, ref result);
+
+            return result;
         }
 
         protected void SelectCoordinateTarget()

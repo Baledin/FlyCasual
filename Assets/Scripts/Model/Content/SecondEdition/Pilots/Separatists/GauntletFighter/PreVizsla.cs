@@ -44,8 +44,8 @@ namespace Ship.SecondEdition.GauntletFighter
     {
         public PreVizslaXWA() : base()
         {
-            (PilotInfo as PilotCardInfo25).Cost = 16;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 16;
+            (PilotInfo as PilotCardInfo25).Cost = 17;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 17;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
             {
                 UpgradeType.Talent,

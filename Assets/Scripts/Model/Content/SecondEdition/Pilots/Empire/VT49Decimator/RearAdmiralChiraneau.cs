@@ -46,7 +46,7 @@ namespace Ship
             public RearAdmiralChiraneauXWA() : base()
             {
                 (PilotInfo as PilotCardInfo25).Cost = 19;
-                (PilotInfo as PilotCardInfo25).LoadoutValue = 27;
+                (PilotInfo as PilotCardInfo25).LoadoutValue = 29;
                 (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
                 (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
                 {

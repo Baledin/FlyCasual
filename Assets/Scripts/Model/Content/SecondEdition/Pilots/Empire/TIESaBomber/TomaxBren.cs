@@ -56,6 +56,7 @@ namespace Ship
                 (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
                 {
                     UpgradeType.Talent,
+                    UpgradeType.Gunner,
                     UpgradeType.Modification,
                     UpgradeType.Device,
                     UpgradeType.Device,

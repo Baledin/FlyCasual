@@ -20,6 +20,8 @@ namespace UpgradesList.SecondEdition
                 abilityType: typeof(Abilities.SecondEdition.FuelInjectionOverrideAbility)
             );
             NameCanonical = "fuelinjectionoverride-battleoverendor";
+
+            ImageUrl = "Pilots/mausmonare-battleoverendor";
         }        
     }
 }

@@ -45,7 +45,7 @@ namespace Ship.SecondEdition.BTLA4YWing
                     UpgradeType.Modification,
                     UpgradeType.Device,
                     UpgradeType.Turret,
-                    UpgradeType.Missile
+                    UpgradeType.Torpedo
                 };
             (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };
         }

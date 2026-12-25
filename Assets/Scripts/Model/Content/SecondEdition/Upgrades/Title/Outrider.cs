@@ -21,8 +21,6 @@ namespace UpgradesList.SecondEdition
                 ),
                 abilityType: typeof(Abilities.SecondEdition.OutriderAbility)
             );
-            
-
         }
     }
 }

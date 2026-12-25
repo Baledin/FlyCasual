@@ -137,13 +137,6 @@ namespace SquadBuilderNS
             JSONObject upgradesDictJson = new(upgradesDict);
             pilotJson.AddField("upgrades", upgradesDictJson);
 
-            JSONObject vendorJson = new();
-            JSONObject skinJson = new();
-            skinJson.AddField("skin", (shipHolder.Instance.PilotInfo as PilotCardInfo25).SkinName);
-            vendorJson.AddField("Baledin.FlyCasual", skinJson);
-
-            pilotJson.AddField("vendor", vendorJson);
-
             return pilotJson;
         }
 
@@ -269,19 +262,6 @@ namespace SquadBuilderNS
                                 if (!upgradeInstalledSucessfully)
                                 {
                                     Messages.ShowError("Cannot install upgrade: " + upgradeType.ToString());
-                                }
-                            }
-                        }
-
-                        if (pilotJson.HasField("vendor"))
-                        {
-                            JSONObject vendorData = pilotJson["vendor"];
-                            if (vendorData.HasField("Baledin.FlyCasual"))
-                            {
-                                JSONObject myVendorData = vendorData["Baledin.FlyCasual"];
-                                if (myVendorData.HasField("skin"))
-                                {
-                                    (newShip.Instance.PilotInfo as PilotCardInfo25).SkinName = myVendorData["skin"].str;
                                 }
                             }
                         }

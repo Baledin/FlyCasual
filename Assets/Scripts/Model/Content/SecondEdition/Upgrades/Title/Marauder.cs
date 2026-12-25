@@ -1,5 +1,7 @@
 ﻿using Arcs;
+using Content;
 using Ship;
+using System.Collections.Generic;
 using System.Linq;
 using Upgrade;
 
@@ -20,9 +22,21 @@ namespace UpgradesList.SecondEdition
                     new FactionRestriction(Faction.Scum)
                 ),
                 abilityType: typeof(Abilities.SecondEdition.MarauderAbility),
-                seImageNumber: 150
+                seImageNumber: 150,
+                legalityInfo: new List<Legality> { Legality.StandardLegal, Legality.ExtendedLegal }
             );
-        }        
+        }
+    }
+
+    public class MarauderXWA : Marauder
+    {
+        public MarauderXWA() : base()
+        {
+            UpgradeInfo.Cost = 0;
+            UpgradeInfo.LegalityInfo = new List<Legality>() { Legality.XWA };
+            UpgradeInfo.Restrictions.AddRestriction(
+                new PilotRestriction(typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.KathScarletSV)));
+        }
     }
 }
 

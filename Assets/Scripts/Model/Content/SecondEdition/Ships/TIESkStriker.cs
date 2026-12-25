@@ -1,5 +1,4 @@
-﻿using ActionList;
-using Actions;
+﻿using Actions;
 using ActionsList;
 using Arcs;
 using Movement;
@@ -156,7 +155,7 @@ namespace Abilities.SecondEdition
     }
 }
 
-namespace ActionList
+namespace ActionsList
 {
     public class AdaptiveAileronsAction : BoostAction
     {

@@ -19,7 +19,7 @@ namespace Ship.SecondEdition.TIEVnSilencer
                 pilotTitle: "Evacuation of D'Qar",
                 faction: Faction.FirstOrder,
                 initiative: 5,
-                cost: 17,
+                cost: 18,
                 loadoutValue: 0,
                 isLimited: true,
                 limited: 1,

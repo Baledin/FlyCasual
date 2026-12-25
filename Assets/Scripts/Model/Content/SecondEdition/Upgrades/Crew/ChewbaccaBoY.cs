@@ -25,6 +25,8 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "chewbacca-battleofyavin";
+
+            ImageUrl = "Pilots/hansolo-battleofyavin";
         }
     }
 }

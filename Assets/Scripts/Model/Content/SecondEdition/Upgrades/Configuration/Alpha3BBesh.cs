@@ -1,4 +1,5 @@
-﻿using Ship;
+﻿using Content;
+using Ship;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,8 +18,18 @@ namespace UpgradesList.SecondEdition
                 cost: 1,
                 restriction: new ShipRestriction(typeof(Ship.SecondEdition.NimbusClassVWing.NimbusClassVWing)),
                 abilityType: typeof(Abilities.SecondEdition.Alpha3BBeshAbility),
-                addSlot: new UpgradeSlot(UpgradeType.Device)
+                addSlot: new UpgradeSlot(UpgradeType.Device),
+                legalityInfo: new List<Legality>() { Legality.StandardLegal, Legality.ExtendedLegal }
             );
+        }
+    }
+
+    public class Alpha3BBeshXWA : Alpha3BBesh
+    {
+        public Alpha3BBeshXWA() : base()
+        {
+            UpgradeInfo.Cost = 3;
+            UpgradeInfo.LegalityInfo = new List<Legality>() { Legality.XWA };
         }
     }
 }

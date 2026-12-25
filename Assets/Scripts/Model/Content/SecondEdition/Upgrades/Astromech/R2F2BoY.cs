@@ -18,6 +18,8 @@ namespace UpgradesList.SecondEdition
             );
 
             NameCanonical = "r2f2-battleofyavin";
+
+            ImageUrl = "Pilots/biggsdarklighter-battleofyavin";
         }
     }
 }

@@ -63,6 +63,8 @@ namespace Ship
         public delegate void EventHandlerUpgrade(GenericUpgrade upgrade);
         public delegate void EventHandlerDualUpgrade(GenericDualUpgrade upgrade);
         public delegate void EventHandelerWeaponRange(IShipWeapon weapon, ref int minRange, ref int maxRange, GenericShip target);
+        public delegate void EventHandelerWeaponArcRange(IShipWeapon weapon, ArcType arcType, ref int minRange, ref int maxRange, GenericShip target);
+        public delegate void EventHandlerShipWeaponArcRefBool(GenericShip ship, IShipWeapon weapon, ArcType arcType, ref bool isAllowed);
         public delegate void EventHandlerArcFacingList(List<ArcFacing> facings);
         public delegate void EventHandlerFailedAction(GenericAction action, List<ActionFailReason> failReasons, ref bool isDefaultFailOverwritten);
         public delegate void EventHandlerCheckRange(GenericShip anotherShip, int minRange, int maxRange, RangeCheckReason reason, ref bool isInRange);

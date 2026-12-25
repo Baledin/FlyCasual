@@ -44,8 +44,8 @@ namespace Ship.SecondEdition.TIEFoFighter
     {
         public LinGaavaXWA() : base()
         {
-            (PilotInfo as PilotCardInfo25).Cost = 8;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 9;
+            (PilotInfo as PilotCardInfo25).Cost = 7;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 6;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
             {
                 UpgradeType.Talent,
@@ -145,7 +145,7 @@ namespace Conditions
             Name = ImageName = "Primed For Speed Condition";
             Temporary = false;
 
-            Tooltip = "https://infinitearenas.com/xw2/images/conditions/primedforspeed.png";
+            Tooltip = "Conditions/primedforspeed";
         }
 
         public override void WhenAssigned()

@@ -18,7 +18,7 @@ namespace Ship.SecondEdition.TIESfFighter
                 pilotTitle: "Evacuation of D'Qar",
                 faction: Faction.FirstOrder,
                 initiative: 3,
-                cost: 10,
+                cost: 11,
                 loadoutValue: 0,
                 isLimited: true,
                 limited: 1,
@@ -64,7 +64,7 @@ namespace Abilities.SecondEdition
 
         public override void DeactivateAbility()
         {
-            Phases.Events.OnCombatPhaseStart_Triggers += RegisterAbility;
+            Phases.Events.OnCombatPhaseStart_Triggers -= RegisterAbility;
         }
 
         private void RegisterAbility()

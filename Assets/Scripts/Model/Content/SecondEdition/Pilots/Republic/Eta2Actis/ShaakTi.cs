@@ -49,8 +49,8 @@ namespace Ship.SecondEdition.Eta2Actis
         public ShaakTiXWA() : base()
         {
             (PilotInfo as PilotCardInfo25).Cost = 11;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 11;
-            (PilotInfo as PilotCardInfo25).LegalityInfo = new () { Legality.XWA };
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 14;
+            (PilotInfo as PilotCardInfo25).LegalityInfo = new() { Legality.XWA };
         }
     }
 }
@@ -59,7 +59,7 @@ namespace Abilities.SecondEdition
 {
     public class ShaakTiAbility : TriggeredAbility
     {
-        private readonly List<GenericToken> tokensToKeep = new ();
+        private readonly List<GenericToken> tokensToKeep = new();
 
         public override TriggerForAbility Trigger => new AtTheStartOfPhase(typeof(EndStartSubPhase));
 

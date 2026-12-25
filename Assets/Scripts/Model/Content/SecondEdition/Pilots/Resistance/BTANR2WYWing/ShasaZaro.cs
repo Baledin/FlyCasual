@@ -15,7 +15,7 @@ namespace Ship.SecondEdition.BTANR2WYWing
                 Faction.Resistance,
                 3,
                 11,
-                15,
+                18,
                 isLimited: true,
                 abilityType: typeof(Abilities.SecondEdition.ShasaZaroAbility),
                 extraUpgradeIcons: new List<UpgradeType>

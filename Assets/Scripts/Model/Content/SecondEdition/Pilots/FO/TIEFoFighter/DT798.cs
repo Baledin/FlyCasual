@@ -42,7 +42,7 @@ namespace Ship.SecondEdition.TIEFoFighter
         public DT798XWA() : base()
         {
             (PilotInfo as PilotCardInfo25).Cost = 9;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 9;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 11;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
             {
                 UpgradeType.Talent,

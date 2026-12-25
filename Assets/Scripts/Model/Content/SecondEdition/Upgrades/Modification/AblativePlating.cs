@@ -27,7 +27,7 @@ namespace UpgradesList.SecondEdition
     {
         public AblativePlatingXWA() : base()
         {
-            UpgradeInfo.Cost = 2;
+            UpgradeInfo.Cost = 3;
             UpgradeInfo.LegalityInfo = new List<Legality> { Legality.XWA };
         }
     }

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Content;
+using System.Collections.Generic;
 using Upgrade;
 
 namespace UpgradesList.SecondEdition
@@ -17,11 +18,24 @@ namespace UpgradesList.SecondEdition
                     new ShipRestriction(typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.FiresprayClassPatrolCraft)),
                     new FactionRestriction(Faction.Scum, Faction.Separatists)
                 ),
-                abilityType: typeof(Abilities.SecondEdition.SlaveISeparatistsAbility)
+                abilityType: typeof(Abilities.SecondEdition.SlaveISeparatistsAbility),
+                legalityInfo: new List<Legality> { Legality.StandardLegal, Legality.ExtendedLegal }
             );
 
-            NameCanonical = "slavei-swz82";            
-        }        
+            NameCanonical = "slavei-swz82";
+        }
+    }
+
+    public class SlaveISepXWA : SlaveISep
+    {
+        public SlaveISepXWA() : base()
+        {
+            UpgradeInfo.Cost = 0;
+            UpgradeInfo.LegalityInfo = new List<Legality> { Legality.XWA };
+            UpgradeInfo.Restrictions.AddRestriction(new PilotRestriction(typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.AurraSing), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.BobaFettSep),
+                typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.HondoOhnaka), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.JangoFett), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.ZamWesell), typeof(Ship.SecondEdition.FiresprayClassPatrolCraft.BobaFettSV)));
+            ImageUrl = "Upgrades/slavei-swz82-xwa";
+        }
     }
 }
 

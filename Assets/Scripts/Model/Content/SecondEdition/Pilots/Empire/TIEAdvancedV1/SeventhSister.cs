@@ -46,7 +46,7 @@ namespace Ship
             public SeventhSisterXWA() : base()
             {
                 (PilotInfo as PilotCardInfo25).Cost = 11;
-                (PilotInfo as PilotCardInfo25).LoadoutValue = 13;
+                (PilotInfo as PilotCardInfo25).LoadoutValue = 17;
                 (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
                 {
                     UpgradeType.ForcePower,
@@ -66,15 +66,15 @@ namespace Abilities.SecondEdition
     {
         public override void ActivateAbility()
         {
-            HostShip.OnGenerateDiceModificationsCompareResults += SeventhSisterDiceMofication;
+            HostShip.OnGenerateDiceModificationsCompareResults += SeventhSisterDiceModification;
         }
 
         public override void DeactivateAbility()
         {
-            HostShip.OnGenerateDiceModificationsCompareResults -= SeventhSisterDiceMofication;
+            HostShip.OnGenerateDiceModificationsCompareResults -= SeventhSisterDiceModification;
         }
 
-        private void SeventhSisterDiceMofication(GenericShip host)
+        private void SeventhSisterDiceModification(GenericShip host)
         {
             GenericAction newAction = new ActionsList.SecondEdition.SeventhSisterDiceModification()
             {

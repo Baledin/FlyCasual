@@ -21,7 +21,8 @@ namespace Ship.SecondEdition.VultureClassDroidFighter
                     UpgradeType.Modification,
                     UpgradeType.Configuration
                 },
-                legality: new List<Legality> { Legality.StandardLegal, Legality.ExtendedLegal }
+                legality: new List<Legality> { Legality.StandardLegal, Legality.ExtendedLegal },
+                tags: new List<Tags> { Tags.Droid }
             );
         }
     }

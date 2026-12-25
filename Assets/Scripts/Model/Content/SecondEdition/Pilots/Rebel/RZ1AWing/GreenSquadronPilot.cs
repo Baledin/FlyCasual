@@ -38,12 +38,11 @@ namespace Ship.SecondEdition.RZ1AWing
         public GreenSquadronPilotXWA() : base()
         {
             (PilotInfo as PilotCardInfo25).Cost = 8;
-            (PilotInfo as PilotCardInfo25).LoadoutValue = 6;
+            (PilotInfo as PilotCardInfo25).LoadoutValue = 11;
             (PilotInfo as PilotCardInfo25).ExtraUpgrades = new List<UpgradeType>
                 {
                     UpgradeType.Talent,
                     UpgradeType.Modification,
-                    UpgradeType.Missile,
                     UpgradeType.Configuration
                 };
             (PilotInfo as PilotCardInfo25).LegalityInfo = new List<Legality> { Legality.XWA };

@@ -25,7 +25,6 @@ namespace ActionsList
         public BoostAction()
         {
             Name = "Boost";
-            ImageUrl = "https://raw.githubusercontent.com/guidokessels/xwing-data/master/images/reference-cards/BoostAction.png";
         }
 
         public override void ActionTake()
@@ -54,7 +53,9 @@ namespace ActionsList
         public override void RevertActionOnFail(bool hasSecondChance = false)
         {
             SelectedBoostTemplate = null;
-            Phases.GoBack();
+            // The action is skipped right after this (see SecondEdition.ActionIsFailed), so don't resume the action decision:
+            // a forced action or an AI would queue a new decision command, which blocks all further commands once the action is skipped.
+            Phases.FinishSubPhase(Phases.CurrentSubPhase.GetType());
         }
     }
 
@@ -85,7 +86,6 @@ namespace ActionsList
 
 namespace SubPhases
 {
-
     public class BoostPlanningSubPhase : GenericSubPhase
     {
         public GenericAction HostAction;
