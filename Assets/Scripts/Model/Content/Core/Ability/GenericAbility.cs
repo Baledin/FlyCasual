@@ -841,7 +841,7 @@ namespace Abilities
                     DieSide.Blank
                 };
 
-                int index = UnityEngine.Random.Range(0, AttackDieSides.Count);
+                int index = SharedRandom.Range(0, AttackDieSides.Count, Phases.CurrentSubPhase.ID, Combat.CurrentDiceRoll.Count);
                 side = AttackDieSides[index];
             }
 

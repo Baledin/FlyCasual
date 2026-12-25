@@ -189,7 +189,7 @@ public class CameraScript : MonoBehaviour {
 
     private void CheckChangeMode()
     {
-        if (Input.GetKeyDown(KeyCode.Tab) && !Console.IsActive) ToggleMode();
+        if (Input.GetKeyDown(KeyCode.Tab) && !Console.IsKeyboardUsed) ToggleMode();
     }
 
     public static void ToggleMode()
@@ -212,7 +212,7 @@ public class CameraScript : MonoBehaviour {
 
     private void CamMoveByAxis()
     {
-        if (Console.IsActive || Input.GetKey(KeyCode.LeftControl)) return;
+        if (Console.IsKeyboardUsed || Input.GetKey(KeyCode.LeftControl)) return;
         float runScale = (Input.GetKey(KeyCode.LeftShift)) ? 3 : 1;
 
         float x = GetXMovement();

@@ -591,7 +591,7 @@ public class MainMenu : MonoBehaviour
 
     public void StartReplay()
     {
-        GameController.StartBattle(ReplaysMode.Read);
+        ReplayPicker.Show();
     }
 
     public void StartSquadBuilerMode(string modeName)

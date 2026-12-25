@@ -43,14 +43,14 @@ public class GameManagerScript : MonoBehaviour {
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape) && !ErrorReporter.IsFormOpen)
         {
             UI.ToggleInGameMenu();
         }
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (!Console.IsActive) UI.GoNextShortcut();
+            if (!Console.IsKeyboardUsed) UI.GoNextShortcut();
         }
 
         if (Phases.CurrentSubPhase != null) Phases.CurrentSubPhase.Update();

@@ -1,23 +1,22 @@
-﻿using GameModes;
-using System;
+﻿using System;
+using System.Collections;
 using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class ErrorReporter : MonoBehaviour
 {
-    private const string ISSUE_URL = "https://github.com/Baledin/FlyCasual/issues/new";
-    private const int MAX_TITLE_LENGTH = 100;
-    // GitHub fails to open too long links if the player is not signed in
-    private const int MAX_ERROR_LENGTH = 1500;
-
     public static ErrorReporter Instance;
     public GameObject ErrorReportPanel;
     public Text ErrorText;
     public Button OpenReplayLocationButton;
     public Button ReportButton;
     public Button CloseButton;
+    private Button PostButton;
+    private Button CancelButton;
+    private ReportForm Form;
 
+    public static bool IsFormOpen => Instance != null && Instance.Form != null && Instance.Form.IsOpen;
 
     public void Awake()
     {
@@ -25,14 +24,32 @@ public class ErrorReporter : MonoBehaviour
         // Only the first one is always present.
         if (Instance == null) Instance = this;
 
-        OpenReplayLocationButton.onClick.AddListener(OpenReplayLocationButtonEffect);
-        ReportButton.onClick.AddListener(ReportButtonEffect);
-        CloseButton.onClick.AddListener(CloseButtonEffect);
+        PostButton = CreateButton("PostButton", "POST ON GITHUB");
+        CancelButton = CreateButton("CancelButton", "CANCEL");
+        Form = new ReportForm(ErrorReportPanel.transform, ErrorText.font);
 
-        // The button is disabled in the scene
-        ReportButton.gameObject.SetActive(true);
+        OpenReplayLocationButton.onClick.AddListener(OpenReplayLocationButtonEffect);
+        ReportButton.onClick.AddListener(() => StartCoroutine(CaptureAndShowForm()));
+        CloseButton.onClick.AddListener(CloseButtonEffect);
+        PostButton.onClick.AddListener(PostButtonEffect);
+        CancelButton.onClick.AddListener(CloseButtonEffect);
+
         SetButtonPosition(ReportButton, -150);
         SetButtonPosition(CloseButton, 150);
+        SetButtonPosition(PostButton, -150);
+        SetButtonPosition(CancelButton, 150);
+        SetFormMode(false);
+    }
+
+    private Button CreateButton(string name, string text)
+    {
+        Button button = Instantiate(ReportButton, ReportButton.transform.parent);
+        button.name = name;
+        Text buttonText = button.GetComponentInChildren<Text>(true);
+        buttonText.text = text;
+        buttonText.resizeTextForBestFit = true;
+        buttonText.resizeTextMaxSize = 28;
+        return button;
     }
 
     private static void SetButtonPosition(Button button, float x)
@@ -52,29 +69,40 @@ public class ErrorReporter : MonoBehaviour
         }
     }
 
-    private void ReportButtonEffect()
+    private IEnumerator CaptureAndShowForm()
     {
-        string error = ErrorText.text.Trim();
-        string title = Telemetry.Truncate(error.Split('\n')[0].Trim(), MAX_TITLE_LENGTH);
-
-        Application.OpenURL($"{ISSUE_URL}?title={Uri.EscapeDataString(title)}&body={Uri.EscapeDataString(GetReportText(error))}");
+        // Screenshot must show the game without this window
+        ErrorReportPanel.SetActive(false);
+        yield return ErrorScreenshot.Capture(ShowForm);
     }
 
-    /// <summary>
-    /// Sections are the same as in the template of bug reports (.github/ISSUE_TEMPLATE/bug_report.md)
-    /// </summary>
-    private static string GetReportText(string error)
+    private void ShowForm(byte[] screenshot)
     {
-        string onlineGame = GameMode.CurrentGameMode is NetworkGame ? "Yes" : "No";
+        // There is no current game in the main menu
+        bool isBattle = Global.ActiveScene == Global.Scene.Battle;
+        string replay = isBattle ? ReplayReport.Create(ReplaysManager.FilePath) : null;
 
-        return $"**Fly Casual Release Version**\n{Global.CurrentVersion}\n\n" +
-            $"**Online Game Mode**\n{onlineGame}\n\n" +
-            "**Describe the bug**\n\n\n" +
-            "**To Reproduce**\n1. \n\n" +
-            "**Expected behavior**\n\n\n" +
-            "**Screenshots**\n\n\n" +
-            $"**Platform/Device**\n - OS: {SystemInfo.operatingSystem}\n\n" +
-            $"**Additional context**\nFormat: {Telemetry.Format}\n```\n{Telemetry.Truncate(error, MAX_ERROR_LENGTH).Trim()}\n```\n";
+        ErrorReportPanel.SetActive(true);
+        SetFormMode(true);
+        CancelButton.GetComponentInChildren<Text>(true).text = "CANCEL";
+        Form.Show(ErrorText.text, isBattle && Global.IsNetworkGame, replay, screenshot);
+    }
+
+    private void PostButtonEffect()
+    {
+        Form.OpenOnGitHub();
+        CancelButton.GetComponentInChildren<Text>(true).text = "CLOSE";
+    }
+
+    private void SetFormMode(bool isForm)
+    {
+        if (!isForm) Form.Hide();
+        ErrorText.gameObject.SetActive(!isForm);
+        // The button is disabled in the scene
+        ReportButton.gameObject.SetActive(!isForm);
+        CloseButton.gameObject.SetActive(!isForm);
+        PostButton.gameObject.SetActive(isForm);
+        CancelButton.gameObject.SetActive(isForm);
     }
 
     private void CloseButtonEffect()
@@ -84,6 +112,10 @@ public class ErrorReporter : MonoBehaviour
 
     public static void ShowError(string errorText)
     {
+        // Don't discard the report that is being written
+        if (IsFormOpen) return;
+
+        Instance.SetFormMode(false);
         Instance.ErrorReportPanel.SetActive(true);
         Instance.ErrorText.text = errorText;
     }

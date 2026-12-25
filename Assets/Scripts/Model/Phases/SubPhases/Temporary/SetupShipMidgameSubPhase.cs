@@ -174,7 +174,7 @@ namespace SubPhases
 
         private void CheckPerformRotation()
         {
-            if (Console.IsActive) return;
+            if (Console.IsKeyboardUsed) return;
 
             CheckResetRotation();
 

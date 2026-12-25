@@ -20,6 +20,11 @@ public class Console : MonoBehaviour
         set { ConsoleWindow.SetActive(value); }
     }
 
+    /// <summary>
+    /// Player is typing a text, so keys must not control the game
+    /// </summary>
+    public static bool IsKeyboardUsed => IsActive || ErrorReporter.IsFormOpen;
+
     public class LogEntry
     {
         public string Text;
@@ -79,6 +84,8 @@ public class Console : MonoBehaviour
     {
         if (Logs == null) InitializeLogs();
 
+        SessionLog.Write("GAME", text);
+
         string logString = text;
         if (isBold) logString = "<b>" + logString + "</b>";
         if (color != "") logString = "<color=" + color + ">" + logString + "</color>";
@@ -94,6 +101,8 @@ public class Console : MonoBehaviour
         if (type == LogType.Error || type == LogType.Exception)
         {
             if (IsHiddenError(logString)) return;
+
+            SessionLog.Write("ERROR", $"{type} during command #{GameController.CommandsExecuted}, {GetGameState()}");
 
             if (!DebugManager.ErrorIsAlreadyReported)
             {
@@ -112,9 +121,21 @@ public class Console : MonoBehaviour
 
             Write("\n" + logString + "\n\n" + stackTrace, true, "red");
         }
+        else
+        {
+            SessionLog.Write(type.ToString().ToUpper(), logString);
+        }
     }
 
-    private bool IsHiddenError(string text)
+    private static string GetGameState()
+    {
+        string triggers = Triggers.TriggersStack != null ? string.Join(" > ", Triggers.TriggersStack.Select(n => n.TriggerType)) : "None";
+        return $"round {Phases.RoundCounter}, subphase {Phases.CurrentSubPhase?.GetType().ToString() ?? "None"} (ID {Phases.CurrentSubPhase?.ID ?? 0}), " +
+            $"trigger {Triggers.CurrentTrigger?.Name ?? "None"}, trigger stack {triggers}, " +
+            $"ship {Selection.ThisShip?.PilotInfo.PilotName ?? "None"}, another ship {Selection.AnotherShip?.PilotInfo.PilotName ?? "None"}";
+    }
+
+    public static bool IsHiddenError(string text)
     {
         if ((text == "ClientDisconnected due to error: Timeout") ||
             (text == "ServerDisconnected due to error: Timeout") ||

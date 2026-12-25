@@ -29,7 +29,7 @@ public enum BattleResult
 /// </summary>
 public static class Telemetry
 {
-    // Full text is available in Cloud Diagnostics
+    // Full text is available in Cloud Diagnostics and in the local session log
     private const int MAX_EVENT_TEXT_LENGTH = 1000;
     private const int MAX_METADATA_LENGTH = 1000;
 

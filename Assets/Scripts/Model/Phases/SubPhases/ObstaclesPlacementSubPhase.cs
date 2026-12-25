@@ -200,7 +200,7 @@ namespace SubPhases
 
         private void CheckPerformRotation()
         {
-            if (Console.IsActive) return;
+            if (Console.IsKeyboardUsed) return;
 
             if (Input.GetKey(KeyCode.LeftControl))
             {
