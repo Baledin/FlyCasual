@@ -33,9 +33,7 @@ namespace Movement
 
         public override void UpdateMovementExecution()
         {
-            float progressDelta = AnimationSpeed * Time.deltaTime;
-            progressDelta = Mathf.Clamp(progressDelta, 0, Mathf.Abs(ProgressTarget - ProgressCurrent));
-            ProgressCurrent += progressDelta;
+            float progressDelta = AdvanceProgress();
 
             TheShip.SetPosition(Vector3.MoveTowards(TheShip.GetPosition(), TheShip.GetPosition() + TheShip.TransformDirection(Vector3.forward), progressDelta));
 

@@ -173,6 +173,24 @@ namespace Movement
             CheckFinish();
         }
 
+        // Advances animation progress by one frame and returns the step that was made.
+        // The last step is snapped to the target: rounding must never leave progress past the target,
+        // otherwise the movement would never finish
+        protected float AdvanceProgress()
+        {
+            float progressDelta = AnimationSpeed * Time.deltaTime;
+            float progressLeft = Mathf.Max(0, ProgressTarget - ProgressCurrent);
+
+            if (progressDelta >= progressLeft)
+            {
+                ProgressCurrent = ProgressTarget;
+                return progressLeft;
+            }
+
+            ProgressCurrent += progressDelta;
+            return progressDelta;
+        }
+
         public abstract void AdaptSuccessProgress();
 
         protected virtual void CheckFinish()
