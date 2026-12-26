@@ -1,9 +1,9 @@
-﻿using Movement;
-using System;
-using System.Collections.Generic;
-using Content;
+﻿using Content;
+using Movement;
 using Ship;
 using SubPhases;
+using System;
+using System.Collections.Generic;
 using Tokens;
 using Upgrade;
 
@@ -75,7 +75,7 @@ namespace Abilities.SecondEdition
 
         private void CheckRecoverCharge(GenericShip ship)
         {
-            if (IsQualifyingManeuver())
+            if (IsQualifyingManeuver() && HostUpgrade.State.Charges < HostUpgrade.UpgradeInfo.Charges)
             {
                 Messages.ShowInfo($"{HostUpgrade.UpgradeInfo.Name}: {HostShip.PilotInfo.PilotName} recovers 1 charge");
                 HostUpgrade.State.RestoreCharge();

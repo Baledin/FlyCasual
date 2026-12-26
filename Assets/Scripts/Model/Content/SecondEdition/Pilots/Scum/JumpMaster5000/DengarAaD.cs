@@ -1,5 +1,5 @@
-using System.Collections.Generic;
 using Content;
+using System.Collections.Generic;
 using Upgrade;
 using UpgradesList.SecondEdition;
 
@@ -40,6 +40,7 @@ namespace Ship.SecondEdition.JumpMaster5000
 
             MustHaveUpgrades.Add(typeof(R2G8));
             MustHaveUpgrades.Add(typeof(SynchronisedHandling));
+            MustHaveUpgrades.Add(typeof(StarboardThrusters));
             MustHaveUpgrades.Add(typeof(PunishingOne));
         }
     }
