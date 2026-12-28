@@ -35,7 +35,10 @@ namespace Ship.SecondEdition.GauntletFighter
 
             PilotNameCanonical = "bokatankryze-armedanddangerous";
 
+            MustHaveUpgrades.Add(typeof(MandalorianTactics));
+            MustHaveUpgrades.Add(typeof(NiteOwlSentries));
             MustHaveUpgrades.Add(typeof(VeteranTailGunner));
+
         }
     }
 }
