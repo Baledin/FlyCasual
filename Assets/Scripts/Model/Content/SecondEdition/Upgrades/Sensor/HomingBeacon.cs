@@ -1,7 +1,6 @@
 ﻿using ActionsList;
 using Arcs;
 using Content;
-using Movement;
 using Ship;
 using SubPhases;
 using System;
@@ -52,9 +51,7 @@ namespace Abilities.SecondEdition
         {
             if (HostUpgrade.State.Charges > 0)
             {
-                ManeuverBearing move = HostShip.GetLastManeuverBearing();
-
-                if (move.IsAdvancedManeuver())
+                if (HostShip.AssignedManeuver.IsAdvancedManeuver)
                 {
                     RegisterAbilityTrigger(TriggerTypes.OnMovementFinish, delegate { UseHomingBeaconAcquireTargetLock(); });
                 }
