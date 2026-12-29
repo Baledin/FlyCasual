@@ -13,6 +13,7 @@ namespace UpgradesList.SecondEdition
                 type: UpgradeType.Gunner,
                 cost: 0,
                 abilityType: typeof(Abilities.SecondEdition.FennecShandGunnerAbility),
+                isLimited: true,
                 legalityInfo: new List<Legality> { Legality.XWA });
             IsHidden = true;
         }
