@@ -16,6 +16,7 @@ namespace UpgradesList.SecondEdition
                 isLimited: true,
                 legalityInfo: new List<Legality> { Legality.XWA });
             IsHidden = true;
+            ImageUrl = "Pilots/bobafett-armedanddangerous";
         }
     }
 }
