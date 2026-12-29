@@ -53,9 +53,9 @@ namespace Abilities.SecondEdition
 {
     public class BobaFettAaDAbility : GenericAbility
     {
-        GenericShip bonusAttackTarget;
-        bool hasActivated = false;
-        bool hasPerformedBonusAttack = false;
+        GenericShip _bonusAttackTarget;
+        bool _hasActivated = false;
+        bool _hasPerformedBonusAttack = false;
 
         public override void ActivateAbility()
         {
@@ -75,18 +75,18 @@ namespace Abilities.SecondEdition
                 Combat.Attacker.Owner.PlayerNo != HostShip.Owner.PlayerNo &&
                 ActionsHolder.HasTargetLockOn(HostShip, Combat.Attacker) &&
                 Combat.Defender != HostShip &&
-                !hasActivated && !hasPerformedBonusAttack &&
+                !_hasActivated && !_hasPerformedBonusAttack &&
                 !HostShip.IsCannotAttackSecondTime)
             {
-                hasActivated = HostShip.IsAttackPerformed;
-                bonusAttackTarget = Combat.Attacker;
-                bonusAttackTarget.OnCombatCheckExtraAttack += RegisterBobaFettAaDAbility;
+                _hasActivated = HostShip.IsAttackPerformed;
+                _bonusAttackTarget = Combat.Attacker;
+                HostShip.OnCombatCheckExtraAttack += RegisterBobaFettAaDAbility;
             }
         }
 
         private void RegisterBobaFettAaDAbility(GenericShip ship)
         {
-            bonusAttackTarget.OnCombatCheckExtraAttack -= RegisterBobaFettAaDAbility;
+            HostShip.OnCombatCheckExtraAttack -= RegisterBobaFettAaDAbility;
 
             RegisterAbilityTrigger(TriggerTypes.OnCombatCheckExtraAttack, UseBobaFettAaDAbility);
         }
@@ -94,7 +94,7 @@ namespace Abilities.SecondEdition
         private void UseBobaFettAaDAbility(object sender, EventArgs e)
         {
             Messages.ShowInfo(
-                $"{HostShip.PilotInfo.PilotName} can perform a bonus attack against {bonusAttackTarget.PilotInfo.PilotName}.");
+                $"{HostShip.PilotInfo.PilotName} can perform a bonus attack against {_bonusAttackTarget.PilotInfo.PilotName}.");
 
             Combat.StartSelectAttackTarget
             (
@@ -102,20 +102,20 @@ namespace Abilities.SecondEdition
                 Cleanup,
                 IsPrimaryWeaponShot,
                 HostShip.PilotInfo.PilotName,
-                $"You may perform a bonus attack against {bonusAttackTarget.PilotInfo.PilotName}.",
+                $"You may perform a bonus attack against {_bonusAttackTarget.PilotInfo.PilotName}.",
                 HostShip
             );
         }
 
         public void ResetFlags()
         {
-            hasActivated = false;
-            hasPerformedBonusAttack = false;
+            _hasActivated = false;
+            _hasPerformedBonusAttack = false;
         }
 
         private bool IsPrimaryWeaponShot(GenericShip ship, IShipWeapon weapon, bool isSilent)
         {
-            if (weapon.WeaponType == WeaponTypes.PrimaryWeapon && ship == bonusAttackTarget)
+            if (weapon.WeaponType == WeaponTypes.PrimaryWeapon && ship == _bonusAttackTarget)
             {
                 return true;
             }
@@ -128,27 +128,27 @@ namespace Abilities.SecondEdition
             else
             {
                 Messages.ShowError(
-                    $"{HostShip.PilotInfo.PilotName}'s bonus attack must target {bonusAttackTarget.PilotInfo.PilotName}");
+                    $"{HostShip.PilotInfo.PilotName}'s bonus attack must target {_bonusAttackTarget.PilotInfo.PilotName}");
                 return false;
             }
         }
 
         private void Cleanup()
         {
-            bonusAttackTarget = null;
+            _bonusAttackTarget = null;
 
             // If the bonus attacked occurred prior to activation, this lets Boba get their normal activation
-            HostShip.IsAttackPerformed = hasActivated;
+            HostShip.IsAttackPerformed = _hasActivated;
 
             //if bonus attack was skipped, allow bonus attacks again
             if (HostShip.IsAttackSkipped)
             {
-                hasPerformedBonusAttack = false;
+                _hasPerformedBonusAttack = false;
                 HostShip.IsCannotAttackSecondTime = false;
             }
             else
             {
-                hasPerformedBonusAttack = true;
+                _hasPerformedBonusAttack = true;
                 HostShip.IsCannotAttackSecondTime = true;
             }
             Triggers.FinishTrigger();
