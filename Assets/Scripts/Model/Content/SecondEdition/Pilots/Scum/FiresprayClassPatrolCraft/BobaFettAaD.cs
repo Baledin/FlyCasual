@@ -100,7 +100,7 @@ namespace Abilities.SecondEdition
             (
                 HostShip,
                 Cleanup,
-                IsPrimaryWeaponShot,
+                IsAttackerTargeted,
                 HostShip.PilotInfo.PilotName,
                 $"You may perform a bonus attack against {_bonusAttackTarget.PilotInfo.PilotName}.",
                 HostShip
@@ -113,24 +113,16 @@ namespace Abilities.SecondEdition
             _hasPerformedBonusAttack = false;
         }
 
-        private bool IsPrimaryWeaponShot(GenericShip ship, IShipWeapon weapon, bool isSilent)
+        private bool IsAttackerTargeted(GenericShip ship, IShipWeapon weapon, bool isSilent)
         {
-            if (weapon.WeaponType == WeaponTypes.PrimaryWeapon && ship == _bonusAttackTarget)
+            if (ship == _bonusAttackTarget)
             {
                 return true;
             }
-            else if (weapon.WeaponType != WeaponTypes.PrimaryWeapon)
-            {
-                Messages.ShowError(
-                    $"{HostShip.PilotInfo.PilotName}'s bonus attack must be performed using primary weapon");
-                return false;
-            }
-            else
-            {
-                Messages.ShowError(
-                    $"{HostShip.PilotInfo.PilotName}'s bonus attack must target {_bonusAttackTarget.PilotInfo.PilotName}");
-                return false;
-            }
+
+            Messages.ShowError(
+                $"{HostShip.PilotInfo.PilotName}'s bonus attack must target {_bonusAttackTarget.PilotInfo.PilotName}");
+            return false;
         }
 
         private void Cleanup()
