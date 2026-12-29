@@ -1,4 +1,6 @@
 ﻿using Abilities.SecondEdition;
+using Actions;
+using ActionsList;
 using Content;
 using Ship;
 using System;
@@ -40,6 +42,9 @@ namespace Ship.SecondEdition.FiresprayClassPatrolCraft
             MustHaveUpgrades.Add(typeof(SlaveISep));
 
             PilotNameCanonical = "bobafett-armedanddangerous";
+
+            ShipInfo.ActionIcons.RemoveActions(typeof(ReinforceAction));
+            ShipInfo.ActionIcons.AddLinkedAction(new LinkedActionInfo(typeof(BoostAction), typeof(TargetLockAction), ActionColor.Red));
         }
     }
 }
