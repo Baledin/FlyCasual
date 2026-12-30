@@ -52,7 +52,7 @@ namespace Abilities.SecondEdition
 
         private void RegisterFennecShandGunnerAttackAbility()
         {
-            if (ActionsHolder.HasTargetLockOn(HostShip, Selection.AnotherShip) && Combat.ShotInfo.Range > 0)
+            if (ActionsHolder.HasTargetLockOn(HostShip, Combat.Defender) && Combat.ShotInfo.Range > 0)
             {
                 Combat.Defender.AfterGotNumberOfDefenceDice += ReduceDefenseDice;
             }
