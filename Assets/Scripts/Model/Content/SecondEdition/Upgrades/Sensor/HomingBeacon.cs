@@ -31,7 +31,7 @@ namespace Abilities.SecondEdition
 {
     public class HomingBeaconAbility : GenericAbility
     {
-        private bool rangeRestrictionsIgnored;
+        private bool _rangeRestrictionsIgnored;
 
         public override void ActivateAbility()
         {
@@ -82,7 +82,7 @@ namespace Abilities.SecondEdition
         {
             HostUpgrade.State.SpendCharge();
 
-            rangeRestrictionsIgnored = true;
+            _rangeRestrictionsIgnored = true;
             HostShip.SetTargetLockRange(0, int.MaxValue);
 
             DecisionSubPhase.ConfirmDecision();
@@ -100,9 +100,9 @@ namespace Abilities.SecondEdition
 
         private void ResetRangesIfIgnored()
         {
-            if (rangeRestrictionsIgnored)
+            if (_rangeRestrictionsIgnored)
             {
-                rangeRestrictionsIgnored = false;
+                _rangeRestrictionsIgnored = false;
                 ResetTargetLockRanges();
             }
         }
@@ -168,9 +168,5 @@ namespace Abilities.SecondEdition
         {
             HostShip.SetTargetLockRange(1, 3);
         }
-    }
-
-    public class HomingBeaconTargetLockAction : TargetLockAction
-    {
     }
 }
