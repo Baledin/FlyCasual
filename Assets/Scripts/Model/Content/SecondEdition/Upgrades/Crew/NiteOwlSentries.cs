@@ -71,9 +71,10 @@ namespace Abilities.SecondEdition
 
         private void SpendCharges(object sender, EventArgs e)
         {
-            DecisionSubPhase.ConfirmDecisionNoCallback();
-
             HostUpgrade.State.SpendCharges(ChargesToSpend);
+
+            // ConfirmDecision (not the NoCallback variant) resolves the trigger, otherwise the game waits forever
+            DecisionSubPhase.ConfirmDecision();
         }
 
         // END OF ACTIVATION PHASE
