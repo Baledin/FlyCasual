@@ -45,6 +45,9 @@ namespace Abilities.SecondEdition
         {
             Combat.Attacker.AfterGotNumberOfAttackDice -= ReduceAttackDice;
 
+            // Check the lock at the point of reducing, so the ability only applies while the lock is held
+            if (!ActionsHolder.HasTargetLockOn(HostShip, Combat.Attacker)) return;
+
             Messages.ShowInfo($"Fennec Shand: {Combat.Attacker.PilotInfo.PilotName} loses 1 attack die");
 
             count--;
@@ -62,7 +65,10 @@ namespace Abilities.SecondEdition
         {
             Combat.Defender.AfterGotNumberOfDefenceDice -= ReduceDefenseDice;
 
-            Messages.ShowInfo($"Fennec Shand: {Selection.AnotherShip.PilotInfo.PilotName} loses 1 agility");
+            // Check the lock at the point of reducing, so the ability only applies while the lock is held
+            if (!ActionsHolder.HasTargetLockOn(HostShip, Combat.Defender)) return;
+
+            Messages.ShowInfo($"Fennec Shand: {Combat.Defender.PilotInfo.PilotName} loses 1 agility");
 
             count--;
         }
