@@ -54,8 +54,7 @@ namespace Abilities.SecondEdition
     public class BobaFettAaDAbility : GenericAbility
     {
         GenericShip _bonusAttackTarget;
-        bool _hasActivated = false;
-        bool _hasPerformedBonusAttack = false;
+        bool _hasActivated;
 
         public override void ActivateAbility()
         {
@@ -75,7 +74,7 @@ namespace Abilities.SecondEdition
                 Combat.Attacker.Owner.PlayerNo != HostShip.Owner.PlayerNo &&
                 ActionsHolder.HasTargetLockOn(HostShip, Combat.Attacker) &&
                 Combat.Defender != HostShip &&
-                !_hasActivated && !_hasPerformedBonusAttack &&
+                !_hasActivated && !IsAbilityUsed &&
                 !HostShip.IsCannotAttackSecondTime)
             {
                 _hasActivated = HostShip.IsAttackPerformed;
@@ -110,7 +109,7 @@ namespace Abilities.SecondEdition
         public void ResetFlags()
         {
             _hasActivated = false;
-            _hasPerformedBonusAttack = false;
+            IsAbilityUsed = false;
         }
 
         private bool IsAttackerTargeted(GenericShip ship, IShipWeapon weapon, bool isSilent)
@@ -130,17 +129,17 @@ namespace Abilities.SecondEdition
             _bonusAttackTarget = null;
 
             // If the bonus attacked occurred prior to activation, this lets Boba get their normal activation
-            HostShip.IsAttackPerformed = _hasActivated;
+            HostShip.IsAttackPerformed = IsAbilityUsed;
 
             //if bonus attack was skipped, allow bonus attacks again
             if (HostShip.IsAttackSkipped)
             {
-                _hasPerformedBonusAttack = false;
+                IsAbilityUsed = false;
                 HostShip.IsCannotAttackSecondTime = false;
             }
             else
             {
-                _hasPerformedBonusAttack = true;
+                IsAbilityUsed = true;
                 HostShip.IsCannotAttackSecondTime = true;
             }
             Triggers.FinishTrigger();
