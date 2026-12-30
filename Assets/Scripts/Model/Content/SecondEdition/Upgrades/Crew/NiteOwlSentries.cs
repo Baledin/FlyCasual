@@ -90,7 +90,11 @@ namespace Abilities.SecondEdition
         private void AskRollForEnemies(object sender, EventArgs e)
         {
             List<GenericShip> enemies = Board.GetShipsAtRange(HostShip, new Vector2(0, 1), Team.Type.Enemy);
-            if (enemies.Count == 0) return;
+            if (enemies.Count == 0)
+            {
+                Triggers.FinishTrigger();
+                return;
+            }
 
             RollForNextEnemy(enemies, 0, Triggers.FinishTrigger);
         }
