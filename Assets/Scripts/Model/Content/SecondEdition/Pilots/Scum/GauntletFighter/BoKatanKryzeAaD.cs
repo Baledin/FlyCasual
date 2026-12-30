@@ -16,7 +16,7 @@ namespace Ship.SecondEdition.GauntletFighter
                 faction: Faction.Scum,
                 initiative: 4,
                 loadoutValue: 0,
-                cost: 1,
+                cost: 16,
                 charges: 2,
                 isLimited: true,
                 legality: new List<Legality> { Legality.XWA },
