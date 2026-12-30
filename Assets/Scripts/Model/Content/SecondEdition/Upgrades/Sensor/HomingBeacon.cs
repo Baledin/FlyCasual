@@ -136,12 +136,14 @@ namespace Abilities.SecondEdition
 
         private void AcquireLock()
         {
+            // The charge is spent once the lock is attempted, whether or not the lock is successful
+            PayCost();
+
             ActionsHolder.AcquireTargetLock(HostShip, TargetShip, LockAcquiredAndFinishSelection, SelectShipSubPhase.FinishSelection);
         }
 
         private void LockAcquiredAndFinishSelection()
         {
-            PayCost();
             // The selection subphase must be closed on success, otherwise it stays open and the game hangs
             SelectShipSubPhase.FinishSelection();
         }
