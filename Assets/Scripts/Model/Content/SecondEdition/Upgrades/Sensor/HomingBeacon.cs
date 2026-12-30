@@ -159,7 +159,9 @@ namespace Abilities.SecondEdition
 
         private bool FilterTargets(GenericShip ship)
         {
-            return HostShip.GetRangeToShip(ship) is >= 1 and <= 2 && HostShip.SectorsInfo.IsShipInSector(ship, ArcType.Front);
+            return HostShip.GetRangeToShip(ship) is >= 1 and <= 2 &&
+                   HostShip.SectorsInfo.IsShipInSector(ship, ArcType.Front) &&
+                   HostShip.Owner.PlayerNo != ship.Owner.PlayerNo;
         }
 
         private void ResetTargetLockRanges()
