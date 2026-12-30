@@ -25,25 +25,41 @@ namespace Abilities.SecondEdition
 {
     public class FennecShandGunnerAbility : GenericAbility
     {
+        // Ships whose dice count is currently subscribed to by this ability, so the subscription can be cleared
+        private GenericShip _pendingAttackerDiceShip;
+        private GenericShip _pendingDefenderDiceShip;
+
         public override void ActivateAbility()
         {
             HostShip.OnAttackStartAsAttacker += RegisterFennecShandGunnerAttackAbility;
             HostShip.OnAttackStartAsDefender += RegisterFennecShandGunnerDefenceAbility;
-            //TODO does this need corresponding OnAttackEnd handlers to restore agility? 
+            GenericShip.OnAttackFinishGlobal += ClearPendingReductions;
+        }
+
+        public override void DeactivateAbility()
+        {
+            HostShip.OnAttackStartAsAttacker -= RegisterFennecShandGunnerAttackAbility;
+            HostShip.OnAttackStartAsDefender -= RegisterFennecShandGunnerDefenceAbility;
+            GenericShip.OnAttackFinishGlobal -= ClearPendingReductions;
+
+            ClearPendingReductions(null);
         }
 
         private void RegisterFennecShandGunnerDefenceAbility()
         {
+            ClearPendingAttackerReduction();
+
             // When defending, the enemy is the attacker, not Selection.AnotherShip (which is the defender)
             if (ActionsHolder.HasTargetLockOn(HostShip, Combat.Attacker))
             {
+                _pendingAttackerDiceShip = Combat.Attacker;
                 Combat.Attacker.AfterGotNumberOfAttackDice += ReduceAttackDice;
             }
         }
 
         private void ReduceAttackDice(ref int count)
         {
-            Combat.Attacker.AfterGotNumberOfAttackDice -= ReduceAttackDice;
+            ClearPendingAttackerReduction();
 
             // Check the lock at the point of reducing, so the ability only applies while the lock is held
             if (!ActionsHolder.HasTargetLockOn(HostShip, Combat.Attacker)) return;
@@ -55,15 +71,18 @@ namespace Abilities.SecondEdition
 
         private void RegisterFennecShandGunnerAttackAbility()
         {
+            ClearPendingDefenderReduction();
+
             if (ActionsHolder.HasTargetLockOn(HostShip, Combat.Defender) && Combat.ShotInfo.Range > 0)
             {
+                _pendingDefenderDiceShip = Combat.Defender;
                 Combat.Defender.AfterGotNumberOfDefenceDice += ReduceDefenseDice;
             }
         }
 
-        protected void ReduceDefenseDice(ref int count)
+        private void ReduceDefenseDice(ref int count)
         {
-            Combat.Defender.AfterGotNumberOfDefenceDice -= ReduceDefenseDice;
+            ClearPendingDefenderReduction();
 
             // Check the lock at the point of reducing, so the ability only applies while the lock is held
             if (!ActionsHolder.HasTargetLockOn(HostShip, Combat.Defender)) return;
@@ -73,10 +92,29 @@ namespace Abilities.SecondEdition
             count--;
         }
 
-        public override void DeactivateAbility()
+        // Called at the end of every attack, and when the ability is deactivated, so nothing is left subscribed
+        private void ClearPendingReductions(GenericShip ship)
         {
-            HostShip.OnAttackStartAsAttacker -= RegisterFennecShandGunnerAttackAbility;
-            HostShip.OnAttackStartAsDefender -= RegisterFennecShandGunnerDefenceAbility;
+            ClearPendingAttackerReduction();
+            ClearPendingDefenderReduction();
+        }
+
+        private void ClearPendingAttackerReduction()
+        {
+            if (_pendingAttackerDiceShip != null)
+            {
+                _pendingAttackerDiceShip.AfterGotNumberOfAttackDice -= ReduceAttackDice;
+                _pendingAttackerDiceShip = null;
+            }
+        }
+
+        private void ClearPendingDefenderReduction()
+        {
+            if (_pendingDefenderDiceShip != null)
+            {
+                _pendingDefenderDiceShip.AfterGotNumberOfDefenceDice -= ReduceDefenseDice;
+                _pendingDefenderDiceShip = null;
+            }
         }
     }
 }
